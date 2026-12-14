@@ -175,10 +175,14 @@ def cut_edges(dest):
         ax.loglog(s, ratio*s**exponent, ls='none', marker=marker, ms=4.5, color=color, label=name)
         ax.loglog(s, s**exponent, ls='--' if exponent == 1 else ':', color=color)
         mid = s[1]
-        ax.annotate(fr'$s^{exponent}$' if exponent != 1 else '$s$', (mid,mid**exponent), xytext=(4,8),
-                    textcoords='offset points', color=color)
+        if exponent == 1:
+            ax.annotate('$s$', (mid, mid**exponent), xytext=(4, 8),
+                        textcoords='offset points', color=color)
+        else:
+            ax.annotate(fr'$s^{exponent}$', (mid, mid**exponent), xytext=(-12, 20),
+                        textcoords='offset points', ha='right', color=color)
     ax.set(xlabel=r'Positive fractional shell offset $s$', ylabel='Cut / leading coefficient')
-    ax.legend(loc='lower right', bbox_to_anchor=(.98,.08))
+    ax.legend(loc='center left', bbox_to_anchor=(.05, .56))
     save(fig, dest)
 
 

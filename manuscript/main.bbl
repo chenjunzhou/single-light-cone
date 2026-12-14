@@ -4,29 +4,31 @@
 B.~P.~Abbott \emph{et al.} (LIGO Scientific, Virgo, Fermi-GBM, and INTEGRAL
   Collaborations), \emph{Gravitational waves and gamma-rays from a binary
   neutron star merger: GW170817 and GRB 170817A}, Astrophys.\ J.\ Lett.\
-  \textbf{848}, L13 (2017), \texttt{arXiv:1710.05834}.
+  \textbf{848}, \href{https://doi.org/10.3847/2041-8213/aa920c}{L13} (2017),
+  \arx{1710.05834}.
 
 \bibitem{AgeevAgeeva2026Unitarity}
 D.~S.~Ageev and Y.~A.~Ageeva, \emph{Disparity in sound speeds: implications for
   elastic unitarity and the effective potential in quantum field theory}, Phys.
-  Rev. D \textbf{113}, 125009 (2026),
-  \href{https://doi.org/10.1103/dbd6-hcxy}{doi:10.1103/dbd6-hcxy},
+  Rev. D \textbf{113}, \href{https://doi.org/10.1103/dbd6-hcxy}{125009} (2026),
   \arx{2505.07794}.
 
 \bibitem{AgeevAgeeva2026RG}
 D.~S.~Ageev and Y.~A.~Ageeva, \emph{One-loop renormalization of anisotropic
-  two-scalar quantum field theories}, Phys. Rev. D \textbf{113}, 125010 (2026),
-  \href{https://doi.org/10.1103/3ryd-3hx4}{doi:10.1103/3ryd-3hx4},
-  \arx{2512.19670}.
+  two-scalar quantum field theories}, Phys. Rev. D \textbf{113},
+  \href{https://doi.org/10.1103/3ryd-3hx4}{125010} (2026), \arx{2512.19670}.
 
 \bibitem{AnberDonoghue2011}
 M.~M.~Anber and J.~F.~Donoghue, \emph{Emergence of a universal limiting speed},
-  Phys.\ Rev.\ D \textbf{83}, 105027 (2011), \texttt{arXiv:1102.0789}.
+  Phys.\ Rev.\ D \textbf{83},
+  \href{https://doi.org/10.1103/physrevd.83.105027}{105027} (2011),
+  \arx{1102.0789}.
 
 \bibitem{Roy2016}
 B.~Roy, V.~Juri\v{c}i\'c, and I.~F.~Herbut, \emph{Emergent Lorentz symmetry
   near fermionic quantum critical points in two and three dimensions}, JHEP
-  \textbf{04}, 018 (2016), \texttt{arXiv:1510.07650}.
+  \textbf{04}, \href{https://doi.org/10.1007/jhep04(2016)018}{018} (2016),
+  \arx{1510.07650}.
 
 \bibitem{Zeng2026}
 S.~Zeng, \emph{Renormalization-group locking of finite anisotropic propagation
@@ -35,98 +37,116 @@ S.~Zeng, \emph{Renormalization-group locking of finite anisotropic propagation
 \bibitem{DrummondHathrell1980}
 I.~T.~Drummond and S.~J.~Hathrell, \emph{QED vacuum polarization in a
   background gravitational field and its effect on the velocity of photons},
-  Phys.\ Rev.\ D \textbf{22}, 343 (1980).
+  Phys.\ Rev.\ D \textbf{22},
+  \href{https://doi.org/10.1103/physrevd.22.343}{343} (1980).
 
 \bibitem{BrosEpstein2002}
 J.~Bros and H.~Epstein, \emph{Microcausality and energy positivity in all
   frames imply Lorentz invariance of dispersion laws}, Phys.\ Rev.\ D
-  \textbf{65}, 085023 (2002), \texttt{hep-th/0107240}.
+  \textbf{65}, \href{https://doi.org/10.1103/physrevd.65.085023}{085023}
+  (2002), \arx{hep-th/0107240}.
 
 \bibitem{BisognanoWichmann1975}
 J.~J.~Bisognano and E.~H.~Wichmann, \emph{On the duality condition for a
-  Hermitian scalar field}, J.\ Math.\ Phys.\ \textbf{16}, 985 (1975).
+  Hermitian scalar field}, J.\ Math.\ Phys.\ \textbf{16},
+  \href{https://doi.org/10.1063/1.522605}{985} (1975).
 
 \bibitem{GoldstoneSalamWeinberg1962}
 J.~Goldstone, A.~Salam, and S.~Weinberg, \emph{Broken symmetries}, Phys. Rev.
-  \textbf{127}, \href{https://doi.org/10.1103/PhysRev.127.965}{965--970}
+  \textbf{127}, \href{https://doi.org/10.1103/physrev.127.965}{965--970}
   (1962).
 
 \bibitem{Calabrese2003}
 P.~Calabrese, A.~Pelissetto, and E.~Vicari, \emph{Multicritical phenomena in
-  $O(n_1)\oplus O(n_2)$-symmetric theories}, Phys.\ Rev.\ B \textbf{67}, 054505
-  (2003), \texttt{cond-mat/0209580}.
+  $O(n_1)\oplus O(n_2)$-symmetric theories}, Phys.\ Rev.\ B \textbf{67},
+  \href{https://doi.org/10.1103/physrevb.67.054505}{054505} (2003),
+  \arx{cond-mat/0209580}.
 
 \bibitem{HKT1976}
 S.~A.~Hojman, K.~Kucha\v{r}, and C.~Teitelboim, \emph{Geometrodynamics
-  regained}, Ann.\ Phys.\ \textbf{96}, 88 (1976).
+  regained}, Ann.\ Phys.\ \textbf{96},
+  \href{https://doi.org/10.1016/0003-4916(76)90112-3}{88} (1976).
 
 \bibitem{BFOM2002}
 J.~Barbour, B.~Z.~Foster, and N.~\'O Murchadha, \emph{Relativity without
-  relativity}, Class.\ Quant.\ Grav.\ \textbf{19}, 3217 (2002),
-  \texttt{gr-qc/0012089}.
+  relativity}, Class. Quantum Grav.\ \textbf{19},
+  \href{https://doi.org/10.1088/0264-9381/19/12/308}{3217} (2002),
+  \arx{gr-qc/0012089}.
 
 \bibitem{BFW2013}
 C.~Blohmann, M.~C.~Barbosa Fernandes, and A.~Weinstein, \emph{Groupoid symmetry
   and constraints in general relativity}, Commun.\ Contemp.\ Math.\
-  \textbf{15}, 1250061 (2013), \texttt{arXiv:1003.2857}.
+  \textbf{15}, \href{https://doi.org/10.1142/s0219199712500617}{1250061}
+  (2013), \arx{1003.2857}.
 
 \bibitem{Weinberg1964}
 S.~Weinberg, \emph{Photons and gravitons in $S$-matrix theory: derivation of
   charge conservation and equality of gravitational and inertial mass}, Phys.\
-  Rev.\ \textbf{135}, B1049 (1964).
+  Rev.\ \textbf{135}, \href{https://doi.org/10.1103/physrev.135.b1049}{B1049}
+  (1964).
 
 \bibitem{HertzbergSandora2017}
 M.~P.~Hertzberg and M.~Sandora, \emph{Special relativity from soft gravitons},
-  Phys.\ Rev.\ D \textbf{96}, 084048 (2017), \texttt{arXiv:1704.05071}.
+  Phys.\ Rev.\ D \textbf{96},
+  \href{https://doi.org/10.1103/physrevd.96.084048}{084048} (2017),
+  \arx{1704.05071}.
 
 \bibitem{JacobsonMattingly2001}
 T.~Jacobson and D.~Mattingly, \emph{Gravity with a dynamical preferred frame},
-  Phys.\ Rev.\ D \textbf{64}, 024028 (2001), \texttt{gr-qc/0007031}.
+  Phys.\ Rev.\ D \textbf{64},
+  \href{https://doi.org/10.1103/physrevd.64.024028}{024028} (2001),
+  \arx{gr-qc/0007031}.
 
 \bibitem{JacobsonMattingly2004}
 T.~Jacobson and D.~Mattingly, \emph{Einstein--aether waves}, Phys.\ Rev.\ D
-  \textbf{70}, 024003 (2004), \texttt{gr-qc/0402005}.
+  \textbf{70}, \href{https://doi.org/10.1103/physrevd.70.024003}{024003}
+  (2004), \arx{gr-qc/0402005}.
 
 \bibitem{Jacobson2008}
 T.~Jacobson, \emph{Einstein-aether gravity: a status report}, PoS
-  \textbf{QG-Ph}, 020 (2007 conference, published 2008),
-  \texttt{arXiv:0801.1547}.
+  \textbf{QG-Ph}, \href{https://doi.org/10.22323/1.043.0020}{020} (2007
+  conference, published 2008), \arx{0801.1547}.
 
 \bibitem{Longo2019}
 R.~Longo, \emph{Entropy of coherent excitations}, Lett.\ Math.\ Phys.\
-  \textbf{109}, 2587 (2019), \texttt{arXiv:1901.02366}.
+  \textbf{109}, \href{https://doi.org/10.1007/s11005-019-01196-6}{2587} (2019),
+  \arx{1901.02366}.
 
 \bibitem{HislopLongo1982}
 P.~D.~Hislop and R.~Longo, \emph{Modular structure of the local algebras
   associated with the free massless scalar field theory}, Commun.\ Math.\
-  Phys.\ \textbf{84}, 71 (1982).
+  Phys.\ \textbf{84}, \href{https://doi.org/10.1007/bf01208372}{71} (1982).
 
 \bibitem{LongoMorsella2023}
 R.~Longo and G.~Morsella, \emph{The massless modular Hamiltonian}, Commun.
-  Math. Phys. \textbf{400}, 1181 (2023), \texttt{arXiv:2012.00565}.
+  Math. Phys. \textbf{400},
+  \href{https://doi.org/10.1007/s00220-022-04617-1}{1181} (2023),
+  \arx{2012.00565}.
 
 \bibitem{Araki1976}
 H.~Araki, \emph{Relative entropy of states of von Neumann algebras}, Publ.\
-  Res.\ Inst.\ Math.\ Sci.\ \textbf{11}, 809--833 (1975),
-  \href{https://doi.org/10.2977/PRIMS/1195191148}{doi:10.2977/PRIMS/1195191148}.
+  Res.\ Inst.\ Math.\ Sci.\ \textbf{11},
+  \href{https://doi.org/10.2977/prims/1195191148}{809--833} (1975).
 
 \bibitem{Donald1986}
 M.~J.~Donald, \emph{On the relative entropy}, Commun.\ Math.\ Phys.\
-  \textbf{105}, \href{https://doi.org/10.1007/BF01212339}{13--34 (1986)}.
+  \textbf{105}, \href{https://doi.org/10.1007/bf01212339}{13--34} (1986).
 
 \bibitem{Donald1987}
 M.~J.~Donald, \emph{Further results on the relative entropy}, Math.\ Proc.\
-  Cambridge Philos.\ Soc.\ \textbf{101}(2), 363--373 (1987),
-  \href{https://doi.org/10.1017/S030500410006672X}{doi:10.1017/S030500410006672X}.
+  Cambridge Philos.\ Soc.\ \textbf{101}(2),
+  \href{https://doi.org/10.1017/s030500410006672x}{363--373} (1987).
 
 \bibitem{Jacobson2016}
 T.~Jacobson, \emph{Entanglement equilibrium and the Einstein equation}, Phys.\
-  Rev.\ Lett.\ \textbf{116}, 201101 (2016), \texttt{arXiv:1505.04753}.
+  Rev.\ Lett.\ \textbf{116},
+  \href{https://doi.org/10.1103/physrevlett.116.201101}{201101} (2016),
+  \arx{1505.04753}.
 
 \bibitem{Casini2016}
 H.~Casini, D.~A.~Galante, and R.~C.~Myers, \emph{Comments on Jacobson's
   ``entanglement equilibrium and the Einstein equation''}, JHEP \textbf{03},
-  194 (2016), \texttt{arXiv:1601.00528}.
+  \href{https://doi.org/10.1007/jhep03(2016)194}{194} (2016), \arx{1601.00528}.
 
 \bibitem{ChialastriEtAl2026}
 A.~Chialastri, C.~Minz, and K.~Sanders, \emph{Bounds on relative modular
@@ -134,32 +154,37 @@ A.~Chialastri, C.~Minz, and K.~Sanders, \emph{Bounds on relative modular
 
 \bibitem{JacobsonConstraints2011}
 T.~Jacobson, \emph{Initial value constraints with tensor matter}, Class.
-  Quantum Grav. \textbf{28}, 245011 (2011), \texttt{arXiv:1108.1496}.
+  Quantum Grav. \textbf{28},
+  \href{https://doi.org/10.1088/0264-9381/28/24/245011}{245011} (2011),
+  \arx{1108.1496}.
 
 \bibitem{IyerWald1994}
 V.~Iyer and R.~M.~Wald, \emph{Some properties of the Noether charge and a
-  proposal for dynamical black hole entropy}, Phys. Rev. D \textbf{50}, 846
-  (1994), \texttt{gr-qc/9403028}.
+  proposal for dynamical black hole entropy}, Phys. Rev. D \textbf{50},
+  \href{https://doi.org/10.1103/physrevd.50.846}{846} (1994),
+  \arx{gr-qc/9403028}.
 
 \bibitem{Foster2006}
 B.~Z.~Foster, \emph{Noether charges and black hole mechanics in Einstein-aether
-  theory}, Phys. Rev. D \textbf{73}, 024005 (2006), \texttt{gr-qc/0509121}.
+  theory}, Phys. Rev. D \textbf{73},
+  \href{https://doi.org/10.1103/physrevd.73.024005}{024005} (2006),
+  \arx{gr-qc/0509121}.
 
 \bibitem{HarlowWu2020}
 D.~Harlow and J.-q.~Wu, \emph{Covariant phase space with boundaries}, JHEP
-  \textbf{10}, 146 (2020), \texttt{arXiv:1906.08616}.
+  \textbf{10}, \href{https://doi.org/10.1007/jhep10(2020)146}{146} (2020),
+  \arx{1906.08616}.
 
 \bibitem{Arata2026a}
 W.~Arata, S.~Liberati, and G.~Neri, \emph{Covariant phase space approach to
-  Einstein--\ae{}ther gravity}, Phys. Rev. D \textbf{114}, 084071 (2026),
-  \texttt{arXiv:2603.28851}.
+  Einstein--\ae{}ther gravity}, Phys. Rev. D \textbf{114},
+  \href{https://doi.org/10.1103/gwmt-ywwy}{084071} (2026), \arx{2603.28851}.
 
 \bibitem{ArataEtAl2026Elliptic}
 W.~Arata, M.~Ismail, S.~Liberati, L.~Martin, D.~Mattingly, and G.~Neri,
   \emph{Einstein--\ae{}ther elliptic charges and the first law of
-  asymptotically AdS black holes}, JHEP \textbf{11}, 205 (2026),
-  \href{https://doi.org/10.1007/JHEP11(2026)205}{doi:10.1007/JHEP11(2026)205},
-  \arx{2606.27437}.
+  asymptotically AdS black holes}, JHEP \textbf{11},
+  \href{https://doi.org/10.1007/jhep11(2026)205}{205} (2026), \arx{2606.27437}.
 
 \bibitem{ArataEtAl2026Boundary}
 W.~Arata, M.~Ismail, S.~Liberati, D.~Mattingly, L.~Martin, and G.~Neri,
@@ -169,134 +194,146 @@ W.~Arata, M.~Ismail, S.~Liberati, D.~Mattingly, L.~Martin, and G.~Neri,
 \bibitem{HerzogNishioka2016}
 C.~P.~Herzog and T.~Nishioka, \emph{The edge of entanglement: getting the
   boundary right for non-minimally coupled scalar fields}, JHEP \textbf{12},
-  138 (2016),
-  \href{https://doi.org/10.1007/JHEP12(2016)138}{doi:10.1007/JHEP12(2016)138},
-  \arx{1610.02261}.
+  \href{https://doi.org/10.1007/jhep12(2016)138}{138} (2016), \arx{1610.02261}.
 
 \bibitem{Will2014}
 C.~M.~Will, \emph{The confrontation between general relativity and experiment},
-  Living Rev.\ Relativ.\ \textbf{17}, 4 (2014), \texttt{arXiv:1403.7377}.
+  Living Rev.\ Relativ.\ \textbf{17},
+  \href{https://doi.org/10.12942/lrr-2014-4}{4} (2014), \arx{1403.7377}.
 
 \bibitem{SinghEtAl2023}
 V.~V.~Singh, J.~M\"uller, L.~Biskupek, E.~Hackmann, and C.~L\"ammerzahl,
   \emph{Equivalence of active and passive gravitational mass tested with lunar
-  laser ranging}, Phys.\ Rev.\ Lett.\ \textbf{131}, 021401 (2023).
+  laser ranging}, Phys.\ Rev.\ Lett.\ \textbf{131},
+  \href{https://doi.org/10.1103/physrevlett.131.021401}{021401} (2023).
 
 \bibitem{Touboul2022}
 P.~Touboul \emph{et al.} (MICROSCOPE Collaboration), \emph{MICROSCOPE mission:
   final results of the test of the equivalence principle}, Phys.\ Rev.\ Lett.\
-  \textbf{129}, 121102 (2022), \texttt{arXiv:2209.15487}.
+  \textbf{129}, \href{https://doi.org/10.1103/physrevlett.129.121102}{121102}
+  (2022), \arx{2209.15487}.
 
 \bibitem{Collins2004}
 J.~Collins, A.~Perez, D.~Sudarsky, L.~Urrutia, and H.~Vucetich, \emph{Lorentz
   invariance and quantum gravity: an additional fine-tuning problem?}, Phys.\
-  Rev.\ Lett.\ \textbf{93}, 191301 (2004), \texttt{gr-qc/0403053}.
+  Rev.\ Lett.\ \textbf{93},
+  \href{https://doi.org/10.1103/physrevlett.93.191301}{191301} (2004),
+  \arx{gr-qc/0403053}.
 
 \bibitem{KM3NeT2025}
 O.~Adriani \emph{et al.} (KM3NeT Collaboration), \emph{KM3NeT constraint on
   Lorentz-violating superluminal neutrino velocity}, Commun.\ Phys.\
-  \textbf{8}, 457 (2025).
+  \textbf{8}, \href{https://doi.org/10.1038/s42005-025-02347-z}{457} (2025).
 
 \bibitem{Vaglio2026}
 M.~Vaglio \emph{et al.}, \emph{Constraints on Einstein--aether gravity from the
-  precision timing of PSR J1738+0333}, Phys. Rev. D \textbf{114}, 104021
-  (2026), \texttt{arXiv:2605.01436}.
+  precision timing of PSR J1738+0333}, Phys. Rev. D \textbf{114},
+  \href{https://doi.org/10.1103/7j1h-8vf2}{104021} (2026), \arx{2605.01436}.
 
 \bibitem{GrallMelville2022}
 T.~Grall and S.~Melville, \emph{Positivity bounds without boosts: new
   constraints on low energy effective field theories from the UV}, Phys.\ Rev.\
-  D \textbf{105}, L121301 (2022), \texttt{arXiv:2102.05683}.
+  D \textbf{105}, \href{https://doi.org/10.1103/physrevd.105.l121301}{L121301}
+  (2022), \arx{2102.05683}.
 
 \bibitem{Creminelli2022}
 P.~Creminelli, O.~Janssen, and L.~Senatore, \emph{Positivity bounds on
   effective field theories with spontaneously broken Lorentz invariance}, JHEP
-  \textbf{09}, 201 (2022), \texttt{arXiv:2207.14224}.
+  \textbf{09}, \href{https://doi.org/10.1007/jhep09(2022)201}{201} (2022),
+  \arx{2207.14224}.
 
 \bibitem{Freytsis2023}
 M.~Freytsis, S.~Kumar, G.~N.~Remmen, and N.~L.~Rodd, \emph{Multifield
-  positivity bounds for inflation}, JHEP \textbf{09}, 041 (2023),
-  \texttt{arXiv:2210.10791}.
+  positivity bounds for inflation}, JHEP \textbf{09},
+  \href{https://doi.org/10.1007/jhep09(2023)041}{041} (2023), \arx{2210.10791}.
 
 \bibitem{Hui2024}
 L.~Hui, I.~Kourkoulou, A.~Nicolis, A.~Podo, and S.~Zhou, \emph{$S$-matrix
-  positivity without Lorentz invariance: a case study}, JHEP \textbf{04}, 145
-  (2024), \texttt{arXiv:2312.08440}.
+  positivity without Lorentz invariance: a case study}, JHEP \textbf{04},
+  \href{https://doi.org/10.1007/jhep04(2024)145}{145} (2024), \arx{2312.08440}.
 
 \bibitem{Pajer2020}
 E.~Pajer, D.~Stefanyszyn, and J.~Supe\l{}, \emph{The boostless bootstrap:
-  amplitudes without Lorentz boosts}, JHEP \textbf{12}, 198 (2020),
-  \texttt{arXiv:2007.00027}.
+  amplitudes without Lorentz boosts}, JHEP \textbf{12},
+  \href{https://doi.org/10.1007/jhep12(2020)198}{198} (2020), \arx{2007.00027}.
 
 \bibitem{HuiEtAl2025Micro}
 L.~Hui, A.~Nicolis, A.~Podo, and S.~Zhou, \emph{Microcausality without Lorentz
-  invariance}, JHEP \textbf{07}, 188 (2025),
-  \href{https://doi.org/10.1007/JHEP07(2025)188}{doi:10.1007/JHEP07(2025)188},
-  \arx{2502.04215}.
+  invariance}, JHEP \textbf{07},
+  \href{https://doi.org/10.1007/jhep07(2025)188}{188} (2025), \arx{2502.04215}.
 
 \bibitem{CreminelliEtAl2026Green}
 P.~Creminelli, A.~Longo, B.~Salehian, and A.~Zahed, \emph{Analyticity and
-  positivity of Green's functions without Lorentz}, JHEP \textbf{06}, 135
-  (2026),
-  \href{https://doi.org/10.1007/JHEP06(2026)135}{doi:10.1007/JHEP06(2026)135},
-  \arx{2512.10843}.
+  positivity of Green's functions without Lorentz}, JHEP \textbf{06},
+  \href{https://doi.org/10.1007/jhep06(2026)135}{135} (2026), \arx{2512.10843}.
 
 \bibitem{GaoWald2000}
 S.~Gao and R.~M.~Wald, \emph{Theorems on gravitational time delay and related
-  issues}, Class.\ Quant.\ Grav.\ \textbf{17}, 4999 (2000),
-  \texttt{gr-qc/0007021}.
+  issues}, Class. Quantum Grav.\ \textbf{17},
+  \href{https://doi.org/10.1088/0264-9381/17/24/305}{4999} (2000),
+  \arx{gr-qc/0007021}.
 
 \bibitem{Bednik2013}
 G.~Bednik, O.~Pujol\`as, and S.~Sibiryakov, \emph{Emergent Lorentz invariance
-  from strong dynamics: holographic examples}, JHEP \textbf{11}, 064 (2013),
-  \texttt{arXiv:1305.0011}.
+  from strong dynamics: holographic examples}, JHEP \textbf{11},
+  \href{https://doi.org/10.1007/jhep11(2013)064}{064} (2013), \arx{1305.0011}.
 
 \bibitem{MartinMattingly2024}
 L.~Martin and D.~Mattingly, \emph{Mixed gauge-global symmetries, elliptic
   modes, and black hole thermodynamics in Ho\v{r}ava--Lifshitz gravity}, JHEP
-  \textbf{12}, 107 (2024), \texttt{arXiv:2408.08479}.
+  \textbf{12}, \href{https://doi.org/10.1007/jhep12(2024)107}{107} (2024),
+  \arx{2408.08479}.
 
 \bibitem{HarlowOoguri2021}
 D.~Harlow and H.~Ooguri, \emph{Symmetries in quantum field theory and quantum
-  gravity}, Commun.\ Math.\ Phys.\ \textbf{383}, 1669 (2021),
-  \texttt{arXiv:1810.05338}.
+  gravity}, Commun.\ Math.\ Phys.\ \textbf{383},
+  \href{https://doi.org/10.1007/s00220-021-04040-y}{1669} (2021),
+  \arx{1810.05338}.
 
 \bibitem{DubovskySibiryakov2006}
 S.~L.~Dubovsky and S.~M.~Sibiryakov, \emph{Spontaneous breaking of Lorentz
   invariance, black holes and perpetuum mobile of the 2nd kind}, Phys.\ Lett.\
-  B \textbf{638}, 509 (2006), \texttt{hep-th/0603158}.
+  B \textbf{638}, \href{https://doi.org/10.1016/j.physletb.2006.05.074}{509}
+  (2006), \arx{hep-th/0603158}.
 
 \bibitem{ElingFosterJacobsonWall2007}
 C.~Eling, B.~Z.~Foster, T.~Jacobson, and A.~C.~Wall, \emph{Lorentz violation
-  and perpetual motion}, Phys.\ Rev.\ D \textbf{75}, 101502(R) (2007),
-  \texttt{hep-th/0702124}.
+  and perpetual motion}, Phys.\ Rev.\ D \textbf{75},
+  \href{https://doi.org/10.1103/physrevd.75.101502}{101502(R)} (2007),
+  \arx{hep-th/0702124}.
 
 \bibitem{Benkel2018}
 R.~Benkel, J.~Bhattacharyya, J.~Louko, D.~Mattingly, and T.~P.~Sotiriou,
   \emph{Dynamical obstruction to perpetual motion from Lorentz-violating black
-  holes}, Phys.\ Rev.\ D \textbf{98}, 024034 (2018), \texttt{arXiv:1803.01624}.
+  holes}, Phys.\ Rev.\ D \textbf{98},
+  \href{https://doi.org/10.1103/physrevd.98.024034}{024034} (2018),
+  \arx{1803.01624}.
 
 \bibitem{Cardoso2024}
 V.~Cardoso, S.~Mukohyama, N.~Oshita, and K.~Takahashi, \emph{Black holes,
   multiple propagation speeds, and energy extraction}, Phys.\ Rev.\ D
-  \textbf{109}, 124036 (2024), \texttt{arXiv:2404.05790}.
+  \textbf{109}, \href{https://doi.org/10.1103/physrevd.109.124036}{124036}
+  (2024), \arx{2404.05790}.
 
 \bibitem{Mukohyama2009}
 S.~Mukohyama, \emph{Can ghost condensate decrease entropy?}, Open Astron.\ J.\
-  \textbf{3}, 30 (2010), \texttt{arXiv:0908.4123}.
+  \textbf{3}, \href{https://doi.org/10.2174/1874381101003020030}{30} (2010),
+  \arx{0908.4123}.
 
 \bibitem{ZhuLi2026}
 J.~Zhu and H.~Li, \emph{Revisit static aether: exact vacuum solution in
-  Einstein--aether theory and its analytic extension},
-  \texttt{arXiv:2606.27995} (2026).
+  Einstein--aether theory and its analytic extension}, \arx{2606.27995} (2026).
 
 \bibitem{MooreNelson2001}
 G.~D.~Moore and A.~E.~Nelson, \emph{Lower bound on the propagation speed of
-  gravity from gravitational Cherenkov radiation}, JHEP \textbf{09}, 023
-  (2001), \texttt{hep-ph/0106220}.
+  gravity from gravitational Cherenkov radiation}, JHEP \textbf{09},
+  \href{https://doi.org/10.1088/1126-6708/2001/09/023}{023} (2001),
+  \arx{hep-ph/0106220}.
 
 \bibitem{ElliottMooreStoica2005}
 J.~W.~Elliott, G.~D.~Moore, and H.~Stoica, \emph{Constraining the new aether:
-  gravitational Cherenkov radiation}, JHEP \textbf{08}, 066 (2005),
-  \texttt{hep-ph/0505211}.
+  gravitational Cherenkov radiation}, JHEP \textbf{08},
+  \href{https://doi.org/10.1088/1126-6708/2005/08/066}{066} (2005),
+  \arx{hep-ph/0505211}.
 
 \end{thebibliography}

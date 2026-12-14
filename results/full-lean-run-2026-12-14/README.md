@@ -2,7 +2,7 @@
 
 Inspect the [environment and scope](run_metadata.json), [Lean declarations and axioms](tier_i_portable.json), [exact checks](tier_ii_exact.json), [numerical checks](tier_iii_numeric.json), [radial cases](v51_checks.json) and [conditional response](trilemma_checks.json). The [replay guide](../../VERIFICATION.md) gives the commands.
 
-The scientific reports date from 2026-12-14. The [original PDF replay](pdf_build_replay.json) predates the RC2 availability statement. Use the [current replay](../rc2-build.json) for the RC2 PDF. The checksums in this directory cover the reports and this updated guide.
+The scientific reports date from 2026-12-14. The [original PDF replay](pdf_build_replay.json) predates the RC2 availability statement. Use the [current replay](../rc3-build.json) for the RC3 PDF. The checksums in this directory cover the reports and this updated guide.
 
 A fresh full verifier run was completed after installing elan and the pinned Lean toolchain. Tier I passed for 56 declarations (54 theorems, 2 definitions), with zero `sorry`, zero custom axioms, and only `Classical.choice`, `Quot.sound`, and `propext` observed. Tiers II/III and the scoped v5.1/trilemma checks also passed. The environment and scope are in `run_metadata.json`.
 
