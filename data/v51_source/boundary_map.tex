@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{booktabs,tabularx,array,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\section*{Does Low-Energy Physics Force a Single Light Cone?}
+\textit{Proposed abstract.} No. Two free fields with different gradient coefficients can have a positive Hamiltonian and commute outside the same outer cone without sharing a propagation speed. In a broken $O(2)\times O(2)$ model the fast mode transfers energy to the slow sector at arbitrarily small nonzero momentum, and the two infrared slopes remain distinct at one loop. This perturbative result does not establish two exact interacting spectral branches. For a controlled relative-speed flow, the infrared mismatch depends on the integrated damping rather than on the sign of the attraction alone. Finally, we compare two curvature couplings that leave the same flat free theory unchanged. On a specified family of preparations, changing the coupling changes whether the density distinguishes states with different ball modular responses. Causal support, dynamical locking and the information carried by a gravitational source are thus three different tests of a common light cone.
+
+\begin{table}[h!]
+\centering\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}YY@{}}\toprule
+Test & What the calculation establishes & What it does not establish \\\midrule
+Causal support & Distinct free cones can fit inside one causal cone with positive energy in the chosen time. & Positivity in every Lorentz frame is a stronger requirement. \\
+Energy transfer & The leading on-shell rate for $f\to fss$ is proportional to $C^2p^9$ for separated speeds and nonzero portal coefficient $C$. & Neither that width nor a single self-energy cut proves a positive-weight scaling limit for each branch. \\
+RG attraction & For $u=\log(c_2/c_1)$ and $\dot u=-kug^2$ with $k$ bounded above and away from zero, nonzero initial mismatch survives iff $\int g^2d\ell$ is finite. & The equivalence is for the controlled flow; failure of a sufficient network gap bound alone does not prove non-locking. \\
+Canonical record & On the specified unrestricted symbol space, the joint rank falls from $D+1$ to $D$ at the DeWitt ratio. & The rank is not a degree-of-freedom count or a proof of nonlinear constraint closure. \\
+Ball response & A common improvement removes the equal-speed control; a speed-dependent improvement lets the density recover the inverse-speed moment on the common-profile family. & Neither completion is selected by the flat spectrum. Measuring a moment is not tomography of a state. \\
+Static radial response & For distinct squared speeds and a positive symmetric radial Hessian $aI+b\mathbf{1}\mathbf{1}^T$, $N$ suitably scaled profiles give independent quartic energy rows for $N$ mixture weights. & These are coefficients on a local classical static branch, not a single measurement or a result for arbitrary QFT states. \\\bottomrule
+\end{tabularx}
+\caption{Criteria for cone universality. The rows use different hypotheses; they do not describe a single theory satisfying all six tests.}
+\end{table}
+\clearpage
+\section*{Proposed text for the record comparison}
+The minimal stress tensor is not a useful control for a speed-specific obstruction: even at one speed it can miss the field-squared term in the ball modular response. For compact coherent data strictly inside a ball in three spatial dimensions, the common coupling $\xi=1/6$ corrects this defect. Indeed, the ball weight $w_R=(R^2-r^2)/(2R)$ satisfies $\Delta w_R=-3/R$, so integrating the improved density against $w_R$ supplies exactly the missing term, without a contribution from the cut. The treatment of scalar boundary terms matters here; see Herzog and Nishioka (\arx{1610.02261}).
+
+Keep the flat theory and the physical metric fixed. Write $q_a=c_a^2$ and consider mixtures of time-symmetric preparations with one common compact profile $f$. For a common $\xi=1/6$, the instantaneous source measures polynomial moments of $q$, whereas the modular response measures $q^{-1/2}$. For example, at $q=(1,4,9)$ the probabilities $(5/8,0,3/8)$ and $(0,1,0)$ give equal instantaneous sources but differ by $1/4$ in the inverse-speed moment. Now change only the curvature coupling to $\xi_a=1/(6c_a)$. The sector density contains $-\xi_a\Delta f^2$; wherever $\Delta f^2\ne0$, equality of the mixture densities forces equality of the inverse-speed moment. The modular response has not changed: what changed is whether the specified source measures it. This comparison concerns free matter and a prescribed source, not entropy in dynamical gravity.
+
+\section*{Related work: comparisons and limits}
+Creminelli et al. exhibit a finite-charge scalar model in which energy-dependent mixing spoils analyticity of the Goldstone scattering amplitude in exchanged momentum (\arx{2312.08441}). Retarded two-point functions instead admit analyticity and growth tests under microcausality and, with passivity, positivity constraints (\arx{2512.10843}; see also the mixed-representation tests of \arx{2502.04215}). Such constraints do not provide the positive spectral weight missing from the interacting portal calculation.
+
+Ageev and Ageeva study elastic two-body unitarity for unequal kinetic tensors and the one-loop restriction of coupled fixed points (\arx{2505.07794}, \arx{2512.19670}); the frozen-speed fold is not our novelty claim. Zeng's one-loop Yukawa networks can lock even as the couplings vanish, provided the edges remain sufficiently active in accumulated interaction time (\arx{2608.15661}). The finite-exposure example concerns a different flow, not the converse of the network theorem.
+
+For static spherical asymptotically AdS Einstein--aether solutions, one finds an elliptic charge in the $c_{14}=0$ sector (\arx{2606.27437}) and a boundary source conjugate to the decaying aether mode in a specified solution family (\arx{2610.12559}). These are examples where boundary data affect the energy, not a deduction of a horizon charge from the flat-space improvement. Relative modular bounds for suitable states and regions (\arx{2605.27198}) likewise suggest a question, not an interacting entropy-gap result.
+\end{document}

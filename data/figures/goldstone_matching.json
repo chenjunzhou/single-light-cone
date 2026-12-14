@@ -1,0 +1,46 @@
+{
+  "benchmark": {
+    "lambda": [
+      0.1,
+      0.2
+    ],
+    "v": [
+      1.0,
+      1.0
+    ],
+    "kappa": 0.03,
+    "speeds": [
+      2.0,
+      1.0
+    ]
+  },
+  "benchmark_radial_masses": [
+    0.42823003409743926,
+    0.6454603302271225
+  ],
+  "summary": {
+    "cases": 6,
+    "sector_rows": 12,
+    "corrected_null_labels": 4,
+    "concave_one_loop_labels": 8,
+    "maximum_abs_diff_A2_A1": 1.5829351718288365e-17,
+    "maximum_abs_diff_between_final_two_grids_and_series": 1.3010426069826053e-18,
+    "maximum_abs_diff_between_onshell_routes": 5.4752209710517974e-18
+  },
+  "branches": [
+    {
+      "sector": 1,
+      "branch": "fast",
+      "d_xx_star_strict_1loop": 1.247548963212193e-05,
+      "gamma_addition_star_strict_1loop": 3.1188724080304824e-06,
+      "unit_d_xx": "mass^-2"
+    },
+    {
+      "sector": 2,
+      "branch": "slow",
+      "d_xx_star_strict_1loop": 6.851337987112323e-06,
+      "gamma_addition_star_strict_1loop": 3.4256689935561616e-06,
+      "unit_d_xx": "mass^-2"
+    }
+  ]
+}

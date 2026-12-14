@@ -1,0 +1,28 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "figure_inputs_checked": [
+    "finite_record_examples.csv",
+    "goldstone_matching.json",
+    "goldstone_rate.csv",
+    "goldstone_slow_cut.csv",
+    "nonlinear_crossover.csv",
+    "spectral_weak_limit.csv",
+    "tt_cut.csv"
+  ],
+  "preserved_baseline_sha256": {
+    "fig1_nested_cones_bros_epstein.pdf": "1b34cfa0e05a49d93671e167f6a1fceb7bfae97310da5050776c271ccae400a5",
+    "fig2_rg_discontinuity.pdf": "c32c3f8c51a6a7948e64ba4ee4db81d66a5faecde059335dd3c5e3a100656b26",
+    "fig3_class_dichotomy.pdf": "143f39dc0f957cddcaa7626d37c0890b8f254260b70d1ad8a89efd94c8e06571",
+    "fig4_rank_drop_geometry.pdf": "832d1db29f99ea9a0e0f5f84e23a80c7a64b4792a2e03be143dbf7ee71bfd3ec",
+    "fig5_speed_ordered_decay.pdf": "22c4573ca07fdbd0c9c87185e8e1785ed3cca1c8eb9b1a030dd699c1df6cb6a2"
+  },
+  "generated_figure_sha256": {
+    "v5_goldstone_matching.pdf": "b8f46e170c712d006615629d406993ec9f692192f0c8cf9de7cdefb693368cc2",
+    "v5_nonlinear_crossover.pdf": "6c2ba8ba2602fcf56e5aa8d81335f777c553507fb9cc771bc1bbc08c2811cbb9",
+    "v5_finite_record.pdf": "bdb4bb48c26ea118c8d031549ad8fec9fd19cddafe9899a7f702ebecb7e60eb0",
+    "v5_cut_thresholds.pdf": "4e0d2f17d62311b51ce4500da1633d8528a93f336fc929af5c9cd8da2c98755b",
+    "v5_spectral_control.pdf": "896b0b00939e556de9a6db153dd0dc3ef71b78aa183f8a4c11795f9955f85839"
+  }
+}

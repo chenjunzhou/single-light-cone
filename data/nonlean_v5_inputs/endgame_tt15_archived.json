@@ -1,0 +1,262 @@
+{
+  "asset_id": "TT15-V41-15",
+  "question": "For the displayed TT cut, what is the fixed beta>1 threshold at y=1 and the corresponding one-loop shell-dispersion regularity?",
+  "all_gates_passed": true,
+  "gates": {
+    "G1_exact_threshold_coefficient": {
+      "passed": true,
+      "substitution": "u=beta-z",
+      "polynomial_quotient": "6*b**2 - 4*b*u + u**2 - 2",
+      "polynomial_remainder": "b**4 - 2*b**2 + u*(-4*b**3 + 4*b) + 1",
+      "closed_form": "8 beta^2 - 16/3 - 4 beta (beta^2-1) log((beta+1)/(beta-1))",
+      "sympy_exact_difference": "0",
+      "positivity_reason": "integrand (1-z^2)^2/(beta-z)^2 is nonnegative and positive on (-1,1), beta>1",
+      "threshold_lower_bound": "y >= beta*x + |1-x| >= 1 for beta>1, x>=0; equality only at x=0",
+      "scaled_interval_limit": "t=x/(y-1) in [1/(beta+1), 1/(beta-1)] as y down to 1",
+      "scaled_integrand_limit": "z -> beta - 1/t; I/(y-1) -> integral C(beta)"
+    },
+    "G2_actual_cut_quadrature": {
+      "passed": true,
+      "quadrature": "70-digit mpmath on exact rescaled cut interval",
+      "records": [
+        {
+          "beta": 1.25,
+          "delta": 0.01,
+          "t_interval": [
+            "0.444444444444444444",
+            "4.0"
+          ],
+          "I": "0.0097661897571665875033914",
+          "I_over_delta": "0.97661897571665875033914",
+          "C_beta": "0.986972542908549652568412",
+          "relative_error": "0.0104902281895",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 1.25,
+          "delta": 0.0001,
+          "t_interval": [
+            "0.444444444444444444",
+            "4.0"
+          ],
+          "I": "0.0000986868806588508627695803",
+          "I_over_delta": "0.986868806588508627695803",
+          "C_beta": "0.986972542908549652568412",
+          "relative_error": "0.000105105578454",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 1.25,
+          "delta": 1e-06,
+          "t_interval": [
+            "0.444444444444444444",
+            "4.0"
+          ],
+          "I": "0.000000986971505525689376796931",
+          "I_over_delta": "0.986971505525689376796931",
+          "C_beta": "0.986972542908549652568412",
+          "relative_error": "1.05107570391e-6",
+          "tolerance_test_applies": true,
+          "passed": true
+        },
+        {
+          "beta": 1.5,
+          "delta": 0.01,
+          "t_interval": [
+            "0.4",
+            "2.0"
+          ],
+          "I": "0.00592541549722728550959082",
+          "I_over_delta": "0.592541549722728550959082",
+          "C_beta": "0.595882323410913857160972",
+          "relative_error": "0.0056064319362",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 1.5,
+          "delta": 0.0001,
+          "t_interval": [
+            "0.4",
+            "2.0"
+          ],
+          "I": "0.0000595848938837172416394555",
+          "I_over_delta": "0.595848938837172416394555",
+          "C_beta": "0.595882323410913857160972",
+          "relative_error": "5.60254473574e-5",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 1.5,
+          "delta": 1e-06,
+          "t_interval": [
+            "0.4",
+            "2.0"
+          ],
+          "I": "0.000000595881989567557643451676",
+          "I_over_delta": "0.595881989567557643451676",
+          "C_beta": "0.595882323410913857160972",
+          "relative_error": "5.60250477481e-7",
+          "tolerance_test_applies": true,
+          "passed": true
+        },
+        {
+          "beta": 2.0,
+          "delta": 0.01,
+          "t_interval": [
+            "0.333333333333333333",
+            "1.0"
+          ],
+          "I": "0.00299190674556707508909043",
+          "I_over_delta": "0.299190674556707508909043",
+          "C_beta": "0.299971738632034073180781",
+          "relative_error": "0.00260379220685",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 2.0,
+          "delta": 0.0001,
+          "t_interval": [
+            "0.333333333333333333",
+            "1.0"
+          ],
+          "I": "0.0000299963944670324824593247",
+          "I_over_delta": "0.299963944670324824593247",
+          "C_beta": "0.299971738632034073180781",
+          "relative_error": "2.59823200172e-5",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 2.0,
+          "delta": 1e-06,
+          "t_interval": [
+            "0.333333333333333333",
+            "1.0"
+          ],
+          "I": "0.000000299971660694091627294131",
+          "I_over_delta": "0.299971660694091627294131",
+          "C_beta": "0.299971738632034073180781",
+          "relative_error": "2.59817617491e-7",
+          "tolerance_test_applies": true,
+          "passed": true
+        },
+        {
+          "beta": 3.0,
+          "delta": 0.01,
+          "t_interval": [
+            "0.25",
+            "0.5"
+          ],
+          "I": "0.0012440850652574099071294",
+          "I_over_delta": "0.12440850652574099071294",
+          "C_beta": "0.124537332911916962612383",
+          "relative_error": "0.00103443989978",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 3.0,
+          "delta": 0.0001,
+          "t_interval": [
+            "0.25",
+            "0.5"
+          ],
+          "I": "0.0000124536048308016120727844",
+          "I_over_delta": "0.124536048308016120727844",
+          "C_beta": "0.124537332911916962612383",
+          "relative_error": "1.03150105338e-5",
+          "tolerance_test_applies": false,
+          "passed": null
+        },
+        {
+          "beta": 3.0,
+          "delta": 1e-06,
+          "t_interval": [
+            "0.25",
+            "0.5"
+          ],
+          "I": "0.000000124537320066244382173501",
+          "I_over_delta": "0.124537320066244382173501",
+          "C_beta": "0.124537332911916962612383",
+          "relative_error": "1.03147163024e-7",
+          "tolerance_test_applies": true,
+          "passed": true
+        }
+      ],
+      "acceptance": "relative error < 1e-5 at delta=1e-6 for all four beta values"
+    },
+    "G3_dispersion_and_shell_slope": {
+      "passed": true,
+      "normalization": "A = G_eff c_a^2 p^4 C(beta)/(c_T E) > 0; s=omega'-E",
+      "edge_spectral_density": "-Im Sigma_R(E+s,p)=A*s*Theta(s)+O(s^2)",
+      "PV_identity": "PV integral_0^Omega s/(s-epsilon) ds = Omega + epsilon*log(|Omega-epsilon|/|epsilon|)",
+      "nonanalytic_real_part": "-(A/pi)*epsilon*log(Omega/|epsilon|) plus regular terms",
+      "derivative": "-(A/pi)*(log(|Omega-epsilon|/|epsilon|)-epsilon/(Omega-epsilon)-1)",
+      "pv_numeric_checks": [
+        {
+          "symmetric_exclusion": "1.0e-5",
+          "numeric_PV": "0.843674478524670214941729",
+          "analytic_PV": "0.843694478524670214941729",
+          "absolute_error": "2.0e-5"
+        },
+        {
+          "symmetric_exclusion": "1.0e-7",
+          "numeric_PV": "0.843694278524670214941729",
+          "analytic_PV": "0.843694478524670214941729",
+          "absolute_error": "2.0e-7"
+        },
+        {
+          "symmetric_exclusion": "1.0e-9",
+          "numeric_PV": "0.843694476524670214941729",
+          "analytic_PV": "0.843694478524670214941729",
+          "absolute_error": "2.0e-9"
+        }
+      ],
+      "derivative_numeric_checks": [
+        {
+          "epsilon_over_omega": "0.0125",
+          "finite_difference": "-1.81644884971315685637",
+          "analytic_derivative": "-1.816448849704142448103",
+          "absolute_error": "9.0144083e-12"
+        },
+        {
+          "epsilon_over_omega": "0.000125",
+          "finite_difference": "-4.321951014174482254623",
+          "analytic_derivative": "-4.321951014165463474938",
+          "absolute_error": "9.0187797e-12"
+        },
+        {
+          "epsilon_over_omega": "1.25e-6",
+          "finite_difference": "-6.814065991931949013763",
+          "analytic_derivative": "-6.814065991922930233654",
+          "absolute_error": "9.0187801e-12"
+        }
+      ],
+      "conclusion": "at fixed p>0 the TT self-energy frequency derivative diverges logarithmically at the y=1 edge; the edge value itself is finite"
+    },
+    "G4_source_scope_patch_replay_latex": {
+      "passed": true,
+      "source_sha256": "c0949944ae01dfb93f0fdcb853c14ef286ba9ffdf5418c3f0246de6221c5ee23",
+      "original_archive_main_tex_byte_match": true,
+      "frozen_input_hashes_unchanged_after_checks": true,
+      "target_paragraph_count": 1,
+      "generated_patch": "[local path withheld]/replacement.patch",
+      "patch_replay": "GNU patch -p1 succeeded in a temporary copy; patched bytes equal generated candidate",
+      "latex_smoke": "pdflatex -halt-on-error succeeded for complete replacement text in isolated minimal document",
+      "source_modified": false
+    }
+  },
+  "scope": [
+    "Specified two-derivative EFT TT cut and its stated normalization only.",
+    "Fixed finite beta>1; beta->1+ is nonuniform and not covered.",
+    "The calculation does not include spin-0/1, other channels, local matching, resummation, or a complete dressed spectral function.",
+    "The logarithmic derivative rules out a finite first-order TT shell slope from this isolated edge term at fixed p; it does not prove absence of a full dressed pole/resonance or determine its exact slope.",
+    "The formal on-shell self-energy insertion is O(G_eff p^4 log(Lambda/p)) at most for the cut contribution and is subleading to p^2; this is not an all-orders IR-pole theorem."
+  ],
+  "elapsed_seconds": 0.705
+}

@@ -1,0 +1,323 @@
+{
+  "schema": "p008-v5/tier-ii/1",
+  "all_passed": true,
+  "scope": "Encoded exact identities and finite examples only; no whole-manuscript physical proof.",
+  "source_sha256": {
+    "verify_symbolic_v5.py": "4ebccddd64cc5e991f0fbe3cee9b46eb01f8141b959adf23f2ae5bd0f6dc58fa",
+    "nonlean_v5_exact_endgame.py": "0b0117249dfe7bc7c8bdb8be70c432616dbfe4c7eec3ef93a79f7e8542fe5b80",
+    "nonlean_v5_goldstone_exact.py": "a472c06f503e459326c0fff6b5debf8b17c504f6a39ac02aafe7efa37cb42ab2",
+    "nonlean_v5_exact_baseline.py": "2ce237eee5da4622da65478ca3a2682f937c1ec14bf4412e6e52bb651ad898fc",
+    "verify_symbolic_v41.py": "2ce237eee5da4622da65478ca3a2682f937c1ec14bf4412e6e52bb651ad898fc"
+  },
+  "inherited_v41": {
+    "tier": "II_exact_symbolic_zero_float_v4.1",
+    "runtime": {
+      "python": "3.14.5",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0"
+    },
+    "scope": "Exact identities and specified finite examples only; no nonlinear trapping region or microscopic derivation is certified.",
+    "verifier_sha256": "2ce237eee5da4622da65478ca3a2682f937c1ec14bf4412e6e52bb651ad898fc",
+    "checks": {
+      "sec2_kinematics_and_tolman": {
+        "sl2_det_exact": "(c1 - c2)**2*(c1 + c2)**2/(c1**4*c2**4)",
+        "sl4_exact_rational_dim": 15,
+        "qca_oneway_threshold": "4/7",
+        "qca_twoway_threshold": "56/65",
+        "tolman_benchmark_exact": "-125/578",
+        "predicates_executed": {
+          "rotation_span": 1,
+          "sl2_basis": 1,
+          "sl4_closure": 1,
+          "elliptic_trace": 1,
+          "tolman_one_way": 1,
+          "tolman_two_way": 1,
+          "tolman_return": 1
+        },
+        "passed": true
+      },
+      "sec3_rg_exposure_and_network_rhs": {
+        "counterexample_I_eff": "99/2000",
+        "generalized_marginal_exposures": {
+          "m=2,p=2": "g0/B",
+          "m=3,p=4": "g0**2/(2*B)",
+          "m=4,p=5": "g0**2/(2*B)"
+        },
+        "network_four_thirds_direct_rhs_exact_N3_N4": true,
+        "predicates_executed": {
+          "rg_counterexample": 1,
+          "generalized_exposure": 3,
+          "logistic_identity": 1,
+          "network_energy": 2
+        },
+        "passed": true
+      },
+      "sec3_microscopic_gny_and_fold": {
+        "clifford_box_ratio": "1/3",
+        "exact_angular_integrals": {
+          "I_tau": "2/(r*(r**2 + 2*r + 1))",
+          "I_x": "2*(2*r + 1)/(3*r*(r**2 + 2*r + 1))",
+          "I_g": "2/(r*(r + 1))",
+          "B12": "2*sqrt(r1)*sqrt(r2)*(r1 - r2)/(r1**2 - r2**2)"
+        },
+        "gny_7var_block_lower_triangular": true,
+        "gny_7var_exact_eigenvalues": [
+          "-3/2",
+          "-1",
+          "-2/3",
+          "-1/2",
+          "-sqrt(10)",
+          "-9*sqrt(10)/10",
+          "-3*sqrt(10)/5"
+        ],
+        "static_fold_rho_c_n1_n3": [
+          3,
+          "1/3"
+        ],
+        "static_fold_rho_c_n2_O4_exception": 1,
+        "predicates_executed": {
+          "clifford_chirality": 4,
+          "clifford_anticommutator": 16,
+          "vertex_pure": 1,
+          "vertex_mixed": 1,
+          "propagator_conjugation": 1,
+          "box_trace": 1,
+          "time_integral": 1,
+          "space_integral": 1,
+          "vertex_integral": 1,
+          "mixed_integral": 1,
+          "chiral_ising_slope": 1,
+          "chiral_ising_n4": 1,
+          "fixed_point": 1,
+          "velocity_block": 1,
+          "yukawa_block": 1,
+          "jacobian_spectrum": 1,
+          "fold_n1_hi": 1,
+          "fold_n1_lo": 1,
+          "fold_n3_hi": 1,
+          "fold_n2": 1
+        },
+        "passed": true
+      },
+      "sec4_record_quotient_dewitt_qfi": {
+        "record_quotient_ranks": {
+          "D=2": {
+            "unequal_speeds": 4,
+            "equal_speeds": 2
+          },
+          "D=3": {
+            "unequal_speeds": 6,
+            "equal_speeds": 3
+          },
+          "D=4": {
+            "unequal_speeds": 8,
+            "equal_speeds": 4
+          }
+        },
+        "dewitt_ranks": {
+          "D=3": {
+            "lambda_K=1": 3,
+            "lambda_K!=1": 4
+          },
+          "D=4": {
+            "lambda_K=1": 4,
+            "lambda_K!=1": 5
+          },
+          "D=5": {
+            "lambda_K=1": 5,
+            "lambda_K!=1": 6
+          },
+          "D=6": {
+            "lambda_K=1": 6,
+            "lambda_K!=1": 7
+          }
+        },
+        "qfi_gap_D3": "2/3",
+        "predicates_executed": {
+          "record_unequal_rank": 9,
+          "record_equal_rank": 9,
+          "dewitt_rank": 4,
+          "dewitt_degeneracy": 1,
+          "qfi_projector_gap": 1
+        },
+        "passed": true
+      },
+      "sec4_aether_donald_and_appB": {
+        "disformal_sources_Z_Y_independent": true,
+        "disformal_J_mu_identically_zero": true,
+        "cherenkov_integral": "(beta - 1)**2*(3*beta**2 + 9*beta + 8)/(15*(beta + 1))",
+        "graviton_decay_integral": "(bt - 1)**2*(bt + 1)**2/(30*bt**4)",
+        "one_loop_tt_uv_plateau": "16/(15*(beta + 1))",
+        "hypercube_vertex_min_exact": "19/100",
+        "donald_mixture_modular_ratio": "c2/c1",
+        "ads2_surface_gravity": "a_bh/L_ads",
+        "replica_det_I_minus_R": "2 - 2*cos(th)",
+        "predicates_executed": {
+          "static_source_independence": 1,
+          "static_energy": 1,
+          "static_momentum": 1,
+          "static_current": 1,
+          "cherenkov_integral": 1,
+          "decay_integral": 1,
+          "plateau_integral": 1,
+          "vertex_margin": 96,
+          "vertex_positivity": 16,
+          "modular_ratio": 1,
+          "ads2_horizon": 1,
+          "ads2_surface_gravity": 1,
+          "replica_determinant": 1
+        },
+        "passed": true
+      }
+    },
+    "all_passed": true
+  },
+  "A1_zero_momentum_Ward": {
+    "status": "PASS_EXACT_SYMBOLIC",
+    "sectors": [
+      {
+        "sector": 1,
+        "M2_4pt_plus_M2_tad_in_G_D": "2*(-G12*kappa*v2 + lambda1*v1*(D1_inv - G11))/v1",
+        "bubble_p0_equals_M2_4pt_plus_M2_tad": true,
+        "integrand_level_residual": "0"
+      },
+      {
+        "sector": 2,
+        "M2_4pt_plus_M2_tad_in_G_D": "2*(-G12*kappa*v1 + lambda2*v2*(D2_inv - G22))/v2",
+        "bubble_p0_equals_M2_4pt_plus_M2_tad": true,
+        "integrand_level_residual": "0"
+      }
+    ]
+  },
+  "A2_exact_Feynman_projection_IBP": [
+    "resolvent_decomposition",
+    "feynman_onshell_delta",
+    "IBP_weight",
+    "IBP_kernel_and_boundary",
+    "resummation_q_bound",
+    "EOM_rank_two_and_onshell_invariance"
+  ],
+  "Goldstone_tree_and_independent_matching": {
+    "C": "kappa/(2*v1**2*v2**2*(kappa**2 - lambda1*lambda2))",
+    "K": "4*(r - 1)**5*(11*r**5 + 121*r**4 + 462*r**3 + 242*r**2 + 55*r + 5)/(1155*(r + 1)**6)",
+    "near_equal_K_over_r_minus_1_to_5": "8/165",
+    "quartic_kernel_on_tree_shell_with_independent_d": "A_tt*S_a**2 - A_tx*S_a + A_xx + d"
+  },
+  "TT15_fixed_beta_threshold_PV": {
+    "branch": "fixed beta>1, 0<s<beta-1",
+    "C_beta": "8*beta**2 - 4*beta*(beta**2 - 1)*log((beta + 1)/(beta - 1)) - 16/3",
+    "PV_above_shell": "L + epsilon*(-log(epsilon) + log(L - epsilon))",
+    "slope": "Re edge slope contains -(A/pi) log(Omega/|epsilon|)"
+  },
+  "finite_record_B1_B2": [
+    {
+      "jet_order": 0,
+      "degree_bound": 0,
+      "signed_response_gap": "-1/2"
+    },
+    {
+      "jet_order": 1,
+      "degree_bound": 1,
+      "signed_response_gap": "1/4"
+    },
+    {
+      "jet_order": 2,
+      "degree_bound": 2,
+      "signed_response_gap": "-5/32"
+    },
+    {
+      "jet_order": 3,
+      "degree_bound": 2,
+      "signed_response_gap": "-5/32"
+    },
+    {
+      "jet_order": 4,
+      "degree_bound": 3,
+      "signed_response_gap": "7/64"
+    },
+    {
+      "jet_order": 5,
+      "degree_bound": 3,
+      "signed_response_gap": "7/64"
+    },
+    {
+      "jet_order": 6,
+      "degree_bound": 4,
+      "signed_response_gap": "-21/256"
+    },
+    {
+      "jet_order": 7,
+      "degree_bound": 4,
+      "signed_response_gap": "-21/256"
+    },
+    {
+      "jet_order": 8,
+      "degree_bound": 5,
+      "signed_response_gap": "33/512"
+    }
+  ],
+  "restricted_B1_B2_B3": {
+    "B1_matter_source_and_history": [
+      {
+        "N": 2,
+        "derivative_order": 2,
+        "constraint_density_difference": "3",
+        "normalized_entropy_response_difference": "-1/2"
+      },
+      {
+        "N": 3,
+        "derivative_order": 4,
+        "constraint_density_difference": "-60",
+        "normalized_entropy_response_difference": "1/4"
+      },
+      {
+        "N": 4,
+        "derivative_order": 6,
+        "constraint_density_difference": "2520",
+        "normalized_entropy_response_difference": "-5/32"
+      },
+      {
+        "N": 5,
+        "derivative_order": 8,
+        "constraint_density_difference": "-181440",
+        "normalized_entropy_response_difference": "7/64"
+      },
+      {
+        "N": 6,
+        "derivative_order": 10,
+        "constraint_density_difference": "19958400",
+        "normalized_entropy_response_difference": "-21/256"
+      },
+      {
+        "N": 7,
+        "derivative_order": 12,
+        "constraint_density_difference": "-3113510400",
+        "normalized_entropy_response_difference": "33/512"
+      },
+      {
+        "N": 8,
+        "derivative_order": 14,
+        "constraint_density_difference": "653837184000",
+        "normalized_entropy_response_difference": "-429/8192"
+      }
+    ],
+    "B2_reduced_fixed_cut": {
+      "energy": "M*p",
+      "curl_status": "assumed on the archived restricted zero-momentum branch; not independently evaluated in this verifier",
+      "moment_gap_q_squared": 15,
+      "matter_at_boundary": "no matter term only with support away from cut (or suitable BC)"
+    },
+    "B3_tree_initial_readout": {
+      "chain": {
+        "delta_rho": "-23*g**2*kappa**2/(32*(5*kappa**2 - 1))",
+        "kappa2_coefficient": "23*g**2/32",
+        "radial_determinant": "-8*(5*kappa**2 - 1)"
+      },
+      "equal_portal": {
+        "delta_rho": "0",
+        "kappa2_coefficient": "0",
+        "radial_determinant": "8*(kappa - 1)**2*(2*kappa + 1)"
+      }
+    }
+  }
+}

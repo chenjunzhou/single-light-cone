@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-14",
+  "host": "macOS arm64",
+  "elan": "4.5.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "lake": "5.0.0-src+b35cb10",
+  "python": "3.14.5",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "locked_git_checkouts": 9,
+  "full_verifier_status": "PASS_SCOPED_V53",
+  "tier_i": {
+    "status": "PASS_SCOPED_TIER_I_KERNEL",
+    "theorems": 54,
+    "definitions": 2,
+    "sorry": 0,
+    "custom_axioms": 0,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "tier_ii": "PASS_SCOPED_EXACT",
+  "tier_iii": "PASS_SCOPED_NUMERIC",
+  "limitations": [
+    "This verifies the shipped Lean declarations and encoded finite/exact/numerical checks only; it does not formally verify the whole manuscript.",
+    "Tier III records 13 of 26 Binder rows outside the point-estimate tolerance; these are diagnostic estimates and do not fail the verifier under its declared policy.",
+    "No raw Monte Carlo chains are distributed; Binder values are point-estimate diagnostics.",
+    "No full physical interpretation, novelty claim, or experimental fit is machine certified."
+  ]
+}

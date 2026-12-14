@@ -1,0 +1,163 @@
+% v5.1 bounded comparison: curvature completion and static radial response.
+\subsection{Curvature Completions and a Static Radial Response}
+\label{sec:v51-boundary}
+
+Could the conformal improvement missing from the minimal stress tensor restore the information needed for the ball response? We vary the curvature coupling $\xi_a R F_a^2$ while keeping the flat theory, physical metric, preparations and modular response fixed. We then return to the symmetric portal of Sec.~\ref{sec:tree-record} and ask what the radial gradients reveal when the phase profile is held fixed.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}Y@{}}
+\toprule
+Completion / model & Fixed / varied datum & Established result \\
+\midrule
+Minimal coupling ($\xi_a=0$) & Free flat matter, compact common-profile data; minimal curvature coupling. & Initial matter sources are speed-blind and miss the equal-speed ball contact term, while modular response tracks $\sum_a P_a/c_a$. \\
+Uniform conformal ($\xi_a=1/6$) & Same flat theory, preparations, and metric; common conformal coupling. & Restores the equal-speed ball control; at unequal speeds, finite time jets retain bounded polynomial degree and admit matched mixtures with distinct responses ($N\ge K_m+2$). \\
+Speed-adapted ($\xi_a=1/(6c_a)$) & Same flat theory and preparations; sector-dependent curvature coupling. & Instantaneous density records the inverse-speed modular moment directly; the couplings $\xi_a$ are independent Wilson data unfixed by flat matter. \\
+Static radial response & Externally fixed phase, relaxed radial fields, $H=aI+b\mathbf 1\mathbf 1^T$ and distinct $q_a=c_a^2$. & Separates the specified moment-matched pair and recovers mixture weights at multiple scales. \\
+\bottomrule
+\end{tabularx}
+\caption{Covariant curvature completions of the free compact-data scalar family contrasted with the untruncated static radial response.}
+\label{tab:v51-NC-B1-B2}
+\end{table}
+
+\paragraph{Minimal, uniform conformal, and speed-adapted curvature couplings.}
+Let $q_a=c_a^2$ and use the spatial-gradient normalized flat fields $F_a=\sqrt{Z_a}\chi_a$. We keep the physical metric $g_{\mu\nu}$ fixed and add the covariant term
+\begin{equation}
+ \Delta S=-\frac12\int \dd^4x\,\sqrt{-g}\,R_g\sum_a\xi_a F_a^2 .
+ \label{eq:v51-curvature-action}
+\end{equation}
+It vanishes on the flat background, leaving both the flat equations of motion and the free modular response unchanged. Its coefficients $\xi_a$ are nevertheless independent curvature Wilson parameters: unlike the shift-symmetric Goldstone portal of Sec.~\ref{sec:goldstone}, this free-scalar record model carries no curved-space shift symmetry forbidding $\xi_a R_g F_a^2$.
+
+With signature $(-,+,+,+)$, metric variation at flat $g_{\mu\nu}$ adds
+\begin{equation}
+ \Delta T_{\mu\nu}=\sum_a\xi_a(\eta_{\mu\nu}\Box-\partial_\mu\partial_\nu)F_a^2 .
+ \label{eq:v51-improved-stress}
+\end{equation}
+The independent aether source is unchanged. For time-symmetric compact data $F_a=f$, $\dot F_a=0$, with $f$ supported strictly inside the cut, the sector ADM density and the added spatial stress are
+\begin{align}
+ \rho_a&=\frac12|\nabla f|^2-\xi_a\Delta(f^2),\label{eq:v51-improved-density}\\
+ \Delta T_{ij,a}&=\xi_a\left[\delta_{ij}\bigl(\Delta f^2-2q_a f\Delta f\bigr)-\partial_i\partial_j f^2\right].
+ \label{eq:v51-improved-stress-ij}
+\end{align}
+On the common-profile mixture family, the span of the complete zeroth-order source rows, including normalization, is exactly $\operatorname{span}\{\mathbf 1,\boldsymbol\xi,\mathbf q\boldsymbol\xi\}$. Indeed, integrating the density gives the normalization row; the nonzero function $\Delta(f^2)$ isolates $\boldsymbol\xi$; and the term proportional to $q_a\xi_a f\Delta f$ in the spatial stress isolates $\mathbf q\boldsymbol\xi$. The latter profile is not identically zero, since $\int f\Delta f=-\int|\nabla f|^2\ne0$ for nonconstant compact $f$. Thus equality of complete source records is not merely implied by equality of these moments: on this family these are precisely the sector rows available at this order.
+
+\begin{proposition}[Covariant curvature completions on the compact-data family]\label{prop:curvature-completions}
+For the free massless scalar sectors with common-profile compact coherent data $F_a(0)=f$, $\dot F_a(0)=0$ strictly inside a spatial ball $B_R$ (or half-space $W$) and curvature coupling~\eqref{eq:v51-curvature-action}, the modular response is
+\begin{equation}
+ \mathcal E_P=C(f)\sum_a\frac{P_a}{c_a},
+ \label{eq:v51-inverse-speed-response}
+\end{equation}
+with $C(f)$ in Eq.~\eqref{eq:record-modular-kernels}, and the three curvature completions separate as follows:
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+  \item \textbf{Minimal vs.\ equal-speed conformal control}: Under minimal coupling ($\xi_a=0$), all instantaneous sources are independent of $q_a$ and miss the compact-data ball contact term even at equal speeds. Setting $\xi=1/6$ at equal speed $c$ restores the exact ball functional
+  \begin{equation}
+   \mathcal E_B=\frac{2\pi}{c}\int_{B_R}w_R\rho_{\rm imp}\,\dd^3x,
+   \qquad w_R=\frac{R^2-r^2}{2R},\qquad
+   \rho_{\rm imp}=\frac{\dot F^2}{2c^2}+\frac{|\nabla F|^2}{2}-\frac16\Delta(F^2).
+   \label{eq:v51-ball-improved}
+  \end{equation}
+  \item \textbf{Uniform conformal coupling at unequal speeds}: Setting $\xi_a=1/6$ for all sectors, every source time jet through order $m$ is a polynomial in $q_a$ of degree at most
+  \begin{equation}
+   K_m=\left\lfloor\frac{m}{2}\right\rfloor+1 .
+   \label{eq:v51-Km}
+  \end{equation}
+  Hence for any fixed $m$ and $N\ge K_m+2$ distinct positive nodes $q_a$, the barycentric probability mixtures
+  \begin{equation}
+   \omega_a=\frac{1}{\prod_{b\ne a}(q_a-q_b)},\qquad
+   W_+=\sum_a\omega_a^+=\sum_a\omega_a^-,\qquad
+   P_a=\frac{\omega_a^+}{W_+},\quad Q_a=\frac{\omega_a^-}{W_+},
+   \label{eq:v51-barycentric-mixtures}
+  \end{equation}
+  match all source jets through order $m$ while separating the modular response:
+  \begin{equation}
+   \frac{\mathcal E_P-\mathcal E_Q}{C(f)}
+   =\frac{1}{W_+}\sum_a\omega_a q_a^{-1/2}\ne0 .
+   \label{eq:v51-b1-response-gap}
+  \end{equation}
+  \item \textbf{Speed-adapted coupling}: Setting $\xi_a=1/(6c_a)$, equality of the instantaneous improved density~\eqref{eq:v51-improved-density} whenever $\Delta(f^2)\ne 0$ directly enforces the inverse-speed modular moment identity
+  \begin{equation}
+   \sum_a(P_a-Q_a)\xi_a=\frac16\sum_a\frac{P_a-Q_a}{c_a}=0.
+   \label{eq:v51-adapted-record}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), to see that minimal sources miss the contact term even at a single speed $c$, pick $f_1,f_2\in C_c^\infty(B_R)$ with $f_1\equiv 1$ on a neighbourhood of $\operatorname{supp}f_2$, $f_2\ge 0$, and $f_2\not\equiv 0$; then $\nabla f_1$ and $\nabla f_2$ have disjoint supports, so the time-symmetric preparations $f_\pm=f_1\pm f_2$ share identical minimal stress tensors at $t=0$ ($|\nabla f_+|^2=|\nabla f_-|^2$), yet $\mathcal E_B[f_+]-\mathcal E_B[f_-]=\frac{4\pi}{Rc}\int_{B_R} f_1 f_2\,\dd^3x>0$. With $\xi=1/6$, $\Delta w_R=-3/R$ and compact support strictly inside $B_R$ allow integration by parts on $-\frac16\Delta(F^2)$, reproducing the contact term $+\pi(Rc)^{-1}\int F^2$ in Eq.~\eqref{eq:record-modular-kernels} (whereas the wedge weight $x^1$ is harmonic and adds no contact term; cf.\ Ref.~\cite{HerzogNishioka2016}). For (b), the free wave equation yields $\partial_t^{2j}F_a(0)=q_a^j\Delta^j f$ and vanishing odd field jets, so quadratic products with at most $m$ time derivatives have $q_a$-degree at most $\lfloor m/2\rfloor+1$ (the $+1$ coming from terms such as $\partial_t^2(F_a^2)$ in the improved spatial stress, while $1/q_a$ factors in the \ae{}ther source always multiply time derivatives and spatial derivatives leave $q_a$-degree unchanged). Lagrange interpolation gives $\sum_a\omega_a q_a^j=0$ for $0\le j\le K_m$, matching every jet through order $m$, whereas the sum in Eq.~\eqref{eq:v51-b1-response-gap} is a divided difference of $q^{-1/2}$, whose $(N-1)$st derivative has fixed nonzero sign on $q>0$. Part (c) follows immediately from the $\xi_a\Delta(f^2)$ term of Eq.~\eqref{eq:v51-improved-density}.
+\end{proof}
+
+A concrete three-sector witness makes the blindness sharp. Take squared speeds $q=(1,4,9)$ with mixtures $P=(5/8,0,3/8)$ and $Q=(0,1,0)$. Both have mean squared speed $\langle q\rangle=4$, so at uniform $\xi=1/6$ their initial sources agree point by point; yet their inverse-speed moments $\langle c^{-1}\rangle$ are $3/4$ and $1/2$, differing by $1/4$. Under the speed-adapted prescription $\xi_a=1/(6c_a)$, the mean curvature coupling itself shifts by $1/24$ and exposes the difference. Because both prescriptions coincide at $c_a=1$, no measurement of flat-space propagation alone can distinguish them.
+
+The order of the quantifiers matters here. For any prescribed finite jet order $m$ one can choose enough species to conceal a difference. With a fixed list of distinct speeds, sufficiently many independent moments determine the weights.
+
+\paragraph{Exact symmetric static radial response.}
+In the symmetric portal of Sec.~\ref{sec:tree-record}, the four-derivative energy density could not distinguish the preparations. Does the full radial propagator distinguish them? Take $N$ sectors with $v=1$, distinct $q_i>0$ and radial Hessian
+\begin{equation}
+ H=aI+b\mathbf 1\mathbf 1^{\mathsf T},\qquad a>0,\qquad a+Nb>0,
+ \label{eq:v51-radial-H}
+\end{equation}
+and $S=\operatorname{diag}(q_1,\ldots,q_N)$. An external source holds $F_i=Af$ fixed, with all other phases zero and $f$ smooth, nonzero and compactly supported. We define $E_i(A)$ as the field energy at the local minimum over radial displacements near the vacuum, excluding the apparatus. The constraint matters: without it the static phase equation would give $\nabla\cdot[(1+h_i)^2\nabla F_i]=0$. Multiplication by $F_i$ and integration then force $\nabla F_i=0$ near the vacuum.
+
+Put $g=|\nabla f|^2$. At $A=0$ the radial Hessian $H-S\Delta$ is strictly positive and invertible from $H^2(\mathbb R^3)^N$ to $L^2(\mathbb R^3)^N$. The implicit-function theorem gives the nearby radial minimum for small $A$:
+\begin{equation}
+ (H-S\Delta)h=-A^2g\,e_i+O(A^4),\qquad
+ h=-A^2(H-S\Delta)^{-1}(g e_i)+O(A^4),
+ \label{eq:v51-radial-IFT}
+\end{equation}
+The constrained energy retains the full spatial-gradient resolvent:
+\begin{equation}
+ E_i(A)=\frac{A^2}{2}\int g\,\dd^3x
+ -\frac{A^4}{2}\int\frac{\dd^3k}{(2\pi)^3}\,|\widetilde g(\mathbf k)|^2 R_i(|\mathbf k|^2)
+ +O(A^6),\qquad
+ R_i(t)=\bigl[(H+tS)^{-1}\bigr]_{ii}.
+ \label{eq:v51-radial-energy}
+\end{equation}
+
+\begin{theorem}[Exact quartic-kernel separation and multi-scale weight reconstruction]\label{thm:static-radial}
+For the prescribed phases above, assume the positivity conditions~\eqref{eq:v51-radial-H} and distinct $q_1,\dots,q_N>0$. Expand each analytic resolvent kernel around $t=0$ as
+\begin{equation}
+ R_i(t)=\sum_{j=0}^{N-1}r_{j,i}t^j+O(t^N),\qquad
+ r_{j,i}=[t^j]\bigl[(H+tS)^{-1}\bigr]_{ii}.
+ \label{eq:v51-radial-taylor}
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+  \item For every $K\le N-1$, the Taylor-coefficient rows $(r_{j,i})_{i=1}^N$ ($0\le j\le K$) span exactly the Vandermonde moment rows $(q_i^j)_{i=1}^N$ and hence have full rank $K+1$.
+  \item For any barycentric signed weight $w=P-Q$ with $\sum_i w_i q_i^j=0$ ($0\le j\le N-2$) and $M=\sum_i w_i q_i^{N-1}\ne 0$, the exact all-$t$ identity
+  \begin{equation}
+   \sum_{i=1}^N w_i R_i(t)=\frac{(-1)^{N-1}M\,t^{N-1}}{D(t)},\qquad D(t)=\det(H+tS)>0
+   \label{eq:v51-exact-radial-identity}
+  \end{equation}
+  holds for all $t\ge 0$. Consequently, the quartic energy difference in Eq.~\eqref{eq:v51-radial-energy}---and hence the full local-branch energy difference for all sufficiently small nonzero $A$---has a fixed nonzero sign for every nonzero smooth compact profile $f$.
+  \item Measuring the quartic energy coefficient on $N$ dilated profiles $f_{L_i}(\mathbf x)=f(\mathbf x/L_i)$ with $L_i^{-2}=h\tau_i$ (distinct $\tau_i>0$) yields a full-rank linear system for all sufficiently small $h>0$, uniquely determining arbitrary mixture weights at quartic order.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $H+tS$ is positive definite for all $t\ge 0$, $D(t)=\det(H+tS)>0$ and the cofactor formula gives
+\begin{align}
+ D(t)R_i(t)&=\prod_{j\ne i}(a+tq_j)+b\sum_{k\ne i}\prod_{j\ne i,k}(a+tq_j),\label{eq:v51-cofactor}\\
+ [t^l]\bigl(DR_i\bigr)&=c_l e_l(q_{\ne i}),\quad
+ c_l=a^{N-2-l}\bigl[a+b(N-1-l)\bigr]\ (0\le l\le N-2),\quad c_{N-1}=1 ,
+ \label{eq:v51-cofactor-coeff}
+\end{align}
+where $e_l$ is the degree-$l$ elementary symmetric polynomial. Every $c_l$ is strictly positive because $a+br>0$ for each integer $0\le r\le N-1$ by convexity between the endpoint inequalities $a>0$ and $a+Nb>0$. Using the Newton-type expansion
+\begin{equation}
+ e_l(q_{\ne i})=\sum_{j=0}^l(-q_i)^j e_{l-j}(q_1,\ldots,q_N),
+ \label{eq:v51-elementary}
+\end{equation}
+whose leading term in $q_i$ is $(-1)^l q_i^l$, the first $K+1$ Taylor rows of $DR_i$ span precisely $(q_i^j)_{i=1}^N$ ($0\le j\le K$). Dividing by the common scalar series $D(t)$ is an invertible lower-triangular row operation with diagonal $D(0)^{-1}>0$, proving (a). Contracting Eqs.~\eqref{eq:v51-cofactor}--\eqref{eq:v51-elementary} with $w$ cancels all powers $t^0,\dots,t^{N-2}$ in $D(t)\sum_i w_i R_i(t)$ and leaves $(-1)^{N-1} M t^{N-1}$, establishing Eq.~\eqref{eq:v51-exact-radial-identity}. Since $|\widetilde g(\mathbf k)|^2>0$ on a set of positive measure with $|\mathbf k|>0$ for every nonzero smooth compact $f$, the integrated quartic energy difference has fixed nonzero sign, and dominates the $O(A^6)$ remainder for small nonzero $A$, proving (b). For (c), set $B=H^{-1/2}SH^{-1/2}>0$. For every $t\ge 0$, the exact resolvent identity $(H+tS)^{-1}=H^{-1/2}\bigl[\sum_{j=0}^{N-1}(-tB)^j+(-tB)^N(I+tB)^{-1}\bigr]H^{-1/2}$ together with $\|(I+tB)^{-1}\|_2\le 1$ yields the global remainder bound $\bigl|R_i(t)-\sum_{j=0}^{N-1}r_{j,i}t^j\bigr|\le t^N\|H^{-1}\|_2\|B\|_2^N$. Because $g=|\nabla f|^2\in C_c^\infty(\mathbb R^3)$ has finite Fourier moments $\mu_j=\int\frac{\dd^3k}{(2\pi)^3}|\widetilde g(\mathbf k)|^2|\mathbf k|^{2j}>0$ of all orders, scaling $f_L(\mathbf x)=f(\mathbf x/L)$ gives $g_L=L^{-2}g(\mathbf x/L)$ and
+\begin{equation}
+ \int\frac{\dd^3k}{(2\pi)^3}|\widetilde g_L(\mathbf k)|^2R_i(k^2)
+ =L^{-1}\sum_{j=0}^{N-1}\frac{\mu_j r_{j,i}}{L^{2j}}+O(L^{-2N-1}).
+ \label{eq:v51-scale-expansion}
+\end{equation}
+After subtracting the known $A^2$ term and dividing out $L_i^{-1}$, setting $L_i^{-2}=h\tau_i$ gives the $N\times N$ measurement matrix $M(h)=V\operatorname{diag}(h^j\mu_j)R+O(h^N)$, where $V_{ij}=\tau_i^j$ ($0\le j\le N-1$) is the invertible Vandermonde matrix in $\tau_i$ and $R_{ji}=r_{j,i}$ is the invertible moment-row matrix from (a). Left-multiplying by $\operatorname{diag}(h^{-j})V^{-1}$ yields
+\begin{equation*}
+ \operatorname{diag}(h^{-j})V^{-1}M(h)=\operatorname{diag}(\mu_j)R+O(h),
+\end{equation*}
+whose $h\to 0^+$ limit is invertible; hence $M(h)$ has full rank for all sufficiently small $h>0$.
+\end{proof}
+
+Theorem~\ref{thm:static-radial} concerns the classical energy at fixed phase, not quantum state tomography. Even with known speeds and kernel, large $L_i$ can make the inversion ill-conditioned.

@@ -1,0 +1,55 @@
+{
+  "status": "PASS_SCOPED_INTERNAL",
+  "runtime": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "rows": [
+    {
+      "n": 3,
+      "degree": 1,
+      "max_response_gap": 0.2500000000000001,
+      "twice_best_uniform_error": 0.24999999999999992,
+      "raw_primal_gap": 0.2500000000000001,
+      "raw_dual_bound": 0.24999999999999992,
+      "primal_dual_diff": 1.942890293094024e-16
+    },
+    {
+      "n": 4,
+      "degree": 2,
+      "max_response_gap": 0.15625,
+      "twice_best_uniform_error": 0.15624999999999997,
+      "raw_primal_gap": 0.15625,
+      "raw_dual_bound": 0.15624999999999997,
+      "primal_dual_diff": 2.7755575615628914e-17
+    },
+    {
+      "n": 5,
+      "degree": 1,
+      "max_response_gap": 0.4000000000000001,
+      "twice_best_uniform_error": 0.4000000000000001,
+      "raw_primal_gap": 0.4000000000000001,
+      "raw_dual_bound": 0.4000000000000001,
+      "primal_dual_diff": 0.0
+    },
+    {
+      "n": 6,
+      "degree": 3,
+      "max_response_gap": 0.16571428571428556,
+      "twice_best_uniform_error": 0.16571428571428598,
+      "raw_primal_gap": 0.16571428571428556,
+      "raw_dual_bound": 0.16571428571428598,
+      "primal_dual_diff": 4.163336342344337e-16
+    },
+    {
+      "n": 6,
+      "degree": 5,
+      "max_response_gap": 0.0,
+      "twice_best_uniform_error": 0.0,
+      "raw_primal_gap": -1.6653345369377348e-16,
+      "raw_dual_bound": 0.0,
+      "primal_dual_diff": 1.6653345369377348e-16
+    }
+  ]
+}

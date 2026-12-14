@@ -1,0 +1,178 @@
+\subsection{Energy Transfer in a Two-Speed Goldstone Model}
+\label{sec:goldstone}
+
+Lower the momentum of a fast excitation until it can no longer produce even the lightest radial quantum. Even below that threshold, the heavy radial fields mediate a local derivative interaction between the two Goldstone modes. Eliminating them yields the leading cross-sector portal; computing the one-loop bending of the two dispersion curves then reveals a counterintuitive self-protection mechanism that closes same-branch decay while sharply choking cross-sector radiation.
+
+\subsubsection{Stable Parent and Tree Matching}
+
+Let $X_a=|\Phi_a|^2-v_a^2$ for real two-component fields $\Phi_a$. In a common time coordinate and with $\hbar=1$, take
+\begin{align}
+ \mathcal L&=\frac12\sum_{a=1}^2\bigl[|\partial_t\Phi_a|^2-c_a^2|\nabla\Phi_a|^2\bigr]-V,\nonumber\\
+ V&=\tfrac14\lambda_1X_1^2+\tfrac14\lambda_2X_2^2+\tfrac12\kappa X_1X_2 .
+ \label{eq:gold-parent}
+\end{align}
+Choose $v_a,c_a,\lambda_a>0$, $c_1\ne c_2$, and $0<|\kappa|<\sqrt{\lambda_1\lambda_2}$. These inequalities make $V\ge0$ and the classical Hamiltonian bounded below. Both principal wave operators are hyperbolic with respect to the same time coordinate. A common rescaling of time leaves $c_1/c_2$ unchanged. The preferred-frame Hamiltonian is positive, without implying the stronger all-frame spectral condition~\cite{BrosEpstein2002}. We treat this parent as a finite-cutoff EFT and extract its finite one-loop derivative matching coefficients from continuum loop integrals.
+
+In the vacuum selected by $\Phi_a=(v_a,0)$, write $\Phi_a=(v_a+h_a)(\cos(\pi_a/v_a),\sin(\pi_a/v_a))$ for tree matching. The radial mass-squared matrix and the leading radial source are
+\begin{equation}
+ H=2\begin{pmatrix}\lambda_1v_1^2&\kappa v_1v_2\\
+ \kappa v_1v_2&\lambda_2v_2^2\end{pmatrix},\qquad
+ J_a=Q_a/v_a,\quad Q_a=(\partial_t\pi_a)^2-c_a^2|\nabla\pi_a|^2 .
+ \label{eq:gold-radial}
+\end{equation}
+With $m_-^2=\lambda_{\min}(H)>0$, the radial equation gives $h=H^{-1}J$ to leading derivative order. For frequencies and $c_a|\mathbf p|$ well below $m_-$ and below the corresponding regulator scales, substitution gives
+\begin{align}
+ \mathcal L_{\rm eff}&=\tfrac12\sum_a Q_a+\tfrac12J^{\mathsf T}H^{-1}J+O(\partial^6),\nonumber\\
+ \mathcal L_{\rm cross}&=C Q_1Q_2,\quad C=\frac{(H^{-1})_{12}}{v_1v_2}
+ =-\frac{\kappa}{2(\lambda_1\lambda_2-\kappa^2)v_1^2v_2^2}.
+ \label{eq:gold-match}
+\end{align}
+Here $[C]={\rm mass}^{-4}$. Independent residual reflections send each $\pi_a$ to $-\pi_a$ and forbid bilinear mixing and odd vertices in either species. Shift symmetry protects the absence of a Goldstone mass in the symmetry-broken phase (with the thermodynamic limit taken before removing the vacuum-selecting source~\cite{GoldstoneSalamWeinberg1962}) without relating the two kinetic terms; although the quartic portal is irrelevant at the Gaussian infrared fixed point, it mediates finite-energy scattering below the radial gap $m_-$.
+
+\subsubsection{One-Loop Slope and Curvature}
+
+For the loop calculation use instead the Cartesian transverse component, also denoted $\pi_a$ (the same linear interpolation at the vacuum). Put $P=(p_0,\mathbf p)$, $p=|\mathbf p|$, $S_a=c_a^2$, $S=\operatorname{diag}(S_1,S_2)$, and
+\begin{equation}
+ D_a(k)=k_0^2+S_a|\mathbf k|^2,\qquad
+ G(k)=[k_0^2 I+|\mathbf k|^2S+H]^{-1} .
+\end{equation}
+In this basis the cubic potential is $h^{\mathsf T}g_a\pi_a^2$ with $g_a=He_a/(2v_a)$ and $e_a$ the $a$th coordinate vector. The radial--Goldstone mixed block in the quadratic fluctuation determinant gives the momentum-dependent bubble $-4\int_k g_a^{\mathsf T}G(k+P)g_a/D_a(k)$, with $\int_k=\int d^4k/(2\pi)^4$. The factor $4$ includes the two orders of the mixed block in $\tfrac12\operatorname{Tr}\log$ and the convention $\tfrac12\pi\Gamma_E^{(2)}\pi$ for the quadratic action. At the shifted vacuum the tadpoles and vacuum displacement cancel the value at $P=0$. In fact $4g_a^{\mathsf T}Gg_a/D_a=[H_{aa}(D_a^{-1}-G_{aa})-H_{ab}G_{ba}]/v_a^2$, with $b\ne a$, which is the integrand of the two cancelling local contributions in a common symmetry-preserving prescription. Thus the momentum-dependent correction is
+\begin{equation}
+ \Delta\Gamma_{E,a}^{(2)}(P)=-4\int_k
+ \frac{g_a^{\mathsf T}[G(k+P)-G(k)]g_a}{D_a(k)} .
+ \label{eq:gold-bubble}
+\end{equation}
+The subtraction permits this routing for the continuum derivative coefficients. At fixed positive speeds, the second- and fourth-order radial UV integrals decay as $\int^\infty dr\,r^{-3}$ and $\int^\infty dr\,r^{-5}$, respectively, while in the IR the radial gap bounds $G$ and the single massless denominator gives at most $\int_0 dr\,r$. Because the radial resolvent remains invertible in a small complex neighbourhood of $P=0$ and the subtracted UV integrand is integrably dominated there, Taylor expansion under the continuum integral is justified (with finite-cutoff counterterms entering local matching as usual).
+
+At one loop, write the local inverse propagator as
+\begin{equation}
+ \Gamma_{E,a}^{(2)}(P)=Z_{t,a}p_0^2+Z_{x,a}p^2
+ +A_{tt,a}p_0^4+A_{tx,a}p_0^2p^2+A_{xx,a}p^4+O(P^6).
+ \label{eq:gold-local}
+\end{equation}
+Here $Z_{t,a}=1+\delta Z_{t,a}$ and $Z_{x,a}=S_a+\delta Z_{x,a}$. Inserting $\Delta K=(2k_0p_0+p_0^2)I+(2\mathbf k\cdot\mathbf p+p^2)S$ into $G(k+P)=G(k)\sum_{n\ge0}[-\Delta K G(k)]^n$ generates the five coefficients without commuting $G$ with $S$. For example, the kernels for $\delta Z_{t,a}$ and $\delta Z_{x,a}$ in Eq.~\eqref{eq:gold-bubble}, after spatial angle averaging, are $-G^2+4k_0^2G^3$ and $-GSG+(4/3)|\mathbf k|^2GSGSG$. The mixed $A_{tx,a}$ is the coefficient of one monomial, with no extra factor of two. Continuation $p_0^2\mapsto-(\omega+i0)^2$ gives the positive-frequency branch of the local kernel, $\omega_a=u_ap+\gamma_ap^3+O(p^5)$. At strict one loop with no tree-level four-derivative quadratic terms,
+\begin{align}
+ u_a^2&=S_a+\delta Z_{x,a}-S_a\delta Z_{t,a},\nonumber\\
+ \gamma_a&=\frac{\mathcal B_a}{2c_a},\qquad
+ \mathcal B_a=S_a^2A_{tt,a}-S_aA_{tx,a}+A_{xx,a}.
+ \label{eq:gold-project}
+\end{align}
+Replacing $c_a$ by $u_a$ in the quartic projection changes only higher-loop terms. The radial--Goldstone bubble has no physical cut below $m_-$, since the radial energy is at least $m_-$ at every spatial momentum. Multi-Goldstone cuts first appear at higher loop order.
+
+The sign of $\gamma_a$ depends on a cancellation among three coefficients. It becomes transparent if we perform the on-shell projection before the final integrations. The squared difference $(S_b-S_a)^2$ then multiplies an integral of fixed sign.
+
+\begin{theorem}[Strict one-loop negative dispersion curvature]\label{thm:goldstone-curvature}
+For the two-speed $O(2)\times O(2)$ parent~\eqref{eq:gold-parent} with $0<|\kappa|<\sqrt{\lambda_1\lambda_2}$, let $\eta=H_{ab}$ ($b\ne a$), $h_i=H_{ii}$, $\mu=(1-u)h_a+uh_b$, $q=4\eta^2(1-u)u/\mu^2$, and $W=S_a+tu(S_b-S_a)$ for $0\le t,u\le 1$ (with integration variable $u$ unrelated to $u_a$). The continuum one-loop on-shell quartic projection~\eqref{eq:gold-project} satisfies the exact integral representation
+\begin{equation}
+ \mathcal B_a=-\frac{3S_a^2(S_b-S_a)^2}{16\pi^2v_a^2}
+ \int_0^1\!dt\int_0^1\!du\,
+ \frac{t^2u(1-t)^2}{W^{7/2}}
+ \left[\frac{1}{\sqrt{1-q}}-1\right].
+ \label{eq:gold-negative}
+\end{equation}
+Whenever $c_1\ne c_2$ and $\kappa\ne 0$, one has $0\le q\le\eta^2/(h_a h_b)<1$, so $\mathcal B_a<0$ and $\gamma_a=\mathcal B_a/(2c_a)<0$ strictly in both sectors for either sign of the portal coupling. Conversely, $\mathcal B_a=0$ identically in both the decoupled ($\kappa=0$) and equal-speed ($c_1=c_2$) limits.
+\end{theorem}
+
+\begin{proof}
+Set $A=D_a(k+P)+h_a$ and $B=D_b(k+P)+h_b$, and expand $(He_a)^{\mathsf T}G(k+P)(He_a)$ as $h_a^2/A+\sum_{n\ge1}\eta^{2n}(A-h_a)^2/(A^{n+1}B^n)$. Since $H$ is positive definite, $|\eta^2/(AB)|$ is bounded strictly below unity on real Euclidean momenta and remains so in a small complex neighbourhood of $P=0$. Assign Feynman parameters $x,y,d=1-x-y$ to $A,B,D_a(k)$. The shifted denominator has constant term $M=xh_a+yh_b$, and on the tree shell its $p^2$ coefficient is $d^2 S_a y(S_b-S_a)/[S_a+y(S_b-S_a)]$; the leading term $h_a^2/A$ therefore contributes zero on shell. In the $n$th term the three weights from $(A-h_a)^2$ combine to $\tfrac12\partial_x^2 F_n$, where
+\begin{equation}
+ F_n=\frac{\Gamma(2n)}{\Gamma(n+1)\Gamma(n)}\,
+       \frac{x^n y^{n-1}}{M^{2n}} .
+\end{equation}
+At fixed $0<y<1$, the quartic weight, apart from common factors,
+obeys
+\[
+ \frac12\int_0^{1-y}\dd x\,d^4\partial_x^2 F_n
+ =6\int_0^{1-y}\dd x\,d^2 F_n
+ -\frac{\delta_{n1}(1-y)^4}{2(yh_b)^2} .
+\]
+Indeed, $F_n(0,y)=0$ and $\partial_x F_n(0,y)=\delta_{n1}/(yh_b)^2$.
+The last term cancels the $1/B$ term at $n=1$, while $d^4$ and its
+first derivative vanish at $d=0$. This cancellation applies to the on-shell quartic projection. At second order off shell the upper boundary contributes a term proportional to $p_0^2+S_a p^2$, which must be retained for the individual kinetic coefficients. With $x=t(1-u)$, $y=tu$,
+\[
+ t\sum_{n\ge1}\eta^{2n}F_n
+ =\frac{1}{2u}\sum_{n\ge1}\binom{2n}{n}(q/4)^n
+ =\frac{(1-q)^{-1/2}-1}{2u} .
+\]
+The Jacobian removes the $1/t$ singularity, and $q=O(u)$ with
+$\sup q<1$ gives a bounded sum at $u=0$. Multiplying by
+$-S_a^2(S_b-S_a)^2y^2/(16\pi^2v_a^2W^{7/2})$ and including the
+factor 6 yields Eq.~\eqref{eq:gold-negative}. For nonzero $\eta$, the integrand is strictly positive in the interior of the unit square. The overall prefactor is negative whenever $S_a\ne S_b$, so $\mathcal B_a<0$ for unequal speeds. The projection vanishes in the decoupled limit through $q=0$, and in the equal-speed limit through the prefactor $(S_b-S_a)^2$.
+\end{proof}
+
+The decoupled and equal-speed limits also provide exact analytic controls on the individual derivative coefficients: rescaling the spatial loop momentum by $c_a$ leaves a rotationally invariant Euclidean integral in $p_0^2+S_ap^2$, giving
+\begin{align}
+ \delta Z_{t,a}&=\frac{h_a}{32\pi^2c_a^3v_a^2},\quad
+ \delta Z_{x,a}=S_a\delta Z_{t,a},\nonumber\\
+ A_{tt,a}&=-\frac{1}{96\pi^2c_a^3v_a^2},\quad
+ A_{tx,a}=2S_aA_{tt,a},\quad A_{xx,a}=S_a^2A_{tt,a}.
+ \label{eq:gold-controls}
+\end{align}
+Independent ordered-matrix and Feynman-parameter quadratures of this one-loop bubble agree to $1.6\times10^{-17}$ in maximum absolute difference across all five coefficients and twelve benchmark and control rows in input units.
+
+\subsubsection{A Finite Threshold for the Curvature Sign}
+
+The on-shell combination is the physical one at this order. Under the perturbatively invertible redefinition $\pi_a=(1+\alpha p_0^2+\beta p^2)\chi_a$ the fourth-order kernel shifts by $2(p_0^2+S_ap^2)(\alpha p_0^2+\beta p^2)$, which vanishes on the two-derivative shell. A finite change of scheme with all coefficients rematched likewise cannot change the dispersion. By contrast the independent Euclidean term $\tfrac12 d_a(\nabla^2\pi_a)^2$ respects the shifts, reflections and spatial rotations, and changes the quadratic kernel by $d_ap^4$. Positive $d_a$ adds spatial stiffness without introducing higher time derivatives. With two-derivative matching held fixed and $d_a$ counted at one-loop order,
+\begin{equation}
+ \gamma_a=\frac{\mathcal B_a+d_a}{2c_a},\qquad d_a^*=-\mathcal B_a .
+ \label{eq:gold-threshold}
+\end{equation}
+The coefficient is negative for $d_a<d_a^*$ and positive for $d_a>d_a^*$. Equality cancels the $p^3$ term at this order only. In a general match, $d_a$ is replaced by the on-shell projection of the added quartic kernel; for a tree-level deformation one must also count its products with the loop shifts of $u_a$ and $Z_{t,a}$ at the relevant order.
+
+For $(\lambda_1,\lambda_2,\kappa)=(0.1,0.2,0.03)$, $v_1=v_2=1$ in input mass units, and $(c_1,c_2)=(2,1)$, one finds $m_-=0.428230$ and $(u_1,u_2)\simeq(1.99999779,1.00000259)$ at strict one loop. In the same units the sign thresholds are $(d_1^*,d_2^*)=(1.24755\times10^{-5},6.85134\times10^{-6})$, and the undeformed coefficients are $(\gamma_1,\gamma_2)=(-3.11887,-3.42567)\times10^{-6}$; both $d_a$ and $\gamma_a$ have units of inverse mass squared. Figure~\ref{fig:goldstone-matching} compares the two thresholds, which set finite bounds on local Wilson coefficients rather than an energy threshold for cross-sector exchange.
+
+For an increasing, strictly concave dispersion with $E(0)=0$, splitting a momentum among several daughters raises their total energy; the triangle inequality extends this conclusion to noncollinear momenta. Negative curvature therefore closes same-branch $1\to3$ decay at sufficiently low momentum. A strictly concave slow branch also closes slow-parent decay into fast daughters. A fast parent can nevertheless emit slower modes, so cross-sector phase space must be checked separately.
+
+\subsubsection{Finite-Energy Exchange and Spectral Readout}
+
+Return to the polar phases of Eq.~\eqref{eq:gold-radial}. Let $c_f>c_s$ be the tree speeds and $r=c_f/c_s$.
+
+\begin{proposition}[Leading fast-to-slow decay and off-shell slow cut]\label{prop:goldstone-exchange}
+Retain the tree-matched vertex $C Q_s Q_f$ in Eq.~\eqref{eq:gold-match} and work to order $C^2$ with linear dispersions at fixed $r>1$.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+  \item \textbf{Fast-to-slow partial width}: For fixed $r>1$, the decay $f(\mathbf p)\to f(\mathbf k)+s(\mathbf q_1)+s(\mathbf q_2)$ has nonzero phase space at arbitrarily small nonzero $p$ within the matched low-energy regime, with leading partial width
+  \begin{align}
+   \Gamma_{f\to fss}^{\rm lead}(p)&=\frac{C^2p^9 c_f^2 c_s}{256\pi^3}K(r),\nonumber\\
+   K(r)&=\frac12\int_0^1dx\int_0^{\min(4x,A)}d\Delta\,
+               \Delta^2(A-\Delta)^2\nonumber\\
+   &=\frac{4(r-1)^5(11r^5+121r^4+462r^3+242r^2+55r+5)}{1155(r+1)^6} ,
+   \label{eq:gold-rate}
+  \end{align}
+  where $A=(r^2-1)(1-x)^2$. In particular, $\Gamma^{\rm lead}/(c_f p)\propto p^8$ at fixed $r>1$, and $K(r)\sim(8/165)(r-1)^5$ as $r\downarrow 1$ (provided the speed gap exceeds the $O(p^2)$ curvature shift).
+  \item \textbf{Off-shell phase response}: Consider the retarded self-energy of the slow polar phase at $p>0$ and $\omega>0$. In units with $c_s=1$, set $\sigma=\omega/p-1$. The $s+f+f$ cut vanishes for $\sigma\le 0$ and rises just above the tree shell as
+  \begin{align}
+   -\operatorname{Im}\Sigma_{R,s}^{(sff)}&\sim\frac{C^2 p^{10}}{64\pi^3r^3}\,\sigma^9\,\mathcal J(r),\nonumber\\
+   \mathcal J(r)&=\int_{-1}^{1}dz\int_0^{1/(r-z)}dq\,
+   q^2\big[(1+qz)^2-r^2q^2\big]^2>0 .
+   \label{eq:gold-slow-cut}
+  \end{align}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), set $\mathbf P=\mathbf p-\mathbf k$ and $\Omega=c_f(p-k)$ with $k=|\mathbf k|$. The two derivative bilinears in Eq.~\eqref{eq:gold-match} yield the canonically normalized amplitude (up to overall sign)
+\begin{equation}
+ \mathcal M=C(c_f^2|\mathbf P|^2-\Omega^2)(\Omega^2-c_s^2|\mathbf P|^2),
+ \label{eq:gold-amplitude}
+\end{equation}
+which is nonzero throughout the interior $c_s|\mathbf P|<\Omega<c_f|\mathbf P|$. Rescaling each slow momentum by $c_s$ gives the massless two-body phase space $1/(8\pi c_s^3)$ before the identical-particle factor $1/2!$. In variables $x=k/p$, $z=\widehat{\mathbf p}\cdot\widehat{\mathbf k}$, and $\Delta=2x(1-z)$, the angular constraint becomes $0<\Delta<\min(4x,A)$ for $0<x<1$; dividing by $2c_f p$ and splitting the $x$ integral at $(r-1)/(r+1)$ yields Eq.~\eqref{eq:gold-rate}. For (b), write $\mathbf k/p=\widehat{\mathbf p}-\sigma\mathbf Q$ for the outgoing slow momentum just above $\sigma=0$. At fixed $r>1$ the limiting kinematic domain is the compact region $1+Q_z\ge r|\mathbf Q|$. The external slow bilinear scales as $p^2[\sigma+O(\sigma^2)]$, the fast-pair invariant as $p^2\sigma^2[(1+Q_z)^2-r^2|\mathbf Q|^2+O(\sigma)]$, and the remaining slow-momentum measure contributes $\sigma^3$, producing Eq.~\eqref{eq:gold-slow-cut} in spherical coordinates $q=|\mathbf Q|$, $z=Q_z/q$ under the on-shell convention $-\operatorname{Im}\Sigma_R=E\Gamma$.
+\end{proof}
+
+Direct three-body Monte Carlo integration agrees with Eq.~\eqref{eq:gold-rate} within sampling error. At $c_f=2$, $c_s=1$, the coefficient $\Gamma_{f\to fss}^{\rm lead}/(C^2p^9)$ is $1.6918271\times10^{-5}$. Figure~\ref{fig:goldstone-matching} shows the open channel.
+
+\paragraph{Which field does the probe excite?}
+Unlike the on-shell partial width, the off-shell power depends on the operator coupled to the probe. Write $\varphi_s$ for the polar phase and $\chi_s$ for the Cartesian transverse field. In $(v_s+h_s)\sin(\varphi_s/v_s)$ the term relevant to this channel gives $\chi_s=\varphi_s+C\varphi_s Q_f+\cdots$ by Eq.~\eqref{eq:gold-radial}. Substituting the inverse relation in the slow kinetic term cancels $C Q_s Q_f$ and, up to a total derivative, leaves $C\chi_s^2(\partial_t^2-\Delta)Q_f/2$ in the mixed quartic interaction. For incoming and outgoing slow momenta $P,K$ and pair momentum $L=P-K$, write $L_a^2=L_0^2-c_a^2|\mathbf L|^2$. Up to signs, the amputated vertices are
+\[
+  2C(P\cdot_s K)L_f^2 \quad\text{and}\quad C L_s^2 L_f^2,
+  \qquad 2P\cdot_s K=P_s^2-L_s^2\quad(K_s^2=0).
+\]
+They agree in magnitude on shell. Near the positive-frequency edge, $P_s^2\sim 2p^2\sigma$ whereas both $L_a^2$ scale as $p^2\sigma^2$ in the interior. With the same $\sigma^3$ phase space, the phase and Cartesian self-energy cuts thus start as $\sigma^9$ and $\sigma^{11}$, respectively. These compare two different source couplings. For a fixed probe the source must transform with the field. Both powers refer to the linear theory at the stated order; at fixed $p$ a shifted dispersion requires expanding about the shifted threshold.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{figures/v5_goldstone_matching.pdf}
+ \caption{Curvature and energy exchange are separate tests. (a) With the benchmark parameters of Sec.~\ref{sec:goldstone}, the one-loop $p^3$ coefficients cross zero at different values of the added stiffness in Eq.~\eqref{eq:gold-threshold}. The same $d$ is used for both branches in this plot. (b) For the benchmark linear speeds, the shaded region in $x=k/p$ and $\Delta$ admits fast-to-slow energy transfer. The boundary switches from the angular bound $4x$ to the slow-pair bound $A$; the amplitude vanishes at $\Delta=0$ and $\Delta=A$, but is nonzero in the interior.}
+ \label{fig:goldstone-matching}
+\end{figure}
+
+At fixed $r>1$, the calculated fast-to-slow partial width falls as $p^9$, whereas the branch separation falls linearly with $p$, and as $r\downarrow 1$ the dimensionless phase-space factor vanishes as $K(r)\sim(8/165)(r-1)^5$: low-momentum cross-sector radiation weakens rapidly precisely as the two speeds approach equality. A finite-duration probe can therefore have a frequency resolution between the partial width and the linear branch separation. Establishing the full linewidth and the existence of interacting poles requires control of the remaining spectral contributions.

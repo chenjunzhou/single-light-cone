@@ -1,0 +1,773 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage[margin=2.4cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{booktabs,array,tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{graphicx}
+\graphicspath{{./}{figures/}}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{setspace}
+
+\setstretch{1.10}
+
+\definecolor{jhepblue}{RGB}{20, 62, 118}
+\definecolor{jhepgreen}{RGB}{15, 108, 78}
+\definecolor{jheprule}{RGB}{45, 58, 74}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=jhepblue,
+  citecolor=jhepgreen,
+  urlcolor=jhepblue,
+  pdftitle={Does Low-Energy Physics Force a Single Light Cone?},
+  pdfauthor={Junzhou Chen}
+}
+
+\titleformat{\section}{\large\bfseries\color{jheprule}}{\thesection}{0.85em}{}[\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{1.45em}{0.75em}
+\titleformat{\subsection}{\normalsize\bfseries\color{jheprule}}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{1.05em}{0.4em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\aevar}{\text{\ae}}
+\newcommand{\kerop}{\operatorname{ker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{flushright}
+  \small\color{gray!70!black} December 12, 2026
+\end{flushright}
+\vspace{1.0cm}
+
+\noindent{\LARGE\bfseries\color{jheprule} Does Low-Energy Physics Force a Single Light Cone?}\par
+\vspace{0.35cm}
+\noindent{\color{jheprule}\rule{\textwidth}{1.1pt}}\par
+\vspace{0.6cm}
+
+\noindent{\large\bfseries Junzhou Chen}\par
+\vspace{0.2cm}
+\noindent{\small\itshape School of Intelligent Systems Engineering, Sun Yat-sen University, Shenzhen 518107, China}\par
+\noindent{\small\texttt{chenjunzhou@mail.sysu.edu.cn}}\par
+\vspace{0.9cm}
+
+\noindent{\normalsize\bfseries\color{jheprule} Abstract}\par
+\vspace{0.3cm}
+\noindent
+No. Low-energy consistency permits distinct propagation speeds inside a single causal cone, and neither local interactions, bounded renormalization-group (RG) flows, nor local gravitational constraints automatically erase them. Locality, a common time orientation, and positive energy in a preferred frame fix a shared causal ordering without locking the infrared slopes of gapless excitations.
+
+In a two-derivative $O(2)\times O(2)$ Goldstone theory with tree speeds $c_f>c_s$, weak one-loop matching keeps both slopes distinct and bends \emph{both} dispersion curves strictly downward ($\gamma_a<0$) for either sign of the portal coupling: the speed mismatch itself closes low-momentum same-branch $1\to 3$ decay. Cross-sector emission $f\to fss$ stays open down to arbitrarily small nonzero momentum, yet at fixed $r=c_f/c_s>1$ its leading partial width scales as $p^9$, with a dimensionless phase-space factor vanishing as $(r-1)^5$ as $r\downarrow 1$---choking off energy transfer as the speeds approach equality. In a separate class of RG flows with uniform damping bounds, attraction at every scale still leaves a residual splitting unless $\int_0^\infty g^2\,\dd\ell$ diverges. In the quadratic constant-coefficient benchmark, compressing a splitting below the marginal residual demands a physical length growing as $\exp[O(|\delta|^{-2})]$, while at weakly coupled fixed points one-loop Yukawa/gauge damping ($O(\epsilon)$) separates sharply from two-loop pure-scalar damping ($O(\epsilon^2)$).
+
+Gravity splits the problem into radiation and record. Propagating tensor waves resolve speed ordering through mutually exclusive Cherenkov and pair-decay channels with sharp mass thresholds. By contrast, instantaneous local sources of free common-profile scalar mixtures can match to any prescribed finite derivative order while yielding different vacuum modular responses. A flat-invisible, speed-adapted curvature coupling $\xi_a R F_a^2$ with $\xi_a=1/(6c_a)$ exposes that missing inverse-speed moment directly, whereas multi-scale measurements in an externally fixed-phase radial model invert arbitrary mixture weights. The observed universality of light-cone propagation therefore imposes a quantitative burden that low-energy consistency alone cannot discharge.
+
+\newpage
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Two pulses leave the same point at the same instant and travel the same distance through vacuum. A common causal cone sets a lower bound on both travel times, yet nothing in that bound compels them to arrive together.
+
+In nature, however, the agreement is extraordinary. Within the observed frequency bands and for the assumed range of emission delays, GW170817 and GRB~170817A constrain the relative speed of gravitational waves and light at the $10^{-15}$ level~\cite{GW170817}. If Lorentz invariance is assumed as an exact symmetry from the outset, this coincidence is immediate. The deeper question is how far one can go without assuming it: does the internal consistency of low-energy physics force every gapless excitation to share a single light cone?
+
+The answer is no---and the reason is more physical than a list of free-field loopholes. Once boost invariance is withheld, a single light cone breaks into four distinct notions: causal ordering, equal infrared slopes, asymptotic RG locking, and gravitational source observability. Low-energy physics separates three concrete questions---whether distinct propagation slopes survive local interactions, whether cumulative running locks them, and whether a common geometric record can resolve their difference---each governed by a sharp scaling law or identifiability boundary.
+
+The first link breaks already for two free massless fields with dispersions $\omega_a = c_a |\mathbf{k}|$ and $0 < c_1 < c_2$. Both have positive energy in the same preferred frame, and the faster cone bounds the retarded support of both fields without generating closed causal loops; yet two pulses travelling in the same direction separate by $(c_2 - c_1)t$ in time $t$. A choice of units can set one speed to unity, leaving their ratio untouched.
+
+One naturally objects that independent fields have no way to equilibrate. What happens when the faster field can radiate the slower one? Unequal scalar kinetic tensors have been examined in scattering and renormalization~\cite{AgeevAgeeva2026Unitarity,AgeevAgeeva2026RG}. In Sec.~\ref{sec:goldstone} we analyze a broken $O(2)\times O(2)$ theory in which cross-sector energy transfer remains open down to arbitrarily small nonzero momentum. A fixed tree-level splitting survives weak one-loop corrections by continuity, and the one-loop dispersion reveals a striking self-protection mechanism: for nonzero portal coupling in the two-derivative parent, the $p^3$ coefficient takes the exact form $\gamma_a = -(c_1^2 - c_2^2)^2 I_a$ with $I_a > 0$ on \emph{each} branch, regardless of the sign of the portal coupling. Far from destabilizing the two-speed vacuum, the mismatch bends both dispersion curves downward and kinematically closes low-momentum same-branch $1\to 3$ decay. Meanwhile, the leading fast-to-slow partial width scales as $p^9$ against an $O(p)$ branch separation and carries an explicit $(r-1)^5$ near-degeneracy factor ($r=c_f/c_s\downarrow 1$): cross-sector radiation chokes off precisely as the two speeds approach equality.
+
+Even a tiny shift at each scale might still erase the difference over an infinite RG flow, as occurs in interacting Yukawa systems~\cite{AnberDonoghue2011,Roy2016,Zeng2026}. Section~\ref{sec:rg-pillar} isolates this boundary in a separate class of RG flows where the fractional damping rate of the logarithmic speed ratio is uniformly bounded above and below by positive multiples of $g^2$. Velocity attraction at every scale is not enough: an initial mismatch vanishes in the infrared if and only if the integrated exposure $\int_0^\infty g^2\,\dd\ell$ diverges, producing a discontinuous jump in the asymptotic speed ratio across marginality ($\delta=0$). In the quadratic constant-coefficient benchmark, even on the locking side ($\delta<0$) the RG time required to compress an initial splitting below the marginal residual plateau scales as $|\delta|^{-2}$---a physical length growing as $\exp[O(|\delta|^{-2})]$---while at weakly coupled critical points a sharp loop-order dichotomy separates one-loop Yukawa/gauge damping ($O(\epsilon)$) from two-loop pure-scalar damping ($O(\epsilon^2)$), where generic $O(\epsilon)$ instabilities outpace velocity locking.
+
+Even if unequal speeds survive, a fourth question remains: can gravity tell? The answer exposes a boundary between flat-space dynamics and geometric observability. A curvature coupling $\xi_a R F_a^2$ vanishes identically on a flat background and leaves the matter equations of motion untouched, yet it alters the stress tensor that sources spacetime curvature. For free scalar preparations sharing a compact spatial profile, uniform conformal coupling ($\xi = 1/6$) leaves finite-order source records blind to the inverse-speed moment that governs the vacuum modular Hamiltonian of a ball---two distinct preparations can produce the exact same initial source point by point while yielding different modular responses. Choosing instead the speed-adapted coupling $\xi_a = 1/(6c_a)$ exposes that missing moment in the instantaneous density without changing any flat-space propagation law (Sec.~\ref{sec:v51-boundary}), while in a separate radial model with externally fixed phases, varying the length scale of the profile recovers the mixture weights from the relaxed field energy. Thus what geometry can infer about matter speeds depends as much on how matter couples to curvature, and on which measurement is performed, as on the speeds themselves.
+
+\pagebreak[3]
+We begin by specifying which speed a universal light cone would have to fix.
+\begin{definition}[Infrared limiting speeds in a homogeneous, isotropic vacuum]
+\label{def:ir-speed}
+Consider a local, unitary quantum field theory or gravitational effective field theory (EFT) about a translationally and rotationally invariant vacuum $|0\rangle$ in $1+D$ spacetime dimensions. For each gapless propagating single-particle mode $a$ with $\operatorname{Re}\omega_a(\mathbf{k}) = c_a |\mathbf{k}| + o(|\mathbf{k}|)$ and $|\operatorname{Im}\omega_a(\mathbf{k})|/\operatorname{Re}\omega_a(\mathbf{k}) \to 0$ as $|\mathbf{k}|\to 0$, define its \emph{infrared limiting speed} by
+\begin{equation}
+  c_a \equiv \lim_{|\mathbf{k}|\to 0} \frac{\operatorname{Re}\omega_a(\mathbf{k})}{|\mathbf{k}|} > 0.
+\end{equation}
+The theory has a \emph{single infrared pole cone} if $c_a=c_b$ for all the gapless modes just defined. The comparison is nontrivial only when there are at least two such modes. An asymptotically narrow resonance may qualify under the stated width criterion without being an exactly stable asymptotic particle.
+\end{definition}
+
+The definition applies to a homogeneous flat-space vacuum. Sound in a medium and the tidal correction to photon propagation in curved spacetime~\cite{DrummondHathrell1980} involve additional physical structure. A Lorentz-invariant conformal field theory can define a metric through correlations even in the absence of particle poles. A continuous spectrum at each nonzero momentum can also concentrate at a definite speed in the scaling limit. The causal front, by contrast, is a property of the support of a retarded response and can depend on high frequencies.
+
+Table~\ref{tab:regime-summary} maps the four links that Lorentz invariance combines, the extra physical input each requires, and what survives when that input is withheld.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
+\toprule
+\textbf{Notion / link} & \textbf{Physical input} & \textbf{What survives and governing boundary} \\
+\midrule
+Causal ordering & Common time and preferred-frame positivity & Distinct pole speeds coexist inside one outer cone; full reciprocal linear boosts on a common event space exclude them (Sec.~\ref{sec:flat-field}). \\
+\addlinespace
+Dynamical persistence & Two-derivative Goldstone portal & Mismatch forces $\gamma_a<0$ on both branches (closing $1\to 3$ decay) and gives $p^9$ partial width with $(r-1)^5$ near-degeneracy factor (Sec.~\ref{sec:goldstone}). \\
+\addlinespace
+Infrared stalling & Uniform RG damping bounds; loop order & Locking holds iff $\int_0^\infty g^2\,\dd\ell=\infty$; quadratic benchmark waits $\exp[O(|\delta|^{-2})]$, and pure-scalar damping lags Yukawa by one loop (Sec.~\ref{sec:rg-pillar}). \\
+\addlinespace
+Geometric record & Tensor speed and $\xi_a R F_a^2$ coupling & $\operatorname{sgn}(c_a-c_{\mathrm T})$ selects mutually exclusive decay channels; flat-invisible $\xi_a R F_a^2$ controls whether local sources see $1/c_a$ (Sec.~\ref{sec:gravity-pillar}). \\
+\bottomrule
+\end{tabular}
+\caption{The four notions separated when boost invariance is withheld, and the low-energy boundaries governing coexistence, locking, and observability.}
+\label{tab:regime-summary}
+\end{table}
+
+
+\paragraph{Notation.}
+We write \(D\) for spatial dimension and \(d_{\mathrm{st}}=D+1\) for spacetime dimension. The principal-symbol calculation uses \(D\ge3\), and the scalar-gravity examples use \(D=3\). In the RG equations \(\rho\) is the speed ratio, \(u=\ln\rho\), and \(\ell=\ln(\Lambda/\mu)\) is infrared RG time. The tensor speed is \(c_{\mathrm T}\), the matter speeds are \(c_a\), and the \ae{}ther kinetic couplings are \(c_i^{\aevar}\).
+
+%======================================================================
+\section{Flat-Space Causality and Reciprocal Boosts}
+\label{sec:flat-field}
+%======================================================================
+
+A fast signal can overtake a slow one without ever travelling backwards in the time they share. Turning faster-than-$A$ signalling into a causal loop requires a further step: a second, physically equivalent notion of time with which to send a reply into the past. We first examine the energy cost of such a frame change, and then test what happens when both boost families are imposed as reciprocal symmetries.
+
+\subsection{A Common Causal Cone and All-Frame Positivity}
+\label{sec:bros-epstein}
+
+Consider two real scalar fields $\Phi=(\phi_1,\phi_2)^T$ in $1+D$ flat dimensions ($D\ge 1$) with local Lagrangian
+\begin{equation}
+  \mathcal{L} = \frac{1}{2}\,\dot\Phi^T\dot\Phi - \frac{1}{2}\,\nabla\Phi^T C^2 \nabla\Phi - \frac{1}{2}\,\Phi^T M^2 \Phi,
+  \qquad C^2 = \operatorname{diag}(c_1^2, c_2^2), \quad 0 < c_1 < c_2,
+  \label{eq:coupled-wave}
+\end{equation}
+Here $M^2=(M^2)^T$ is positive definite with $M_{12}^2\ne0$. The equations are hyperbolic, have a positive conserved Hamiltonian and propagate no faster than $c_\star=c_2$; their commutator has the same support bound. The off-diagonal mass term couples the sectors without changing the principal symbol. Every future-directed signal advances the common time, so no closed causal curve occurs. Since the modes are gapped, this example concerns characteristic fronts, not the gapless poles defined above.
+
+Bros and Epstein~\cite{BrosEpstein2002} show that microcausality relative to a Lorentz cone, together with the all-frame spectral condition, constrains stable particle shells and thresholds to be Lorentz invariant relative to that cone. For distinct gapless speeds, take a stable slow mode and boost parallel to its momentum with $c_a<v<c_\star$. At sufficiently small momentum,
+\begin{equation}
+  E_a'(\mathbf{p}) \propto E_a(\mathbf{p}) - \mathbf{v}\cdot\mathbf{p} = (c_a-v)|\mathbf{p}|+o(|\mathbf{p}|)<0.
+  \label{eq:bros-epstein-cost}
+\end{equation}
+The preferred-time Hamiltonian remains positive. In the free massless product, the retarded functions have poles at $\omega=\pm c_a|\mathbf p|$ and obey the common outer-cone bound, although their pole slopes differ. Figure~\ref{fig:nested-cones} shows the kinematics. Whether such poles survive local interactions is the question addressed in Sec.~\ref{sec:goldstone}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig1_nested_cones_bros_epstein.pdf}
+  \caption{Characteristic cones and boosted energy in the massless model. \textbf{(a)} The two cones share the Cauchy slice \(t=0\). \textbf{(b)} For \(c_1=0.55\), \(c_\star=1\) and \(v=0.78\), the line \(E-vp=0\) lies above the positive-momentum slow dispersion, giving negative boosted energy there.}
+  \label{fig:nested-cones}
+\end{figure}
+
+\begin{remark}[Equal-time modular locality and scattering-invisible sectors]
+\label{rem:modular-companion}
+For a product of free scalar vacua, the half-space Bisognano--Wichmann generators add on a common cut, $K=2\pi\int_{x_1>0}\dd^D x\,x_1\sum_a\mathcal H_a/c_a$~\cite{BisognanoWichmann1975}. Each wedge is the domain of dependence for its own speed, so equal-time modular locality does not identify the cones. One-particle data can also miss a signal front: tensoring the slow sector with the even observable algebra of a massive fast scalar leaves slow scattering unchanged, while the fast-sector continuum (starting at twice the mass gap) still propagates on the fast cone.
+\end{remark}
+
+\subsection{When Reciprocal Boosts Exclude Unequal Speeds}
+\label{sec:background-free}
+
+A coordinate transformation alone does not provide physical emitters and receivers in relatively moving frames. We distinguish reciprocal linear symmetries from two-way signalling.
+
+\begin{proposition}[Reciprocal linear boosts and Tolman return inversion]\label{prop:background-free}
+Consider two sectors $A,B$ with distinct speeds.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+  \item \textbf{Linear reciprocal symmetries}: Suppose both continuous boost families act on the \emph{same} events as full physical symmetries of the coupled system, with inverses and compositions admissible and a common invariant, pointed future causal cone containing the rest-time direction. In units using a common coordinate convention, their $1+1$D generators are $K_a=\left(\begin{smallmatrix}0&c_a^{-2}\\1&0\end{smallmatrix}\right)$. Then
+  \begin{equation}
+    a K_1 + b K_2 = R \equiv \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},
+    \qquad a = \frac{c_1^2(c_2^2+1)}{c_1^2-c_2^2}, \quad b = -\frac{c_2^2(c_1^2+1)}{c_1^2-c_2^2}.
+  \end{equation}
+  With distinct speeds the two generators span both off-diagonal matrix units and their bracket yields a traceless diagonal generator. In $3+1$D, applying the same hypothesis along all three spatial axes produces $E_{0i}$ and $E_{i0}$, whose brackets span $\mathfrak{sl}(4,\mathbb R)$. Because the rotation generated by $R$ reverses the future time ray, no pointed invariant causal cone exists. Equivalently, for the boosts $B_c(\eta)=\exp(\eta c K_c)$, the alternating product $M=B_{c_1}(\eta)B_{c_2}(-\eta)$ satisfies
+  \begin{equation}
+    \tr M(\eta) = 2 - \frac{(c_1 - c_2)^2}{c_1 c_2}\sinh^2\eta < 2,
+    \label{eq:elliptic-trace}
+  \end{equation}
+  which is elliptic ($-2<\tr M<2$) at sufficiently small nonzero rapidity; for $c_2/c_1=2$ and $\eta=1$, four alternating pairs send $(1,0)^T$ to $t'\simeq-0.5723$. This obstruction relies on closed linear symmetry composition on a common event space, not on coordinate changes between decoupled sectors.
+  \item \textbf{Reciprocal superluminal return}: If, in a continuum with $A$-Lorentz kinematics ($c_A=1$), both emitters possess reciprocal control of signals at speed $s>1$ in their respective rest frames, then a one-way signal reverses time order for relative frame velocity $v>1/s$. Starting from initial separation $L_{\rm sep}$ in the first emitter frame, the outgoing intercept occurs at $t_1=L_{\rm sep}/(s-v)$, and an immediate reply at velocity $-s$ in the receiver frame returns at velocity $(v-s)/(1-vs)$, arriving at
+  \begin{equation}
+    \frac{t_{\mathrm{return}}}{L_{\mathrm{sep}}}
+    =\frac{2s-v(1+s^2)}{(s-v)^2}.
+  \end{equation}
+  Return precedes emission whenever $v>2s/(1+s^2)$; for $s=7/4$ this threshold is $56/65$, yielding $t_{\mathrm{return}}/L_{\mathrm{sep}}=-125/578$ at $v=0.90$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Parity-even signalling without reciprocity on an open chain]\label{rem:qca-signal}
+Faster-than-$A$ signalling alone does not supply the reciprocal-emission assumption in Proposition~\ref{prop:background-free}(b). Consider a 51-site open quantum cellular automaton with chirality angle $\theta=0.25$, on-site mixing $g=0.20$, and opposite conditional shifts of lengths 1 and 2. The boundaries are not reached in four steps; the slow-to-slow transfer block is
+\begin{equation}
+  \bigl\|P_{A,x_0+7}U^4P_{A,x_0}\bigr\|_2\simeq0.034485,
+  \qquad P_{A,x_0+9}U^4P_{A,x_0}=0.
+\end{equation}
+Swapping an occupied local ancilla into the normalized input realizing this block transmits a parity-even bit to $x_0+7$ in four steps, with contrast equal to the squared norm. This lies outside the bare $A$ cone of radius four but inside the outer cone of radius eight. A common preferred step time and the absence of a reciprocal emitter prevent a closed return loop.
+\end{remark}
+
+The kinematic obstruction thus rests entirely on reciprocal boost symmetry. Once a preferred frame is allowed, causality alone is silent on the ratio of speeds, and the burden passes to dynamics: does the exchange of energy between sectors force their propagation slopes to coincide?
+
+\section{Interactions and Infrared Speed Selection}
+\label{sec:dynamics}
+%======================================================================
+
+\input{goldstone}
+
+\subsection{When Does Velocity Attraction Become Locking?}
+\label{sec:rg-pillar}
+
+The decay rate measures how efficiently a quantum of given momentum transfers energy. Finite-scale matching shows that cross-sector radiation can coexist with split slopes at one loop, but it does not settle what happens when a small velocity attraction acts across infinitely many scales. To isolate the cumulative effect of running kinetic coefficients, we turn to a separate class of RG flows in which the coupling $g$ is defined directly by the flow equations below.
+
+\subsubsection{Integrated Damping and the Infinite-Time Endpoint}
+\label{sec:rg}
+
+Write $u=\ln(c_1/c_2)$. A fractional damping rate $k(\ell)g(\ell)^2$ gives
+\[
+  \frac{|u(\ell)|}{|u_0|}=\exp\!\left[-\int_0^\ell k(t)g(t)^2\,\dd t\right].
+\]
+If $k$ lies between two strictly positive constants, the criterion for locking reduces to the divergence of a single integral,
+\begin{equation}
+  I_{\mathrm{lock}} \equiv \int_0^\infty g(\ell)^2\,\dd\ell.
+\end{equation}
+
+\begin{theorem}[Local RG exposure dichotomy under a uniform invariant-tube condition]\label{thm:rg-normal}
+Let $u=\ln\rho$ and consider
+\begin{align}
+  \dot u &= -A(e^u)g^2 + R_u(u,g,\delta),\\
+  \dot g &= -\delta g - B(e^u)g^2 + R_g(u,g,\delta),
+\end{align}
+on a compact interval $[u_-,u_+]$ containing $0$ and the fixed initial value $u_0\ne0$, with $g_0>0$. Assume continuity in $(u,g,\delta)$ and local Lipschitz continuity in $(u,g)$, uniformly on compact subsets of the tube and a neighbourhood of its boundary. Suppose $uA(e^u)>0$ for $u\ne0$, $A(1)=0$, and for $u\ne0$ assume $0<\alpha_-\le |A(e^u)/u|\le\alpha_+$, and throughout the interval $0<B_-\le B(e^u)\le B_+$. For some $d_0>0$, let
+\[
+ G=\max(g_0,2d_0/B_-),\qquad C_u G\le\alpha_-/2,\qquad C_g G\le B_-/2.
+\]
+Assume $|R_u|\le C_u|u|g^3$ and $|R_g|\le C_g g^3$ throughout $[u_-,u_+]\times[0,G]$ for $|\delta|\le d_0$. This tube is forward invariant. For $0\le\delta\le d_0$ the exposure $I_{\mathrm{lock}}$ is finite and $u_\infty\ne0$; for $-d_0\le\delta<0$ it diverges and $u_\infty=0$. The endpoint is right-continuous at $\delta=0$ and has left limit zero.
+\end{theorem}
+
+\begin{proof}
+Write $\dot u=-k u g^2$ with $\alpha_-/2\le k\le 3\alpha_+/2$ for $u\ne0$, $g>0$. Thus $|u|$ is nonincreasing and the sign is preserved at finite time. At $g=G$ the vector field is inward since $\dot g\le d_0G-(B_-/2)G^2\le0$; uniqueness at $g=0$ and compactness give global forward evolution in the tube. For $\delta\ge0$, $\dot g\le-(B_-/2)g^2$ so $I_{\mathrm{lock}}\le2g_0/B_-$ and $|u_\infty|\ge |u_0|e^{-3\alpha_+g_0/B_-}$. For $\delta<0$, $\dot g\ge|\delta|g-(3B_+/2)g^2$. Comparison gives $g\ge\min(g_0,|\delta|/(2B_+))$, so $I_{\mathrm{lock}}=\infty$ and the positive lower bound on $k$ implies $u\to0$. For $\delta\ge0$, $g(T)\le g_0/(1+B_-g_0T/2)$ and $\int_T^\infty g^2\dd\ell\le 2g(T)/B_-$. This uniform tail bound, the boundedness of $u$ and $k$, and finite-time continuous dependence prove right-continuity of the endpoint. Finite-time continuity alone does not suffice.
+\end{proof}
+
+The tube condition cannot be replaced by small initial coupling alone. In the abstract ODE example $\dot g=g(0.1-g)$, $\dot u=-u g^2(1-10g)$, $g_0=0.01$, $u_0=\ln 1.5$, the exposure diverges, but $\int_0^\infty g^2(1-10g)\dd\ell=\int_{0.01}^{0.1}10g\,\dd g=0.0495$, leaving $\rho_\infty=1.5^{\exp(-0.0495)}\simeq1.47091$ because the effective damping switches off at the limiting coupling.
+
+\begin{remark}[Marginal order and the crossover scale]\label{rem:B-zero}
+Along a marginal trajectory with $\dot g\sim-Bg^m$ ($B>0$, $m>1$, $g\to0$) and $-\dd\ln|u|/\dd\ell\sim\alpha g^p$ ($\alpha>0$), the integral controlling locking converges iff $p>m-1$, by integrating $g^p\dd\ell\sim-g^{p-m}\dd g/B$. For cubic flow with $m=3$, $p=2$, $I_{\mathrm{lock}}(\ell)\sim\ln\ell/(2B)$ and $|u(\ell)|=\ell^{-\alpha/(2B)+o(1)}$: algebraic in RG time and a power of the logarithm of physical length. For the constant-coefficient benchmark $\dot g=ag-Bg^2$, $\dot u=-\alpha u g^2$, $a=-\delta>0$, integration gives
+\[
+ I_{\mathrm{lock}}(\ell)=\frac{g_0-g(\ell)}{B}+\frac{a}{B^2}\ln\!\left[1+\frac{Bg_0}{a}(e^{a\ell}-1)\right].
+\]
+At $\ell=\tau/a^2$ with fixed $\tau>0$, $u/u_0\to\exp[-\alpha(g_0/B+\tau/B^2)]$ as $a\to0^+$; this crossover reflects the noncommuting limits $\ell\to\infty$ and $a\to0^+$ rather than a finite-time discontinuity.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig2_rg_discontinuity.pdf}
+  \caption{Normal-form benchmarks with zero remainders. \textbf{(a)} Finite-$\ell$ trajectories vary continuously with $\delta$, while the quadratic marginal endpoint $\rho_\infty(0)\simeq1.9725$ differs from the relevant-side endpoint $1$. Inputs are $(\rho_0,g_0,\alpha_1,B_0)=(2,0.08,0.25,1)$, $A(\rho)=\alpha_1(\rho-\rho^{-1})/2$ and $B(\rho)=B_0[1+0.15(\ln\rho)^2]$. \textbf{(b)} Noncommuting near-marginal crossover for $m=p=2$ at $\ell=\tau/|\delta|^2$, compared with its scaling limit (Remark~\ref{rem:B-zero}).}
+  \label{fig:rg-discontinuity}
+\end{figure}
+
+\subsubsection{Fixed-Point Rates and a Network Bound}
+\label{sec:dichotomy}
+
+Let $\gamma_L>0$ be the relaxation rate of a specified relative-speed eigenmode of the full linearization at an actual weakly coupled fixed point on its critical surface, after removing redundant changes of the common speed. Let $\lambda_{\mathrm{inst}}>0$ be a specified physical repelling eigenvalue at the same fixed point, not a beta-function component or a mass direction already tuned away. Define
+\begin{equation}
+ \nu(\epsilon)=\frac{|\lambda_{\mathrm{inst}}|}{\gamma_L}.
+ \label{eq:competition-number}
+\end{equation}
+Eigenvalues of the linearization are invariant under nonsingular changes of coupling coordinates, and a common rescaling of RG time cancels in their ratio. If the relative kinetic perturbation mixes with other operators, its overlap with the physical eigenmodes must be established before assigning a rate; even at a Lorentz-invariant unitary CFT, where unitarity guarantees $\Delta>d_{\mathrm{st}}$ for nonconserved spin-2 primary operators, computing $\gamma_L$ still requires the full mixing matrix.
+
+\begin{remark}[Loop-order dichotomy: Yukawa/gauge vs.\ pure-scalar locking]\label{thm:dichotomy}
+When a weakly coupled fixed point admits both a relative-speed relaxation rate $\gamma_L/\epsilon^p\to a>0$ and a physical repelling eigenvalue $|\lambda_{\mathrm{inst}}|/\epsilon^q\to b>0$ as $\epsilon\to0^+$, direct division gives $\nu(\epsilon)\sim(b/a)\epsilon^{q-p}$. This separates weakly coupled critical theories into two physical regimes: \emph{Class~I} ($(p,q)=(1,1)$, $\nu=O(1)$), where velocity locking competes on equal footing with a relevant instability, and \emph{Class~II} ($(p,q)=(2,1)$, $\nu\sim 1/\epsilon$), where a generic $O(\epsilon)$ instability outruns velocity relaxation by an inverse power of $\epsilon$. Both leading coefficients must be established independently from the stability matrix, and the comparison applies only when a repelling direction of the specified type is present.
+\end{remark}
+
+The physical origin of the split is diagrammatic: cubic Yukawa or gauge vertices feed external momentum directly into the one-loop self-energy, enabling $p=1$ velocity damping, whereas pure scalar quartic tadpoles are momentum independent at one loop \cite{AgeevAgeeva2026RG}, deferring velocity relaxation to two loops ($p=2$). Consequently, Dirac/Weyl Yukawa critical points naturally sit in Class~I, while generic pure-scalar critical points with $O(\epsilon)$ repelling directions fall into Class~II. Loop order alone fixes neither $q$ nor the ratio $\nu$: at the isotropic $O(4)$ point of the coupled $O(2)\oplus O(2)$ scalar theory, for instance, the spin-4 quartic direction is marginal at one loop, with $\lambda_{4,4}=+\epsilon^2/6+O(\epsilon^3)$ in infrared time $\ell$ \cite{Calabrese2003} (or $+\epsilon/6$ in rescaled time $t=\epsilon\ell$). If the relative-speed eigenvalue at this same fixed point has $\gamma_L=a\epsilon^2+o(\epsilon^2)$ with $a>0$, then $\nu\to1/(6a)$.
+
+For the one-loop velocity calculation, consider a chiral-Ising Gross--Neveu--Yukawa (GNY) theory with $N=4N_f$ total Dirac spinor components ($N=4$ for a single four-component Dirac fermion) in $d_{\mathrm{st}}=4-\epsilon$ coupling Dirac fermions (speed $v_F$) to a real scalar (speed $v_B$, ratio $\rho \equiv v_B/v_F$, normalized Yukawa $\tilde{g}^2 = g^2/(8\pi^2 v_F^3)$). Writing $D=x+(1-x)\rho^2$, the temporal and spatial coefficients of the one-loop fermion self-energy follow from $\int_0^1(1-x)D^{-3/2}\,\dd x$ and $\rho^2\int_0^1(1-x)D^{-5/2}\,\dd x$, respectively. Integrating gives
+\begin{equation}
+  I_{\psi,\tau}(\rho) = \frac{2}{\rho(\rho+1)^2}, \qquad
+  I_{\psi,x}(\rho) = \frac{2(2\rho+1)}{3\rho(\rho+1)^2}, \qquad
+  I_{\psi,x}(\rho) - I_{\psi,\tau}(\rho) = \frac{4(\rho-1)}{3\rho(\rho+1)^2},
+  \label{eq:gny-integrals}
+\end{equation}
+Their difference has the sign of $\rho-1$. With $\dd\ln v_F/\dd\ell=\tilde g^2(I_{\psi,x}-I_{\psi,\tau})$ and $\dd\ln v_B/\dd\ell=(N/4)\tilde g^2(\rho^{-2}-1)$, subtraction gives the one-loop relative-speed flow (cf.\ \cite{Roy2016}):
+\begin{equation}
+  \frac{1}{\tilde{g}^2}\frac{\dd u}{\dd\ell} = -\frac{(\rho - 1)\bigl[3N(\rho+1)^3 + 16\rho\bigr]}{12\rho^2(\rho+1)^2},
+  \qquad \frac{\gamma_L}{\tilde{g}_*^2} = \frac{N}{2} + \frac{1}{3}.
+  \label{eq:gny-beta}
+\end{equation}
+The weak fixed-point value $\tilde g_*^2=2\epsilon/(N+6)$ gives $\gamma_L/\epsilon=(3N+2)/[3(N+6)]$ at leading order ($7/15$ for $N=4$); evaluating $\nu(\epsilon)$ then requires combining this damping rate with the full stability spectrum on the critical surface. Here $u=\ln\rho$ and damping is linear in the squared Yukawa coupling $y=\tilde g^2$. The quadratic damping hypothesis of Theorem~\ref{thm:rg-normal} with $g=y$ would give a different order.
+
+\paragraph{Network damping.}
+For a symmetric effective network flow let $x_a=\ln c_a$, $W_{ab}=W_{ba}\ge0$, and $\dot x_a=-(4/3)\sum_{b\ne a}W_{ab}\tanh[(x_a-x_b)/2]$. Set $Px=x-\bar x\mathbf 1$, $D_x=\|Px\|_2$, and $M=\max_{a,b}|x_a-x_b|$. Pairing the directed terms into unordered edges conserves $\bar x$ and gives
+\begin{align}
+ -\frac12\frac{\dd D_x^2}{\dd\ell}
+ &=\frac43\sum_{a<b}W_{ab}(x_a-x_b)\tanh\!\left(\frac{x_a-x_b}{2}\right)\notag\\
+ &\ge \frac43\frac{\tanh(M/2)}{M}\,\lambda_2(W)D_x^2,
+ \label{eq:global-lyapunov}
+\end{align}
+where the ratio is $1/2$ at $M=0$ and $\lambda_2(W)$ is the second Laplacian eigenvalue. Define $a(\ell)=(4/3)[\tanh(M/2)/M]\lambda_2(W)$, with the bracket set to $1/2$ at $M=0$. For a time-dependent network, $\int_0^\infty a\,\dd\ell=\infty$ is sufficient for convergence when a remainder obeys $\|P\mathcal R\|\le\theta aD_x+b(\ell)$ with $\theta<1$ and integrable $b$. It is not necessary: periodic alternation between edges $12$ and $23$ with fixed positive unit dwell times reaches consensus although each instantaneous graph has zero gap. Conversely, canceling only the weak edge in $W_{12}=g^2$, $W_{23}=g^4$, $W_{13}=0$ leaves a non-consensus equilibrium. This is a sufficient network bound, not a characterization, consistent with recent results on locking under persistent anisotropic interactions~\cite{Zeng2026}.
+
+
+%======================================================================
+\section{Gravitational Propagation and Source Records}
+\label{sec:gravity-pillar}
+%======================================================================
+
+Suppose unequal speeds survive both causality and infrared dynamics. Gravity then confronts the splitting in two distinct roles: a propagating tensor mode supplies a reference speed against which matter can be superluminal or subluminal, while a gravitational constraint on a spatial slice accesses only a combination of matter sources. We call the data available to a specified gravitational measurement its \emph{record}. Whenever two distinct matter states produce the same record, no rule built from that record alone can separate any observable on which they differ.
+
+\subsection{When Does a Single Metric Capture the Principal Symbol?}
+\label{sec:canonical-rank}
+
+Canonical geometrodynamics ties the Hamiltonian and momentum constraints through a single spatial metric~\cite{HKT1976,BFOM2002,BFW2013}. We test one part of that structure: at fixed momentum-constraint record, does the scalar-curvature term contribute an independent lapse-bracket response? The finite-dimensional rank test below precedes, and is weaker than, a full Dirac-constraint calculation.
+
+\begin{lemma}[Single-record factorization]\label{lem:single-record}
+Let $V$ be the admissible linearized tangent space and $S:V\to W_S$ and $L:V\to W_L$ a fixed record and response. Then $L$ factors through $S$ on $\operatorname{im}S$ iff $\kerop S\subseteq\kerop L$. The record deficit is $\rank(S,L)-\rank S=\rank(L|_{\kerop S})$. For two independently variable matter momentum vectors $p_{ai}=\pi_a\partial_i\phi_a$, take $S=p_1+p_2$ and $L=c_1^2p_1+c_2^2p_2$. If the admissible tangents contain $(p_1,p_2)=(v,-v)$ for some nonzero $v$, factorization holds iff $c_1^2=c_2^2$. If they contain these variations for every $v\in\mathbb R^D$, the deficit is $D$ for unequal speeds; it counts independent responses at fixed record, not fields.
+\end{lemma}
+
+\begin{proof}
+A linear map constant on the fibres of $S$ is precisely a map vanishing on $\kerop S$. The projection of $\operatorname{im}(S,L)$ onto $\operatorname{im}S$ has kernel $(0,L(\kerop S))$, giving the rank formula. At $(v,-v)$ the response at zero record is $(c_1^2-c_2^2)v$; for equal speeds the response is the common squared speed times $S$.
+\end{proof}
+
+\begin{theorem}[Fixed-record principal-symbol rank drop, $D\ge 3$]\label{thm:rank-drop}
+At fixed spatial metric consider the ultralocal quadratic pure-metric kinetic density in dimension $D\ge3$, with a curvature term $-b_R\sqrt\gamma\,{}^{(D)}R$ of nonzero constant $b_R$:
+\begin{equation}
+  Q_\pi(\pi) = \frac{1}{\sqrt{\gamma}}\Bigl(a_\pi \pi_{ij}\pi^{ij} + b_\pi \pi^2\Bigr), \qquad a_\pi \neq 0, \quad \pi \equiv \gamma^{ij}\pi_{ij},
+  \label{eq:Qpi}
+\end{equation}
+Here $d\equiv a_\pi+(D-1)b_\pi=0$ is the DeWitt ratio ($\lambda_K=1$) in this family, with $a_\pi+D b_\pi\ne 0$ (i.e.\ $\lambda_K\ne 1/D$) ensuring a nondegenerate Legendre map between the extrinsic-curvature and momentum forms. At a unit spatial covector $\xi$ work on the unrestricted symmetric momentum-jet symbol space $\mathrm{Sym}^2(\mathbb R^D)$, not on a constraint surface. Define $S_\xi^i=p^{ij}\xi_j$ and the curvature--kinetic flux symbol, with the common nonzero normalization and factor $b_R$ divided out,
+\begin{equation}
+  L_\xi^i(p) \equiv a_\pi p^{ij}\xi_j - d\,\xi^i \tr p,
+\end{equation}
+This follows from the derivative part $\nabla^i\nabla^j\delta\gamma_{ij}-\nabla^2(\gamma^{ij}\delta\gamma_{ij})$ of the scalar-curvature variation: the contraction with $a_\pi p_{ij}+b_\pi\gamma_{ij}\tr p$ leaves $a_\pi p^{ij}-d\gamma^{ij}\tr p$ before contracting with $\xi_j$. The resulting joint symbol has rank
+\begin{equation}
+  \rank(S_\xi, L_\xi) =
+  \begin{cases}
+    D, & \text{if } d = a_\pi + (D-1)b_\pi = 0 \quad (\lambda_K = 1),\\
+    D + 1, & \text{if } d = a_\pi + (D-1)b_\pi \neq 0 \quad (\lambda_K \neq 1).
+  \end{cases}
+  \label{eq:rank-drop}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In an orthonormal frame with $\gamma_{ij}=\delta_{ij}$ and $\xi=e_1$, $S_\xi^i(p) = p^{i1}$ spans $\mathbb{R}^D$ ($\rank S_\xi = D$), while $L_\xi^i(p) = a_\pi S_\xi^i(p) - d\,\delta^{i1}(p^{11}+p^{22}+\cdots+p^{DD})$. When $d=0$, $L_\xi = a_\pi S_\xi$ gives $\rank(S_\xi,L_\xi)=D$. When $d\neq 0$, setting $p^{i1}=0$ fixes $S_\xi=0$, while varying the transverse component $p^{22}$ shifts $L_\xi^1 = -d\,p^{22}$ independently (with $L_\xi^a=0$ for $a\ge 2$), raising the rank to exactly $D+1$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig4_rank_drop_geometry.pdf}
+  \caption{Geometric mechanism of Theorem~\ref{thm:rank-drop} at $\xi=e_1$. Holding $p^{i1}$ fixed fixes $S_\xi(p)$; varying a transverse component $p^{22}$ shifts $L_\xi^1(p)$ iff $d = a_\pi + (D-1)b_\pi \neq 0$, lifting the joint symbol rank from $D$ to $D+1$.}
+  \label{fig:rank-drop}
+\end{figure}
+
+The rank drop depends on both the unrestricted tangent space and the single-metric record: restricting the trace on $\kerop S_\xi$, or appending the trace to the record, removes the obstruction at $d\ne 0$. Moreover, the deficit counts independent flux responses at fixed record rather than propagating degrees of freedom; extending this principal-symbol test to full Dirac constraint closure requires fixing the bracket normalization (including $b_R$) and checking the complete off-shell algebra. For comparison, a minimally coupled scalar with Hamiltonian density $A_a\pi_a^2/(2\sqrt\gamma)+B_a\sqrt\gamma\,\gamma^{ij}\partial_i\phi_a\partial_j\phi_a/2+\sqrt\gamma V_a(\phi_a)$ ($A_a,B_a>0$ constant) contributes $A_aB_a H_{i,a}$ to the lapse bracket with shift $\gamma^{ij}(N\partial_j M-M\partial_j N)$, where $H_{i,a}=\pi_a\partial_i\phi_a$ (integrating the gradient term by parts while the potential cancels under $N\leftrightarrow M$ antisymmetrization). Since $A_a B_a$ is the squared characteristic speed in flat unit-lapse coordinates, factoring these fluxes through a single total momentum generator requires equal speeds under the same independent-variation and common-normalization assumptions.
+
+\paragraph{Soft-graviton rigidity and gauge sectors.}
+
+Weinberg's soft-graviton theorem operates within a Lorentz-invariant scattering framework \cite{Weinberg1964}. In a boostless setting, Hertzberg and Sandora derive a special-relativistic dispersion and universal coupling from translation and rotation invariance, a massless two-helicity tensor, local soft couplings, and well-defined asymptotic scattering states \cite{HertzbergSandora2017}---hypotheses that must be re-examined whenever additional gravitational modes or unstable excitations are present. Similarly, total stress-tensor conservation does not enforce separate conservation for each sector, and gauge invariance links kinetic terms within a multiplet without equating the speeds of independent gauge-invariant operators.
+
+\subsection{Einstein--\ae{}ther EFT and Speed-Ordered Vacuum Decay}
+\label{sec:ea-eft}
+
+Pure-metric factorization thus relies on restricting the gravitational record to $\gamma_{ij}$ alone. Once the preferred frame is promoted to a dynamical unit timelike vector $u^\mu$ in $3+1$ dimensions, the Einstein--\ae{}ther theory \cite{JacobsonMattingly2001} accommodates independent tree-level speeds while coupling directly to \(N_\chi\) disformal scalar sectors:
+\begin{equation}
+  S = \int \dd^4 x\,\sqrt{-g}\,\Bigl[\mathcal{L}_{\aevar}(g,u) + \sum_{a=1}^{N_\chi}\mathcal{L}_a(g,u,\chi_a)\Bigr],
+  \label{eq:ea-total}
+\end{equation}
+where
+\begin{align}
+  \mathcal{L}_{\aevar} &= \frac{1}{16\pi G_{\aevar}}\Bigl[R - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu \nabla_\beta u^\nu + \lambda\bigl(g_{\mu\nu}u^\mu u^\nu + 1\bigr)\Bigr], \label{eq:ea-grav}\\
+  \mathcal{L}_a &= -\frac{1}{2}\Bigl(Z_a g^{\mu\nu} + Y_a u^\mu u^\nu\Bigr)\partial_\mu\chi_a\partial_\nu\chi_a - \frac{1}{2}m_a^2\chi_a^2, \qquad Z_a > 0, \quad Z_a - Y_a > 0, \label{eq:ea-matter}
+\end{align}
+with $K^{\alpha\beta}{}_{\mu\nu} = c_1^{\aevar} g^{\alpha\beta}g_{\mu\nu} + c_2^{\aevar} \delta^\alpha_\mu\delta^\beta_\nu + c_3^{\aevar} \delta^\alpha_\nu\delta^\beta_\mu - c_4^{\aevar} u^\alpha u^\beta g_{\mu\nu}$ (denoting the standard Jacobson--Mattingly coefficients by $c_i^{\aevar}$ to keep them distinct from the matter speeds $c_a$). About $g_{\mu\nu}=\eta_{\mu\nu}$ and $u^\mu=(1,0,0,0)$ one can choose the gravitational couplings so that the linear tensor, vector and scalar squared speeds and kinetic energies are positive \cite{JacobsonMattingly2004,Jacobson2008}. In that regime $c_{\mathrm T}^2=(1-c_{13}^{\aevar})^{-1}$, $c_{13}^{\aevar}=c_1^{\aevar}+c_3^{\aevar}$, and the matter terms in~\eqref{eq:ea-matter} allow independent tree-level speeds $c_a^2=Z_a/(Z_a-Y_a)$. We treat~\eqref{eq:ea-total} strictly as a two-derivative EFT below its cutoff, where linear stability holds without implying UV completion.
+
+\begin{proposition}[Tensor vertex and speed-ordered tree-level decays]\label{prop:radiation}
+For the action~\eqref{eq:ea-total}, write the physical spatial tensor perturbation as $\kappa h^{TT}_{ij}$, with $\kappa^2=32\pi G_{\mathrm{eff}}$ and $G_{\mathrm{eff}}=G_{\aevar}/(1-c_{13}^{\aevar})$, and set $\tilde\chi_a=\sqrt{Z_a-Y_a}\,\chi_a$. Then the tensor-sector results are as follows.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+  \item \textbf{Tensor--matter vertex}: In the linear TT sector $\delta g^{ij}=-\kappa h_{TT}^{ij}$, $\delta\sqrt{-g}=0$, and $u^\mu$ has no spin-2 component. Only the spatial gradient term contributes, giving
+  \begin{equation}
+    \mathcal{L}_{h\tilde\chi\tilde\chi} = +\frac{1}{2}\kappa\, c_a^2\, h_{TT}^{ij}\,\partial_i\tilde\chi_a\,\partial_j\tilde\chi_a.
+    \label{eq:tt-vertex}
+  \end{equation}
+  \item \textbf{Speed ordering ($m_a=0$)}: For a given species with $c_a\ne c_{\mathrm T}$, exactly one of the following two TT channels is open at tree level (Appendix~\ref{app:phase-space}):
+  \begin{align}
+    c_a > c_{\mathrm{T}} \;\; (\beta \equiv c_{\mathrm{T}}/c_a): \qquad
+    &\Gamma(\tilde\chi_a \to \tilde\chi_a + h_{TT}) = \frac{2\,G_{\mathrm{eff}}\, E^3}{15\, c_a^2\, c_{\mathrm{T}}}\,\frac{(1-\beta)^2(3\beta^2 + 9\beta + 8)}{1+\beta} > 0, \label{eq:cherenkov-rate}\\
+    c_a < c_{\mathrm{T}} \;\; (\tilde\beta \equiv c_a/c_{\mathrm{T}}): \qquad
+    &\Gamma(h_{TT} \to \tilde\chi_a + \tilde\chi_a) = \frac{G_{\mathrm{eff}}\, E^3}{120\, c_a^3}\,\left(1 - \frac{c_a^2}{c_{\mathrm{T}}^2}\right)^{\!2} > 0. \label{eq:graviton-decay-rate}
+  \end{align}
+  \item \textbf{Massive kinematic thresholds}: The canonical scalar dispersion is $E_a^2=c_a^2p^2+\mu_a^2$, $\mu_a=m_a/\sqrt{Z_a-Y_a}>0$. The respective channels are forbidden below the momentum thresholds
+  \begin{equation}
+    P < P_{\mathrm{th}} = \frac{\mu_a c_{\mathrm{T}}}{c_a\sqrt{c_a^2 - c_{\mathrm{T}}^2}} \;\; (c_a > c_{\mathrm{T}}),
+    \qquad
+    K < K_{\mathrm{th}} = \frac{2\mu_a}{\sqrt{c_{\mathrm{T}}^2 - c_a^2}} \;\; (c_a < c_{\mathrm{T}}).
+    \label{eq:thresholds}
+  \end{equation}
+  The Cherenkov threshold solves $\dd E_a(P)/\dd P=c_{\mathrm T}$ for soft emission; the pair threshold solves $c_{\mathrm T}K=2E_a(K/2)$ by convexity, within the EFT domain.
+\end{enumerate}
+\end{proposition}
+
+These tree-level widths obey $\Gamma/E\propto G_{\mathrm{eff}}E^2$ as $E\to0$, providing perturbative narrow-width estimates ($\omega=E-i\Gamma/2$ in the pole approximation). As a check on the TT contribution, the positive-frequency scalar cut from a massless scalar and tensor has $-\operatorname{Im}\Sigma_R=(G_{\rm eff}c_a^2p^4/c_{\mathrm T}) I(y,\beta)$ in the two-derivative approximation, $y=\omega/(c_a p)$, $\beta=c_{\mathrm T}/c_a$. With $x=k/p$ the cut integral is over $x>0$, $y-\beta x>0$, and $|z|\le1$, where
+\begin{equation}
+ I(y,\beta)=\int (1-z^2)^2\dd x,\qquad z=\frac{1-y^2+2\beta y x+(1-\beta^2)x^2}{2x}.
+ \label{eq:one-loop-uv-plateau}
+\end{equation}
+On shell for $0<\beta<1$, $-\operatorname{Im}\Sigma_R(E,p)=E\Gamma(E)$ recovers the Cherenkov width in the normalization of Appendix~\ref{app:phase-space}, with $y=1$ lying inside the cut support. For fixed $\beta>1$, by contrast, $y=1$ is the lower threshold edge: $y=\beta x+\sqrt{1+x^2-2xz}\ge\beta x+|1-x|$. Setting $s=y-1$ with $0<s<\beta-1$ restricts $s/(\beta+1)\le x\le s/(\beta-1)$, and substituting $x=st$ yields $z=\beta-1/t+O(s)$ uniformly on that interval. Consequently $I=0$ below threshold and
+\begin{equation*}
+ I(1+s,\beta)=s\,C(\beta)+O(s^2),\qquad
+ C(\beta)=\int_{-1}^1\frac{(1-z^2)^2}{(\beta-z)^2}\,\dd z
+ =8\beta^2-\frac{16}{3}-4\beta(\beta^2-1)\ln\frac{\beta+1}{\beta-1}>0
+ \quad (s\downarrow0),
+\end{equation*}
+where the closed form follows from $u=\beta-z$ at fixed speed ratio $\beta>1$. In the opposite regime $p\ll\omega$ within the two-derivative EFT, the change of variables $x=(y+z')/(1+\beta)$ gives the plateau $I\to16/[15(1+\beta)]$.
+
+For \(\beta>1\) let \(E=c_ap\), \(\epsilon=\omega-E\), and \(A=(G_{\rm eff} c_a^2p^4/c_{\mathrm T})C(\beta)/E\). Figure~\ref{fig:decay-channels} compares the edge power with the slow Goldstone cut at the same speed ratio. At fixed \(p>0\), the subtracted retarded dispersion integral contains \(-A/\pi\) times the principal value of \(\int_0^\Omega u\,\dd u/(u-\epsilon)\). Its leading nonanalytic part is
+\begin{equation*}
+ \operatorname{Re}\Sigma_{R,\mathrm{edge}}(E+\epsilon,p)
+ =-\frac{A}{\pi}\,\epsilon\ln\frac{\Omega}{|\epsilon|}+O(\epsilon),
+ \qquad 0<|\epsilon|\ll \Omega < (\beta-1)E .
+\end{equation*}
+Changing the separation scale \(\Omega\) shifts a regular term. The nonanalytic term vanishes at the tree shell, while its frequency derivative diverges logarithmically. At fixed speeds, integration of this cut up to a fixed EFT frequency scale gives at most \(O(G_{\rm eff}p^4[1+\ln(\Lambda/p)])\) for the cut-induced real on-shell value. This estimate excludes local kinetic matching. The residue and the existence of a dressed pole or a narrow resonance depend on the near-shell resummation and other contributions, including the spin-0 and spin-1 channels.
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{v5_cut_thresholds.pdf}
+  \caption{Positive-frequency cut behavior above the slow tree shell. The scalar--tensor cut at \(c_{\mathrm T}/c_a=2\) starts linearly in \(s=(\omega-E)/E\). The slow polar-phase self-energy cut of Sec.~\ref{sec:goldstone} at \(c_f/c_s=2\) starts at \(s^9\) for the tree-matched vertex and linear dispersions. Symbols show the cut integrals divided by their respective leading coefficients. Lines give the leading powers.}
+  \label{fig:decay-channels}
+\end{figure}
+
+\subsection{Finite Matter Records and Free Modular Response}
+\label{sec:entanglement}
+
+A propagating tensor wave can reveal a speed mismatch through its decay channels. Can an instantaneous gravitational source reveal the same mismatch before any wave has travelled? We isolate this information question for the free massless sectors of~\eqref{eq:ea-matter}, starting with minimal curvature coupling.
+
+Take the free massless sectors of~\eqref{eq:ea-matter} on a flat, aligned background. Write $q_a=c_a^2$ and $F_a=\sqrt{Z_a}\chi_a$, so $\ddot F_a=q_a\Delta F_a$. For each sector, let $\omega_a$ be the coherent state obtained by a Weyl displacement in that sector alone, with initial data $F_a(0)=f$, $\dot F_a(0)=0$. The same smooth, nonzero profile $f$ has compact support inside the spatial cut in each preparation. The vacuum-subtracted sources are quadratic in the classical field. With $u^\mu$ held fixed in the metric variation and $J_\mu=\partial\mathcal L_a/\partial u^\mu$,
+\begin{align}
+ T_{00}&=\left(1-\frac{1}{2q_a}\right)\dot F^2+
+                 \frac12|\nabla F|^2,&
+ T_{0i}&=\dot F\,\partial_i F,\notag\\
+ T_{ij}&=\partial_iF\,\partial_jF+
+        \frac12\delta_{ij}\left(\dot F^2/q_a-|\nabla F|^2\right),&
+ J_\mu&=-\left(1-\frac{1}{q_a}\right)\dot F\,\partial_\mu F .
+ \label{eq:record-sources}
+\end{align}
+At the initial time these source components are identical whichever sector is displaced. Their later time dependence can distinguish the speeds.
+
+For each sector, use the wedge or double-cone algebra based on the same spatial half-space \(W\) or ball \(B_R\). The spacetime domain of dependence of the cut is taken at that sector's own speed. The vacuum is the product \(\omega_0\). The coherent modular energy increments are \(\mathcal E_a=C(f)/c_a\), with
+\begin{align}
+ C_W(f)&=2\pi\int_W x^1\,\frac{|\nabla f|^2}{2}\,\dd^3x,\notag\\
+ C_B(f)&=2\pi\int_{B_R}\frac{R^2-|\mathbf x-\mathbf x_0|^2}{2R}
+                  \frac{|\nabla f|^2}{2}\,\dd^3x
+             +\frac{\pi}{R}\int_{B_R} f^2\,\dd^3x .
+ \label{eq:record-modular-kernels}
+\end{align}
+Here \(\mathbf x_0\) is the center of \(B_R\). The wedge kernel follows from Bisognano--Wichmann and the coherent-state formula \cite{BisognanoWichmann1975,Longo2019}. For the ball, use the free massless scalar modular structure of Hislop--Longo and the compact-data formula of Longo and Morsella \cite{HislopLongo1982,LongoMorsella2023}. In the unit-speed time \(s_a=c_a t\), the canonical field has initial value \(f/\sqrt{c_a}\), accounting for the common \(1/c_a\). The ball formula uses the canonical density in its weighted integral. Equivalently, the conformal improvement \(-\Delta(F^2)/6\) in that density gives the displayed \(f^2\) term by integration by parts when the data vanish near the cut.
+
+For a probability vector \(P\) let \(\omega_P=\sum_a P_a\omega_a\) and \(\omega_{P,p}=(1-p)\omega_0+p\omega_P\). Write \(D(\omega\Vert\omega_0)\) for the Araki relative entropy \cite{Araki1976}. Convexity and the finite coherent relative entropies ensure \(D(\omega_P\Vert\omega_0)<\infty\). Define the vacuum-subtracted matter entropy response using \(\Delta S_P(p)=p\sum_a P_a\mathcal E_a-D(\omega_{P,p}\Vert\omega_0)\). Donald's identity \cite{Donald1986,Donald1987} and positivity give
+\begin{equation}
+ 0\le \frac{D(\omega_{P,p}\Vert\omega_0)}{p}
+ \le D(\omega_P\Vert\omega_0)-D(\omega_P\Vert\omega_{P,p}).
+ \label{eq:record-donald}
+\end{equation}
+Since \(\omega_{P,p}\to\omega_0\) in norm, lower semicontinuity gives a vanishing right derivative of the relative entropy. Consequently \(\Delta S'_P(0^+)=C(f)\sum_a P_a/c_a\). The derivative is with respect to the mixing probability. For two single-sector paths it gives the response ratio \(c_2/c_1\).
+
+\begin{theorem}[Finite-order source matching]
+\label{thm:finite-record}
+Fix a nonnegative time-jet order \(m\), and set \(K=0\) for \(m=0\) and \(K=\lfloor m/2\rfloor+1\) otherwise. If \(N\ge K+2\) independently excitable free sectors have distinct positive \(q_a\), two probability-mixture tangents can agree in all the sources~\eqref{eq:record-sources} through order \(m\), pointwise on the initial slice, while having different first-order matter entropy responses on the wedge or ball.
+\end{theorem}
+
+\begin{proof}
+The even field jets are \(\partial_t^{2j}F_a(0)=q_a^j\Delta^j f\) and the odd jets vanish. Products of two spatial derivatives at order \(2j\) have degree at most \(j\) in \(q_a\). A mixed time--space product at order \(2j+1\) has degree at most \(j+1\). Products of two time derivatives at order \(2j\) start at \(j=1\) and have degree \(j+1\). The factors \(1/q_a\) in~\eqref{eq:record-sources} preserve polynomial dependence, since each nonzero term they multiply contains a power of \(q_a\). Thus all source jets through order $m$ have degree at most \(K\), including after taking spatial derivatives. Only finite derivatives of smooth data are used.
+
+Select \(K+2\) of the nodes, and put
+\[
+ w_a=\frac{1}{\prod_{b\ne a}(q_a-q_b)},\qquad
+ W_+=\sum_a w_a^+=\sum_a w_a^->0,\qquad
+ P_a=\frac{w_a^+}{W_+},\quad Q_a=\frac{w_a^-}{W_+},
+\]
+with zero probabilities outside the selected nodes. Lagrange interpolation gives \(\sum_a w_a q_a^j=0\) for \(0\le j\le K\). The modular-response difference divided by \(C(f)\) is \(W_+^{-1}\sum_a w_a q_a^{-1/2}\), which is nonzero by the divided-difference mean value theorem, since the \((K+1)\)st derivative of \(q^{-1/2}\) has fixed nonzero sign for \(q>0\).
+\end{proof}
+
+For \(q=(1,4,9)\), the probabilities \(P=(5/8,0,3/8)\) and \(Q=(0,1,0)\) agree in total weight and mean \(q=4\). The normalized responses are \(3/4\) and \(1/2\). If its linearized input consists only of the matched jets, a differentiable functional has the same variation for both tangents. If equilibrium required one such variation to cancel the matter response for each tangent, these two requirements would be inconsistent. This obstruction applies to any equilibrium prescription on a common cut whose linearized gravitational input sees only those matched jets; full dynamical-gravity small-ball equilibrium invokes additional assumptions \cite{Jacobson2016,Casini2016}, just as general relative-modular bounds rely on their own state and region hypotheses \cite{ChialastriEtAl2026}.
+
+For a finite list of speeds, the information lost by retaining only polynomial moments through degree \(K\) has the sharp bound
+\begin{equation}
+ \max_{\substack{P,Q\ {\rm probabilities}\\MP=MQ}}
+     |v\cdot(P-Q)|
+ = 2\min_{\deg r\le K}\max_a |q_a^{-1/2}-r(q_a)| ,
+ \qquad M_{ja}=q_a^j,\quad v_a=q_a^{-1/2}.
+ \label{eq:record-minimax}
+\end{equation}
+
+
+Every \(d=P-Q\) lies in \(\kerop M\) with \(\|d\|_1\le 2\). Conversely, split such a \(d\) into its positive and negative parts and add the same probability remainder to each. Duality between \(\ell_1\) and \(\ell_\infty\), restricted to \(\kerop M\), gives twice the distance of \(v\) from the row space of \(M\). The bound is sharp for the moment record. A physical record can span a different set of rows.
+
+For two speeds, the total-weight record corresponds to $K=0$ and gives $\mathcal E_0=c_{\min}^{-1}-c_{\max}^{-1}$. Normalize this ambiguity by the sum of the inverse speeds and set $u=\ln(c_{\max}/c_{\min})$. Then
+\begin{equation}
+  \widehat{\mathcal E}_0\equiv\frac{\mathcal E_0}{c_{\min}^{-1}+c_{\max}^{-1}}
+  =\frac{c_{\max}-c_{\min}}{c_{\max}+c_{\min}}
+  =\tanh\!\left(\frac{|u|}{2}\right).
+  \label{eq:record-rg-link}
+\end{equation}
+For a speed ratio obeying Theorem~\ref{thm:rg-normal}, $\widehat{\mathcal E}_0$ vanishes exactly at the locked endpoint. Extending this comparison from the free-field record to an interacting theory requires its modular response along the flow.
+
+\subsubsection{Initial Constraints and a Fixed Finite Cut}
+\label{sec:initial-cut}
+
+For the massless scalar, assume zero \ae{}ther tilt on the initial surface and vary the lapse \(N\) and shift \(N^i\) at fixed independent tilt. With \(h_{ij}\) denoting the spatial metric, the scalar ADM density on this slice is
+\begin{equation}
+ \sqrt h\left[\frac{(\dot F-N^i\partial_iF)^2}{2Nq_a}
+              -\frac{N}{2}h^{ij}\partial_iF\partial_jF\right].
+\end{equation}
+Taking negative lapse and shift derivatives, dividing by \(\sqrt h\), and evaluating at the flat unit-lapse, zero-shift background yields
+\begin{equation}
+ \rho_a=\frac{\dot F^2}{2q_a}+\frac{|\nabla F|^2}{2}=T_{00}+J_0,\qquad
+ j_{a,i}=\frac{\dot F\partial_iF}{q_a}=T_{0i}+J_i ,
+ \label{eq:record-adm}
+\end{equation}
+which reproduces the tensor-matter constraint combination of Ref.~\cite{JacobsonConstraints2011}; the separate \(J_\mu\) enters because \(T_{\mu\nu}\) is defined with the contravariant vector held fixed.
+
+\paragraph{Common initial solution.}
+Treat the vacuum-subtracted sources as prescribed classical inputs at first order in \(G_{\aevar}p\), where \(p\) is the matter mixture weight; the compact preparations above then give \(\rho_a=\rho_f=|\nabla f|^2/2\) and \(j_{a,i}=0\) for every sector \(a\). Choosing common asymptotically flat, time-symmetric initial data with vanishing extrinsic curvature, zero tilt, zero \ae{}ther acceleration, and identical freely specifiable radiation data ensures that \(\nabla u=0\) across the initial slice, so both the \ae{}ther kinetic momenta (linear in \(\nabla u\)) and their spatial derivatives vanish there. At this order the momentum constraint vanishes identically and the scalar constraint reduces to \(R^{(3,1)}=16\pi G_{\aevar}p\,\rho_f\). Writing \(h_{ij}=(1+2\psi)\delta_{ij}\) yields
+\begin{equation}
+ -4\Delta\psi=16\pi G_{\aevar}p\,\rho_f,\qquad
+ \psi(\mathbf x)=G_{\aevar}p\int
+       \frac{\rho_f(\mathbf y)}{|\mathbf x-\mathbf y|}\,\dd^3y .
+ \label{eq:record-poisson}
+\end{equation}
+Every sector on this branch therefore shares the same nonvacuum initial geometry, and all spatial records built from these linear classical data on a fixed embedding coincide.
+
+\paragraph{History of the matter source.}
+To contrast instantaneous blindness with temporal evolution, take \(k>0\) and choose \(f(\mathbf x)=\eta(\mathbf x)\cos(kx_1)\) with a smooth compact envelope \(\eta\) equal to unity near the origin. For finitely many known speeds, finite propagation speed guarantees a common time interval during which the central solution coincides with the standing wave:
+\begin{align}
+ \rho_a(t,0)&=\tfrac12 k^2\sin^2(k\sqrt{q_a}\,t),\notag\\
+ \partial_t^{2j}\rho_a(0,0)&=(-1)^{j+1}2^{2j-2}k^{2j+2}q_a^j,\qquad j\ge1 .
+ \label{eq:record-time}
+\end{align}
+Up to nonzero row factors, the normalization row together with the even time derivatives of orders \(2,4,\dots,2N-2\) forms an invertible Vandermonde matrix, which uniquely determines the weights within this preparation family. For the three-speed pair above, the density derivatives match through second order while the fourth derivative splits by \(-60\) at \(k=1\); for a general profile \(f\), expanding \(F_a=f+q_a t^2\Delta f/2+q_a^2 t^4\Delta^2f/24+O(t^6)\) in~\eqref{eq:record-adm} gives a density difference of \(15t^4 D_4[f]+O(t^6)\), where
+\[
+ D_4[f]=\frac{\Delta f\,\Delta^2 f}{6}
+       +\frac{\nabla f\cdot\nabla\Delta^2 f}{24}
+       +\frac{|\nabla\Delta f|^2}{8}.
+\]
+Temporal derivatives of the local density at a generic point therefore recover the mixture weights once the preparation family is known.
+
+\paragraph{Fixed-cut surface form.}
+Take a radial profile \(f\) supported in \(r<L_f\), an outward-oriented sphere \(S_R\) of radius \(R=2L_f\), and the fixed background time-translation generator \(\xi=\partial_t\) of unit asymptotic lapse, using the bulk-induced symplectic potential in the conventions of Iyer--Wald and Foster \cite{IyerWald1994,Foster2006} with finite boundary and corner additions set to zero. Because the matter data vanish in a neighborhood of \(S_R\), the matter contraction \(\xi\cdot\theta_{\mathrm m}\)---which probes the normal spatial scalar derivative on the cut---vanishes identically, while the \ae{}ther contributions and their variations vanish along the \(\nabla u=0\) branch because they depend linearly on the kinetic momenta. Only the linear Einstein surface term survives, reducing to the ADM flux of the constraint solution (\(\psi=G_{\aevar}p M_f/r\) outside the support):
+\begin{equation}
+ \alpha_R(\delta)=\int_{S_R}(\delta Q_\xi-\xi\cdot\theta)
+   =\delta\left[-\frac{1}{4\pi G_{\aevar}}
+            \oint_{S_R}\partial_r\psi\,\dd A\right]
+   =\delta(pM_f),\qquad M_f=\int_{\mathbb R^3}\rho_f\,\dd^3x .
+ \label{eq:record-cut}
+\end{equation}
+Here \(\delta p\) varies the classical source parameter; promoting this identity to a covariant phase-space Hamiltonian along a quantum mixture requires an explicit map from state tangents into the physical phase space.
+
+The equality in~\eqref{eq:record-cut} holds exactly on this linear constraint branch. For general commuting variations at fixed \(\xi\), the field-space curl of this surface form is \(-\int_{S_R}\xi\cdot\omega(\delta_1,\delta_2)\) with \(\omega=\delta_1\theta(\delta_2)-\delta_2\theta(\delta_1)\), so defining a finite-boundary Hamiltonian requires a compatible boundary variational principle \cite{HarlowWu2020,Arata2026a} (distinct from the asymptotically AdS elliptic-charge and boundary-ensemble analyses of Refs.~\cite{ArataEtAl2026Elliptic,ArataEtAl2026Boundary}), while evolution between cuts tracks the symplectic flux of \(\omega\) through the bounding tube. For the free flat-space solutions, support remains strictly inside the ball for \(|t|<(R-L_f)/\max_a c_a\), keeping the integrated matter energy constant throughout that interval even as the local densities separate.
+
+\subsubsection{A Tree-Level Test of the Interacting Source}
+\label{sec:tree-record}
+
+Consider a three-sector version of the radial portal of Sec.~\ref{sec:goldstone}, with all vacuum amplitudes set to one in common units. For \(X_a=|\Phi_a|^2-1\) take the radial potential \(X^T L X/4\) with \(L\) symmetric positive definite, so the radial Hessian is \(H=2L\). Use phase variables \(F_a\) with free spatial normalization as in~\eqref{eq:record-adm}, and define \(Q_a=c_a^{-2}\dot F_a^2-|\nabla F_a|^2\) in the flat frame. The radial displacement \(H^{-1}Q\) solves the leading low-gradient equation. Substitution gives, at tree level,
+\begin{equation}
+ \mathcal L_{\rm eff}=\frac12\sum_a Q_a+\frac12 Q^T H^{-1}Q
+                      +O(\partial^6).
+ \label{eq:record-tree-action}
+\end{equation}
+Restore the lapse as in~\eqref{eq:record-adm}, with vanishing shift and tilt and with the radial data taken on the matched low-energy branch. On the initial slice set \(F_a=f\), \(\dot F_a=0\) in one sector at a time. At a point with \(g=|\nabla f|^2\), the negative lapse derivative of \(N\mathcal L_{\rm eff}\) is then
+\begin{equation}
+ \rho_a=\tfrac12 g-\tfrac12(H^{-1})_{aa}g^2+O(\partial^6).
+ \label{eq:record-tree-density}
+\end{equation}
+We average these individually prepared sources with the probabilities \(P,Q\) of the free three-speed example. For the chain \(L_{aa}=1\), \(L_{12}=k\), \(L_{23}=2k\), \(L_{13}=0\), with \(|k|<1/\sqrt{5}\), matrix inversion gives
+\begin{equation}
+ \rho_P-\rho_Q=\frac{23 k^2g^2}{32(1-5k^2)}+O(\partial^6).
+ \label{eq:record-tree-gap}
+\end{equation}
+The first nonzero portal coefficient is quadratic in \(k\) and is detected wherever \(\nabla f\ne0\). By contrast, in the symmetric control \(L_{aa}=1\) and \(L_{ab}=k\) for all \(a\ne b\) (\(-1/2<k<1\)), all diagonal entries of \(H^{-1}\) coincide and the four-derivative difference vanishes even though the sector speeds remain distinct. More generally, for any linear response on a finite mixture family, a matched-record pair separates the response precisely when the response vector lies outside the row space of the record matrix (including normalization); extending this comparison beyond the instantaneous four-derivative readout to an interacting region requires its interacting modular variation and constrained time-dependent record.
+
+\input{curvature_response}
+
+\subsection{Small-Ball Equilibrium and Active Gravitational Response}
+\label{sec:trilemma}
+
+The compact-data kernel in Eq.~\eqref{eq:record-modular-kernels} naturally prompts a question about independent first-order state variations in a small ball. Because its field-square contribution arises from integrating the improvement term by parts away from the boundary, a locally uniform excitation need not satisfy the same support condition, nor does a finite coherent-state modular energy difference by itself fix an entropy derivative. We therefore state the required entropy response explicitly as a hypothesis.
+
+\begin{proposition}[Conditional small-ball response]\label{thm:trilemma}
+Work in the aligned frame of a flat vacuum in $3+1$ dimensions with $\hbar=1$, and let $H_a$ denote independently variable first-order energy densities at the ball centre in the normalization of the active source. Assume that the first variation of the matter entropy is additive and that, including all improvement and boundary contributions, each sector contributes
+\begin{equation}
+ \delta S_{\rm matter}^{(a)}=\frac{2\pi H_a}{c_a}\int_{B_R}w_R\,\dd^3x+o(R^4),\qquad w_R=\frac{R^2-r^2}{2R}.
+ \label{eq:trilemma-deltaK}
+\end{equation}
+Assume further that fixed-volume equilibrium, $\eta_{\rm UV}\delta A|_V+\delta S_{\rm matter}=o(R^4)$, holds within the mesoscopic regime governed by this $O(R^4)$ expansion (taken as a formal $R\to 0$ limit of that expansion rather than below an EFT cutoff), with a single positive area coefficient $\eta_{\rm UV}=c_*^3/(4G_{\rm ent})$ and no other order-$R^4$ term, where $c_*$ is a fixed reference speed and $G_{\rm ent}$ is defined independently of the tensor kinetic normalization $G_{\rm eff}$. Then the linearized curvature satisfies the preferred-frame response
+\begin{equation}
+ G_{00}=\frac{8\pi G_{\rm ent}}{c_*^3}\sum_a\frac{H_a}{c_a}.
+ \label{eq:trilemma-G00}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $\int_{B_R}w_R\,\dd^3x=4\pi R^4/15$ and the fixed-volume area variation is $-(4\pi R^4/15)G_{00}+o(R^4)$~\cite{Jacobson2016}, dividing the equilibrium balance by $4\pi R^4/15$ and taking $R\to 0$ yields Eq.~\eqref{eq:trilemma-G00}. Writing this response as $8\pi\sum_a G_a H_a/c_*^4$ and matching the coefficients of the independent densities $H_a$ gives
+\begin{equation}
+ G_a=G_{\rm ent}c_*/c_a,\qquad G_a/G_b=c_b/c_a,
+ \label{eq:trilemma-wep}
+\end{equation}
+so universal active weights require equal speeds under these hypotheses.
+\end{proof}
+
+\paragraph{Tensor completion.}
+Because the $00$ constraint leaves the momentum density and spatial stress undetermined, attempting a naive tensor completion $S_{\mu\nu}=(8\pi G_{\rm eff}/c_*^3)(T^{(1)}_{\mu\nu}/c_1+T^{(2)}_{\mu\nu}/c_2)$ with constant speeds exposes an immediate tension. Matching its $00$ component to Eq.~\eqref{eq:trilemma-G00} for the same energy densities would require $G_{\rm eff}=G_{\rm ent}$; independently of that normalization, a closed exchange $\nabla^\mu T^{(1)}_{\mu\nu}=F_\nu=-\nabla^\mu T^{(2)}_{\mu\nu}$ produces a nonzero divergence,
+\begin{equation}
+ \nabla^\mu S_{\mu\nu}=\frac{8\pi G_{\rm eff}}{c_*^3}\frac{c_2-c_1}{c_1c_2}F_\nu.
+ \label{eq:trilemma-bianchi}
+\end{equation}
+Whenever $F_\nu\ne 0$ and $c_1\ne c_2$, this source cannot stand alone on the right-hand side of Einstein's equation: the contracted Bianchi identity demands a compensating contribution from the interaction or the \ae{}ther, while entropy additivity in an exchanging system would itself require separate justification.
+
+\paragraph{Redshift and free fall.}
+The unit lapse-source weight of minimal aligned matter does not by itself fix the motion of a massive probe. In a static weak field with aligned unit \ae{}ther, consider the eikonal Hamiltonian
+\begin{equation}
+ \omega_a=\sqrt{(1+2\Phi)\left(\mu_a^2+\frac{c_a^2|\mathbf k|^2}{1-2\Psi}\right)},\qquad \mu_a>0.
+\end{equation}
+Although the first-order energy shift at rest is universally $\mu_a\Phi$, the flat-space momentum Hessian at the release point is $c_a^2 I/\mu_a$ while the leading force is $-\mu_a\nabla\Phi$; Hamilton's equations in the common coordinates therefore yield
+\begin{equation}
+ \left.\ddot{\mathbf x}_a\right|_{\mathbf k=0}=-c_a^2\nabla\Phi+O(\epsilon^2),
+\end{equation}
+where both potentials and their gradients count as order $\epsilon$. Two such probes released from rest can thus fall with different accelerations despite sharing identical fractional rest-energy shifts.
+
+Empirically, lunar laser ranging tests composition dependence in the active-to-passive gravitational mass ratio through lunar self-acceleration, with the inference depending on the lunar-composition and orbital model~\cite{Will2014,SinghEtAl2023}, whereas MICROSCOPE tests the differential passive-to-inertial mass ratio~\cite{Touboul2022}. Mapping either observable to a limiting-speed constraint requires a matched source action, binding-energy model, and probe dynamics; we do not infer such a constraint here.
+
+\subsection{Radiative Naturalness and Empirical Bounds}
+\label{sec:empirical}
+
+Radiative naturalness and observations impose separate constraints. Unprotected dimension-four kinetic terms can be sensitive to high-scale Lorentz violation \cite{Collins2004}. Within its observed frequency window and emission-time model, GW170817/GRB~170817A bounds $(c_{\mathrm T}-c_\gamma)/c_\gamma$ at order $10^{-15}$ \cite{GW170817}; KM3-230213A bounds positive neutrino speed excess under a specific energy-loss model \cite{KM3NeT2025}; and timing of PSR~J1738+0333 constrains combinations of Einstein--\ae{}ther parameters within the binary-pulsar framework \cite{Vaglio2026}. Each bound probes a specific sector and frequency band rather than enforcing universal infrared equality across all gapless excitations.
+
+%======================================================================
+\section{Further Principles and Open Questions}
+\label{sec:stronger}
+%======================================================================
+
+The examples above do not exhaust the constraints that a low-energy theory may satisfy. Positivity, holography and horizon thermodynamics add assumptions beyond the local EFT calculations here. We review their relevance without assuming that any one of them selects a universal speed.
+
+\subsection{Positivity, Holography and Horizon Thermodynamics}
+\label{sec:positivity}
+
+\paragraph{Boostless positivity bounds.}
+Dispersion-relation positivity bounds invoke assumptions about unitarity, analyticity, and high-energy growth beyond a low-energy EFT \cite{GrallMelville2022,Creminelli2022,Freytsis2023,Hui2024} (building on the boostless amplitude framework of Ref.~\cite{Pajer2020}), while recent analyses of boostless microcausality and Green-function analyticity tighten the link between outer-cone support and spectral positivity under specified axioms \cite{HuiEtAl2025Micro,CreminelliEtAl2026Green}. Without Lorentz boosts, scattering amplitudes depend on additional energy variables, so standard forward positivity in a single Mandelstam invariant does not follow from crossing alone. Even where a twice-subtracted forward relation is justified, it constrains higher-derivative combinations in which allowed four-derivative operators such as $\dot\phi_1^2\dot\phi_2^2/\Lambda^4$ enter alongside speed ratios, and massless graviton exchange requires a prescription for the forward singularity. Positivity may eventually constrain parts of multi-speed parameter space, but no implication of universal speed equality follows at present.
+
+\paragraph{Holographic microcausality.}
+Under its geometric and energy assumptions, the Gao--Wald theorem constrains bulk time advances relative to boundary causal propagation \cite{GaoWald2000}; this is a bulk-to-boundary causality comparison, not a proof that all bulk sectors share one speed. A relativistic boundary CFT already supplies a single boundary cone, after which explicit holographic RG flows can study how bulk Lorentz invariance is approached \cite{Bednik2013}. In a distinct setting, elliptic modes can obstruct the boundary splittability used in holographic symmetry arguments \cite{MartinMattingly2024,HarlowOoguri2021}.
+
+\paragraph{Black-hole thermodynamics and universal horizons.}
+Distinct characteristic metrics can generate different Killing horizons and surface gravities in stationary solutions, motivating generalized-second-law tests \cite{DubovskySibiryakov2006,ElingFosterJacobsonWall2007}. Subsequent analyses show that the dynamical status depends sensitively on the mechanism tested: radial geodesic Penrose splitting can be blocked in specific geometries \cite{Benkel2018}, whereas wave-packet scattering can still permit superradiant energy extraction \cite{Cardoso2024}, while ghost-condensate accretion and entropy evolution \cite{Mukohyama2009} and the causal structure and analytic extensions of exact static \ae{}ther vacua \cite{ZhuLi2026} illustrate why horizon mechanics must be analyzed case by case.
+
+\subsection{Sharp Predictions and Falsification Criteria}
+\label{sec:targets}
+
+The mechanisms isolated in Secs.~\ref{sec:dynamics} and~\ref{sec:gravity-pillar} are not merely conceptual boundaries; within their stated symmetry and EFT domains, they yield three sharp groups of quantitative predictions and falsification tests.
+
+\paragraph{1. Spontaneous negative curvature and $(r-1)^5 p^9$ choking in coupled superfluids.}
+Any weakly coupled two-component superfluid or cold-atom mixture whose low-energy action realizes the $O(2)\times O(2)$ parent~\eqref{eq:gold-parent} (with independent reflections forbidding cubic phase vertices) faces a coupled two-part prediction. First, for nonzero modulus-squared (density--density) portal coupling of either sign, one-loop matching drives the $p^3$ dispersion curvature strictly negative on \emph{both} sound branches (Theorem~\ref{thm:goldstone-curvature}), closing low-momentum same-branch $1\to 3$ decay for $d_a < d_a^* = -\mathcal B_a$ in Eq.~\eqref{eq:gold-threshold} (with the borderline $d_a=d_a^*$ governed by higher-order terms). Observing positive $p^3$ dispersion curvature in this symmetry class directly falsifies the minimal two-derivative matching and strictly lower-bounds the net matched on-shell quartic stiffness ($d_a>d_a^*$ in the single-coefficient extension), while observing an open low-$p$ same-branch channel requires $d_a\ge d_a^*$. Second, preparing a fast phonon of momentum $p$ and tracking the $f\to fss$ daughter channel tests both scalings of Eq.~\eqref{eq:gold-rate}: at fixed $r=c_f/c_s>1$ the leading partial rate scales as $p^9$, and as the speeds are tuned toward degeneracy ($r\downarrow 1$, while the splitting still exceeds the $O(p^2)$ curvature shift) the dimensionless phase-space factor collapses as $K(r)\sim(8/165)(r-1)^5$. Comparing against a total measured linewidth requires controlling competing decay channels.
+
+\paragraph{2. Exponential locking length and Class~I/II separation near quantum criticality.}
+Near a quantum critical point with weakly relevant coupling ($a=-\delta>0$), finite-size experiments and numerical simulations can exhibit an apparently persistent speed mismatch. In the constant-coefficient quadratic benchmark of Remark~\ref{rem:B-zero}, let $r_*=\exp(-\alpha g_0/B)$ and let $\ell_\zeta$ be the first RG time at which $|u|/|u_0|=\zeta$ ($0<\zeta<r_*$). Monotonicity and the scaling limit of Remark~\ref{rem:B-zero} yield
+\begin{equation}
+  \lim_{a\to0^+}a^2\ell_\zeta=\frac{B^2}{\alpha}\ln\frac{r_*}{\zeta}.
+  \label{eq:time-to-lock}
+\end{equation}
+Because $\ell=\ln(\Lambda/\mu)$, reducing a splitting to a fixed target $\zeta<r_*$ below the marginal residual plateau requires a physical length ratio growing as $\exp[O(a^{-2})]$. A residual mismatch over a fixed finite window therefore does not rule out a Lorentz-invariant infrared fixed point; the diagnostic test is whether $\ell_\zeta$ scales as $|\delta|^{-2}$ as the detuning is varied. Across universality classes, Remark~\ref{thm:dichotomy} further predicts a sharp structural contrast: Dirac/Weyl Yukawa and gauge critical points (Class~I, one-loop $\gamma_L\sim\epsilon$) allow $O(1)$ competition between velocity locking and $O(\epsilon)$ instabilities, whereas pure-scalar critical points with $O(\epsilon)$ repelling directions (Class~II, two-loop $\gamma_L\sim\epsilon^2$) exhibit parametrically faster instability growth ($\nu\sim 1/\epsilon$), driving generic perturbations within the linearized regime away from criticality before speeds can lock unless the unstable direction is finely tuned. Applying either estimate to a concrete system requires matching its stability matrix to the benchmark.
+
+\paragraph{3. Sign-selected gravitational decay channels and flat-invisible curvature records.}
+In gravitational propagation, $\operatorname{sgn}(c_a-c_{\mathrm T})$ selects mutually exclusive vacuum-loss channels above the exact massive thresholds of Eq.~\eqref{eq:thresholds}: superluminal matter ($c_a>c_{\mathrm T}$) radiates tensor quanta for $P>P_{\mathrm{th}}$, whereas subluminal matter ($c_a<c_{\mathrm T}$) opens tensor pair decay for $K>K_{\mathrm{th}}$, reducing to $\Gamma\propto G_{\mathrm{eff}}E^3$ in the massless high-energy limit ($m_a=0$, or $P\gg P_{\mathrm{th}}$, $K\gg K_{\mathrm{th}}$) within the EFT domain. In static source measurements, Proposition~\ref{prop:curvature-completions} predicts that for any prescribed derivative order $m$ and $N\ge K_m+2$ distinct speeds, finite-order minimal or uniformly conformal ($\xi_a=1/6$) source records on the common-profile free-scalar family fail to determine the $1/c_a$ modular moment uniquely: distinct mixtures match every source jet through order $m$ while differing in their modular response. Exposing that moment instantaneously can be achieved by the flat-invisible, speed-adapted curvature coupling $\xi_a=1/(6c_a)$ in $\xi_a R F_a^2$. In the externally fixed-phase radial model of Theorem~\ref{thm:static-radial}, by contrast, a single compact profile breaks the finite-order degeneracy of the specified moment-matched pair, and $N$ suitable dilations $L_i^{-2}=h\tau_i$ invert arbitrary mixture weights at quartic order for sufficiently small $h>0$ given known speeds and kernel.
+
+Table~\ref{tab:observable-signatures} summarizes each prediction, its falsification readout, and the assumptions under which it holds.
+
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}Y>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
+\toprule
+\textbf{Platform / probe} & \textbf{Controlling relation} & \textbf{Prediction and falsification readout} & \textbf{Conditions for interpretation} \\
+\midrule
+Coupled superfluids / Goldstone & Thm.~\ref{thm:goldstone-curvature}, Eq.~\eqref{eq:gold-threshold}, Prop.~\ref{prop:goldstone-exchange} & $\gamma_a<0$ on both branches (closing $1\to 3$ for $d_a<d_a^*$; positive $p^3$ curvature requires $d_a>d_a^*$ in Eq.~\eqref{eq:gold-threshold}); $f\to fss$ partial width $\propto p^9$ at fixed $r>1$, $K(r)\sim(r-1)^5$ as $r\downarrow 1$. & Two-derivative $O(2)\times O(2)$ parent with reflections; $r-1$ above $O(p^2)$ curvature shift; off-shell powers probe-dependent. \\
+Quantum critical RG flow & Thm.~\ref{thm:rg-normal}, Rem.~\ref{thm:dichotomy}, Eq.~\eqref{eq:time-to-lock} & Quadratic benchmark waits $\exp[O(|\delta|^{-2})]$ below the marginal plateau $r_*$; Class~I (Yukawa/gauge, $\nu=O(1)$) vs.\ Class~II (pure scalar with $q=1$ instability, $\nu\sim 1/\epsilon$). & Endpoint test requires uniform tube bounds; Class~I/II requires the full stability matrix. \\
+Einstein--\ae{}ther propagation & Prop.~\ref{prop:radiation}, Eq.~\eqref{eq:thresholds} & $\operatorname{sgn}(c_a-c_{\mathrm T})$ selects Cherenkov ($P>P_{\mathrm{th}}$) vs.\ pair decay ($K>K_{\mathrm{th}}$); $\Gamma\propto G_{\mathrm{eff}}E^3$ for $m_a=0$. & Astrophysical bounds apply only to specified sectors, signs, bands and loss models. \\
+Curvature \& radial records & Prop.~\ref{prop:curvature-completions}, Thm.~\ref{thm:static-radial} & Speed-adapted $\xi_a=1/(6c_a)$ in $\xi_a R F_a^2$ switches on $1/c_a$ instantaneously; in the radial model, one profile separates the specified moment-matched pair and dilations invert arbitrary weights. & Radial phase held fixed externally; conditioning depends on scale choice. \\
+Small-ball equilibrium & Sec.~\ref{sec:trilemma} & Additive inverse-speed entropy weights force $G_a/G_b=c_b/c_a$ in the preferred-frame $00$ response. & Independent variations, common area coefficient; no unique tensor or composite bound. \\
+\bottomrule
+\end{tabularx}
+\caption{Quantitative predictions, falsification readouts, and interpretive boundaries across the models analyzed.}
+\label{tab:observable-signatures}
+\end{table}
+
+Two calculations would bring these tests closer to experiment. In a microscopic critical theory one needs the relative-speed eigenmode of the full stability matrix, including operator mixing on the critical surface. In dynamical gravity one needs radiative matching of the spin-0, spin-1 and spin-2 modes and an interacting modular flow with specified state variations.
+
+
+
+%======================================================================
+\newpage
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+
+The two pulses of the opening thought experiment need a common causal ordering to avoid paradox, yet nothing in that ordering compels them to arrive together. Once boost invariance is withheld, unequal speeds are not fragile anomalies automatically washed away by low-energy physics: kinematic coexistence, dynamical suppression and stalling, and geometric identifiability separate into distinct boundaries.
+
+Kinematics permits distinct infrared slopes inside one outer cone; full reciprocal boost symmetry on a common event space is sufficient to exclude them, but causality alone does not impose it. Nor does energy exchange erase a splitting: in the two-derivative Goldstone model, the speed mismatch bends both branches downward at one loop, closing same-branch $1\to 3$ decay while leaving a $p^9$ fast-to-slow partial width (whose dimensionless phase-space factor vanishes as $(r-1)^5$ near degeneracy) against an $O(p)$ branch separation (exact nonperturbative poles remain open). Monotonic velocity attraction is likewise insufficient: in the RG flows of Sec.~\ref{sec:rg-pillar}, a mismatch persists unless $\int_0^\infty g^2\,\dd\ell$ diverges, compressing a splitting past the marginal residual in the quadratic benchmark demands an exponential scale range ($\ell_\zeta\propto|\delta|^{-2}$), and pure-scalar damping lags Yukawa/gauge damping by a full loop order. Gravity separates erasing a splitting from losing the information to detect it: propagating tensors select sign-ordered decay channels, whereas finite-order local sources can match while modular responses differ, leaving flat-invisible couplings $\xi_a R F_a^2$ to control instantaneous observability.
+
+Casual appeals to causality, generic energy exchange, weak attraction, or local gravitational consistency therefore do not deliver a single light cone. Within the infrared mechanisms analyzed here, exact asymptotic locking requires a divergent integrated exposure, while agreement to finite observational precision $\zeta$ still demands enough cumulative running to supply the fixed integrated damping $\ln(1/\zeta)$---requiring a scale range that grows exponentially near marginality once $\zeta$ lies below the marginal plateau, and slowing by a full loop order in pure-scalar critical theories. Absent such sustained infrared running or an ultraviolet principle that sets the kinetic slopes directly, unequal propagation speeds remain compatible with low-energy consistency.
+
+
+A universal light cone is more than a convenient starting point for low-energy physics. Its emergence is itself a physical phenomenon that calls for an explanation.
+
+\paragraph{Acknowledgments.}
+In working on the problems treated here, I had no colleague at hand with whom to argue them through. Instead, large language models and automated symbolic-numerical systems served as tireless sounding boards, challenging every step until the weak ones gave way. The physical judgment, and whatever errors remain, are mine alone.
+\paragraph{Data and Code Availability.}
+The companion research archive for version 1.0.0 (RC2) is available at \url{https://github.com/chenjunzhou/single-light-cone}. The archive
+contains \nolinkurl{CLAIM_EVIDENCE_MAP.md}, which links the principal results to the relevant Lean~4 proofs, symbolic calculations and numerical checks, and \nolinkurl{VERIFICATION.md}, with recorded results and instructions for independent reproduction. A versioned archival DOI will be added when the Zenodo release is deposited.
+
+\appendix
+
+%======================================================================
+\section{Phase-Space Integrals for Speed-Ordered Vacuum Decay}
+\label{app:phase-space}
+%======================================================================
+
+We evaluate~\eqref{eq:cherenkov-rate} and~\eqref{eq:graviton-decay-rate} from the TT vertex~\eqref{eq:tt-vertex}, using $\kappa^2 = 32\pi G_{\mathrm{eff}}$, $E_\chi(p)=c_a|\mathbf{p}|$, and $E_h(k)=c_{\mathrm{T}}|\mathbf{k}|$. For a TT graviton of momentum $\mathbf{k}$, the helicity sum satisfies $\sum_{\lambda=\pm 2}|\varepsilon_{ij}^{(\lambda)}(\hat{\mathbf{k}})p^i p^j|^2 = \tfrac{1}{2}p^4\sin^4\theta$, where $\theta = \angle(\mathbf{p},\mathbf{k})$.
+
+\paragraph{Case 1: Gravitational Cherenkov emission ($c_a > c_{\mathrm{T}}$).}
+For $\tilde\chi_a(\mathbf{p}) \to \tilde\chi_a(\mathbf{p}-\mathbf{k}) + h_{TT}(\mathbf{k})$ with $E=c_a p$ and $\beta \equiv c_{\mathrm{T}}/c_a < 1$, $\sum_\lambda|\mathcal{M}|^2 = 16\pi G_{\mathrm{eff}}c_a^4 p^4\sin^4\theta$. Setting $u \equiv k/(2p) \in [0, (1+\beta)^{-1}]$, energy conservation fixes $\cos\theta = \beta + u(1-\beta^2)$ and $\sin^2\theta = (1-\beta^2)[1 - 2\beta u - (1-\beta^2)u^2]$. Integrating over $\cos\theta$ yields
+\begin{equation}
+  \Gamma(\tilde\chi_a \to \tilde\chi_a + h_{TT})
+  = \frac{2\,G_{\mathrm{eff}}\, E^3}{c_a^2\, c_{\mathrm{T}}} \int_0^{1/(1+\beta)} \sin^4\theta\,\dd u
+  = \frac{2\,G_{\mathrm{eff}}\, E^3}{15\, c_a^2\, c_{\mathrm{T}}}\,\frac{(1-\beta)^2(3\beta^2 + 9\beta + 8)}{1+\beta},
+\end{equation}
+matching the $O((1-c_{\mathrm{T}}/c_a)^2)$ scaling of Refs.~\cite{MooreNelson2001,ElliottMooreStoica2005}.
+
+\paragraph{Case 2: Graviton pair decay ($c_a < c_{\mathrm{T}}$).}
+For $h_{TT}(\mathbf{k}) \to \tilde\chi_a(\mathbf{p}_1) + \tilde\chi_a(\mathbf{k}-\mathbf{p}_1)$ with $E=c_{\mathrm{T}}k$ and $\tilde\beta\equiv c_a/c_{\mathrm{T}} < 1$, averaging over initial helicities and including the identical-particle factor $1/2$ gives $4\pi G_{\mathrm{eff}}c_a^4 p_1^4\sin^4\theta$. With $x \equiv p_1/k \in [\tfrac{1}{2}(\tilde\beta^{-1}-1),\tfrac{1}{2}(\tilde\beta^{-1}+1)]$, energy conservation fixes $\sin^2\theta = (1-\tilde\beta^2)[\tilde\beta^2-(2\tilde\beta x-1)^2]/(4\tilde\beta^4 x^2)$, and $\int x^4\sin^4\theta\,\dd x = (1-\tilde\beta^2)^2/(30\tilde\beta^4)$, yielding
+\begin{equation}
+  \Gamma(h_{TT} \to \tilde\chi_a + \tilde\chi_a)
+  = \frac{G_{\mathrm{eff}}\, c_a\, E^3}{4\, c_{\mathrm{T}}^4} \int_{\frac{1}{2}(\tilde\beta^{-1}-1)}^{\frac{1}{2}(\tilde\beta^{-1}+1)} x^4 \sin^4\theta\,\dd x
+  = \frac{G_{\mathrm{eff}}\, E^3}{120\, c_a^3}\,\left(1 - \frac{c_a^2}{c_{\mathrm{T}}^2}\right)^{\!2}.
+\end{equation}
+
+%======================================================================
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

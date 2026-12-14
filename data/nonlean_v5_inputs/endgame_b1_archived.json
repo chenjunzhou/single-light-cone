@@ -1,0 +1,48 @@
+{
+  "scope": "matter source projection; scalar curvature symbol; local history readout; no full gravity or CPS solver",
+  "checks": "PASS",
+  "examples": [
+    {
+      "N": 2,
+      "derivative_order": 2,
+      "constraint_density_difference": "3",
+      "normalized_entropy_response_difference": "-1/2"
+    },
+    {
+      "N": 3,
+      "derivative_order": 4,
+      "constraint_density_difference": "-60",
+      "normalized_entropy_response_difference": "1/4"
+    },
+    {
+      "N": 4,
+      "derivative_order": 6,
+      "constraint_density_difference": "2520",
+      "normalized_entropy_response_difference": "-5/32"
+    },
+    {
+      "N": 5,
+      "derivative_order": 8,
+      "constraint_density_difference": "-181440",
+      "normalized_entropy_response_difference": "7/64"
+    },
+    {
+      "N": 6,
+      "derivative_order": 10,
+      "constraint_density_difference": "19958400",
+      "normalized_entropy_response_difference": "-21/256"
+    },
+    {
+      "N": 7,
+      "derivative_order": 12,
+      "constraint_density_difference": "-3113510400",
+      "normalized_entropy_response_difference": "33/512"
+    },
+    {
+      "N": 8,
+      "derivative_order": 14,
+      "constraint_density_difference": "653837184000",
+      "normalized_entropy_response_difference": "-429/8192"
+    }
+  ]
+}

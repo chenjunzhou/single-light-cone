@@ -1,0 +1,331 @@
+{
+  "probe": "A1_independent_phase_space_ward_and_p4_dispersion",
+  "status": "PASS",
+  "direct_3body_mc_crosscheck": [
+    {
+      "r": 1.25,
+      "gamma_mc_direct": 8.729149827638152e-09,
+      "mc_se": 1.0520950185151229e-10,
+      "gamma_analytic": 8.63671628551984e-09,
+      "rel_diff": 0.010702394181140886,
+      "z_score": 0.8785664839357246,
+      "acceptance_frac": 0.2384875
+    },
+    {
+      "r": 1.5,
+      "gamma_mc_direct": 3.596745751582385e-07,
+      "mc_se": 2.824804503700352e-09,
+      "gamma_analytic": 3.628101287283442e-07,
+      "rel_diff": 0.008642409133107414,
+      "z_score": 1.110007282273269,
+      "acceptance_frac": 0.3527425
+    },
+    {
+      "r": 2.0,
+      "gamma_mc_direct": 1.682740381412123e-05,
+      "mc_se": 9.22024368096874e-08,
+      "gamma_analytic": 1.6918271028882357e-05,
+      "rel_diff": 0.005370951594639976,
+      "z_score": 0.9855185817776552,
+      "acceptance_frac": 0.4900775
+    },
+    {
+      "r": 3.0,
+      "gamma_mc_direct": 0.0008395702781472856,
+      "mc_se": 3.3097763836009725e-06,
+      "gamma_analytic": 0.0008373749656509486,
+      "rel_diff": 0.002621660052411975,
+      "z_score": 0.6632812135629792,
+      "acceptance_frac": 0.6358725
+    }
+  ],
+  "symbolic_goldstone_ward_identity": {
+    "status": "PASS_EXACT_SYMBOLIC",
+    "sectors": [
+      {
+        "sector": 1,
+        "M2_4pt_plus_M2_tad_in_G_D": "2*(-G12*kappa*v2 + lambda1*v1*(D1_inv - G11))/v1",
+        "bubble_p0_equals_M2_4pt_plus_M2_tad": true,
+        "integrand_level_residual": "0"
+      },
+      {
+        "sector": 2,
+        "M2_4pt_plus_M2_tad_in_G_D": "2*(-G12*kappa*v1 + lambda2*v2*(D2_inv - G22))/v2",
+        "bubble_p0_equals_M2_4pt_plus_M2_tad": true,
+        "integrand_level_residual": "0"
+      }
+    ]
+  },
+  "oneloop_p4_dispersion": [
+    {
+      "kappa": 0.0,
+      "speeds": [
+        2.0,
+        1.0
+      ],
+      "max_p4_quad_diff": 2.3852447794681098e-17,
+      "sectors": [
+        {
+          "sector": 1,
+          "tree_c": 2.0,
+          "delta_Zt": 7.915717472057612e-05,
+          "delta_Zx": 0.00031662869888230457,
+          "delta_c2": 0.0,
+          "A_tt": -0.00013192862453429373,
+          "A_tx": -0.001055428996274349,
+          "A_xx": -0.0021108579925486993,
+          "on_shell_p4_coeff": 0.0,
+          "gamma_p3_coeff": 0.0,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "raw_A1_onshell_roundoff": {
+            "delta_c2": 1.0842021724855044e-19,
+            "on_shell_p4_coeff": -3.0357660829594124e-18,
+            "gamma_p3_coeff": -7.589415207398531e-19
+          },
+          "dispersion_curvature": "ZERO_ANALYTIC_CONTROL",
+          "analytic_null": "decoupled",
+          "same_sector_1_to_3_from_p3": "NOT_CLASSIFIED_BY_P3"
+        },
+        {
+          "sector": 2,
+          "tree_c": 1.0,
+          "delta_Zt": 0.0012665147955292187,
+          "delta_Zx": 0.0012665147955292185,
+          "delta_c2": 0.0,
+          "A_tt": -0.0010554289962743488,
+          "A_tx": -0.002110857992548697,
+          "A_xx": -0.0010554289962743481,
+          "on_shell_p4_coeff": 0.0,
+          "gamma_p3_coeff": 0.0,
+          "original_A1_curvature_label": "CONVEX_SUPERLINEAR (1->3 ALLOWED!)",
+          "raw_A1_onshell_roundoff": {
+            "delta_c2": -2.168404344971009e-19,
+            "on_shell_p4_coeff": 2.168404344971009e-19,
+            "gamma_p3_coeff": 1.0842021724855044e-19
+          },
+          "dispersion_curvature": "ZERO_ANALYTIC_CONTROL",
+          "analytic_null": "decoupled",
+          "same_sector_1_to_3_from_p3": "NOT_CLASSIFIED_BY_P3"
+        }
+      ]
+    },
+    {
+      "kappa": 0.03,
+      "speeds": [
+        1.0,
+        1.0
+      ],
+      "max_p4_quad_diff": 2.3852447794681098e-17,
+      "sectors": [
+        {
+          "sector": 1,
+          "tree_c": 1.0,
+          "delta_Zt": 0.0006332573977646094,
+          "delta_Zx": 0.000633257397764609,
+          "delta_c2": 0.0,
+          "A_tt": -0.001055428996274349,
+          "A_tx": -0.002110857992548697,
+          "A_xx": -0.0010554289962743484,
+          "on_shell_p4_coeff": 0.0,
+          "gamma_p3_coeff": 0.0,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "raw_A1_onshell_roundoff": {
+            "delta_c2": -3.2526065174565133e-19,
+            "on_shell_p4_coeff": -2.168404344971009e-19,
+            "gamma_p3_coeff": -1.0842021724855044e-19
+          },
+          "dispersion_curvature": "ZERO_ANALYTIC_CONTROL",
+          "analytic_null": "equal_speeds",
+          "same_sector_1_to_3_from_p3": "NOT_CLASSIFIED_BY_P3"
+        },
+        {
+          "sector": 2,
+          "tree_c": 1.0,
+          "delta_Zt": 0.001266514795529219,
+          "delta_Zx": 0.0012665147955292183,
+          "delta_c2": 0.0,
+          "A_tt": -0.0010554289962743488,
+          "A_tx": -0.0021108579925486976,
+          "A_xx": -0.0010554289962743481,
+          "on_shell_p4_coeff": 0.0,
+          "gamma_p3_coeff": 0.0,
+          "original_A1_curvature_label": "CONVEX_SUPERLINEAR (1->3 ALLOWED!)",
+          "raw_A1_onshell_roundoff": {
+            "delta_c2": -6.505213034913027e-19,
+            "on_shell_p4_coeff": 6.505213034913027e-19,
+            "gamma_p3_coeff": 3.2526065174565133e-19
+          },
+          "dispersion_curvature": "ZERO_ANALYTIC_CONTROL",
+          "analytic_null": "equal_speeds",
+          "same_sector_1_to_3_from_p3": "NOT_CLASSIFIED_BY_P3"
+        }
+      ]
+    },
+    {
+      "kappa": 0.03,
+      "speeds": [
+        2.0,
+        1.0
+      ],
+      "max_p4_quad_diff": 2.2985086056692694e-17,
+      "sectors": [
+        {
+          "sector": 1,
+          "tree_c": 2.0,
+          "delta_Zt": 8.081223350543463e-05,
+          "delta_Zx": 0.00031442195383582657,
+          "delta_c2": -8.826980185911955e-06,
+          "A_tt": -0.00013217228644117114,
+          "A_tx": -0.00105347970101933,
+          "A_xx": -0.002111637710650707,
+          "on_shell_p4_coeff": -1.2475489632125282e-05,
+          "gamma_p3_coeff": -3.1188724080313205e-06,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        },
+        {
+          "sector": 2,
+          "tree_c": 1.0,
+          "delta_Zt": 0.001262628973284513,
+          "delta_Zx": 0.001267810069610787,
+          "delta_c2": 5.18109632627415e-06,
+          "A_tt": -0.0010575700393953213,
+          "A_tx": -0.0021065759063067517,
+          "A_xx": -0.0010558572048985425,
+          "on_shell_p4_coeff": -6.851337987112032e-06,
+          "gamma_p3_coeff": -3.425668993556016e-06,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        }
+      ]
+    },
+    {
+      "kappa": 0.06,
+      "speeds": [
+        2.0,
+        1.0
+      ],
+      "max_p4_quad_diff": 2.3852447794681098e-17,
+      "sectors": [
+        {
+          "sector": 1,
+          "tree_c": 2.0,
+          "delta_Zt": 8.593756521162967e-05,
+          "delta_Zx": 0.0003075881782275665,
+          "delta_c2": -3.616208261895216e-05,
+          "A_tt": -0.00013297311399720872,
+          "A_tx": -0.0010470730805710302,
+          "A_xx": -0.0021142003588300274,
+          "on_shell_p4_coeff": -5.3477860501245904e-05,
+          "gamma_p3_coeff": -1.3369465125311476e-05,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        },
+        {
+          "sector": 2,
+          "tree_c": 1.0,
+          "delta_Zt": 0.001250604287226624,
+          "delta_Zx": 0.0012718182982967502,
+          "delta_c2": 2.1214011070126238e-05,
+          "A_tt": -0.0010647840469872093,
+          "A_tx": -0.0020921478911229766,
+          "A_xx": -0.0010573000064169201,
+          "on_shell_p4_coeff": -2.9936162281152864e-05,
+          "gamma_p3_coeff": -1.4968081140576432e-05,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        }
+      ]
+    },
+    {
+      "kappa": 0.03,
+      "speeds": [
+        1.0,
+        2.0
+      ],
+      "max_p4_quad_diff": 2.3418766925686896e-17,
+      "sectors": [
+        {
+          "sector": 1,
+          "tree_c": 1.0,
+          "delta_Zt": 0.0006285910045753063,
+          "delta_Zx": 0.0006348128621610434,
+          "delta_c2": 6.221857585737064e-06,
+          "A_tt": -0.001057595797841101,
+          "A_tx": -0.0021065243894151935,
+          "A_xx": -0.0010558623565876987,
+          "on_shell_p4_coeff": -6.933765013606265e-06,
+          "gamma_p3_coeff": -3.4668825068031326e-06,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        },
+        {
+          "sector": 2,
+          "tree_c": 2.0,
+          "delta_Zt": 0.00016026692828270518,
+          "delta_Zx": 0.000630653959309205,
+          "delta_c2": -1.0413753821615721e-05,
+          "A_tt": -0.00013233567890380527,
+          "A_tx": -0.0010521725613182543,
+          "A_xx": -0.0021121605665311355,
+          "on_shell_p4_coeff": -2.0841183719002426e-05,
+          "gamma_p3_coeff": -5.2102959297506066e-06,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        }
+      ]
+    },
+    {
+      "kappa": -0.03,
+      "speeds": [
+        2.0,
+        1.0
+      ],
+      "max_p4_quad_diff": 2.2985086056692694e-17,
+      "sectors": [
+        {
+          "sector": 1,
+          "tree_c": 2.0,
+          "delta_Zt": 8.081223350543463e-05,
+          "delta_Zx": 0.00031442195383582657,
+          "delta_c2": -8.826980185911955e-06,
+          "A_tt": -0.00013217228644117114,
+          "A_tx": -0.00105347970101933,
+          "A_xx": -0.002111637710650707,
+          "on_shell_p4_coeff": -1.2475489632125282e-05,
+          "gamma_p3_coeff": -3.1188724080313205e-06,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        },
+        {
+          "sector": 2,
+          "tree_c": 1.0,
+          "delta_Zt": 0.001262628973284513,
+          "delta_Zx": 0.001267810069610787,
+          "delta_c2": 5.18109632627415e-06,
+          "A_tt": -0.0010575700393953213,
+          "A_tx": -0.0021065759063067517,
+          "A_xx": -0.0010558572048985425,
+          "on_shell_p4_coeff": -6.851337987112032e-06,
+          "gamma_p3_coeff": -3.425668993556016e-06,
+          "original_A1_curvature_label": "CONCAVE_SUBLINEAR (1->3 forbidden)",
+          "dispersion_curvature": "CONCAVE_AT_ONE_LOOP",
+          "same_sector_1_to_3_from_p3": "KINEMATICALLY_FORBIDDEN_AT_LOW_P_IF_PHYSICAL_DISPERSION_RETAINS_CONCAVITY"
+        }
+      ]
+    }
+  ],
+  "derived_metadata": {
+    "source": "[local path withheld]/probe_A1_results.json",
+    "source_sha256": "37f7f443e5f02d99013c48406115eeb1be36d7253f316cee3064c91c23e9e3a0",
+    "scope": "仅 A1 所示无独立四导数匹配项、连续积分下的一圈 p³ 曲率；非全阶极点或衰变判定。",
+    "null_policy": "解析控制中将在壳系数和曲率显示为精确零，原始积分舍入残差另存。"
+  }
+}

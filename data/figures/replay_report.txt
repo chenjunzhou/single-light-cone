@@ -1,0 +1,4 @@
+rate_points=8
+max_relative_rate_error=3.84166955e-15
+record_orders=9
+record_all_moments_zero=PASS

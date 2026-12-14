@@ -1,0 +1,12 @@
+{
+  "rate_points": 8,
+  "max_relative_rate_error": 3.841669553076507e-15,
+  "exact_record_orders": 9,
+  "record_moment_identity": "PASS",
+  "TT_beta_samples": 12,
+  "TT_max_relative_error_at_1e-6": 1.05107570391e-06,
+  "Goldstone_offshell_cut_samples": 12,
+  "rate_scope": "leading fast->fast+slow+slow tree contact cut",
+  "record_scope": "finite polynomial moment examples; not by themselves continuum minimax theorem",
+  "threshold_scope": "selected off-shell/linear cut quadratures only"
+}

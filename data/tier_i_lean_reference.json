@@ -1,0 +1,565 @@
+{
+  "status": "PASS_SCOPED_TIER_I_KERNEL",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "expected_lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "modules": [
+    "SingleLightConeV41Cert",
+    "GoldstoneMatching",
+    "FiniteRecord",
+    "JTAether",
+    "TT15",
+    "Trilemma"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "locked_rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "observed_head": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "origin": "https://github.com/leanprover-community/mathlib4",
+      "clean": true
+    },
+    {
+      "name": "plausible",
+      "locked_rev": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+      "observed_head": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+      "origin": "https://github.com/leanprover-community/plausible",
+      "clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "locked_rev": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+      "observed_head": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+      "origin": "https://github.com/leanprover-community/LeanSearchClient",
+      "clean": true
+    },
+    {
+      "name": "importGraph",
+      "locked_rev": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+      "observed_head": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+      "origin": "https://github.com/leanprover-community/import-graph",
+      "clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "locked_rev": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+      "observed_head": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+      "origin": "https://github.com/leanprover-community/ProofWidgets4",
+      "clean": true
+    },
+    {
+      "name": "aesop",
+      "locked_rev": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+      "observed_head": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+      "origin": "https://github.com/leanprover-community/aesop",
+      "clean": true
+    },
+    {
+      "name": "Qq",
+      "locked_rev": "b0256621cb88178e9ad932a53633077b3029e621",
+      "observed_head": "b0256621cb88178e9ad932a53633077b3029e621",
+      "origin": "https://github.com/leanprover-community/quote4",
+      "clean": true
+    },
+    {
+      "name": "batteries",
+      "locked_rev": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+      "observed_head": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+      "origin": "https://github.com/leanprover-community/batteries",
+      "clean": true
+    },
+    {
+      "name": "Cli",
+      "locked_rev": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+      "observed_head": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+      "origin": "https://github.com/leanprover/lean4-cli",
+      "clean": true
+    }
+  ],
+  "source_sha256": {
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "lakefile.toml": "6ab879043ff10c564ba675ace9819a9f6cf62577ca3192598d24676187af97d0",
+    "lake-manifest.json": "e077b26e64a5e72cc99c9cc80d66c4e3f32291f2214e9c5c0a4d20c5ab15d8ce",
+    "GoldstoneMatching.lean": "c96e2ee27323124e7252148a777604102033baa6df7500e305c67185df7492b6",
+    "AuditAxioms.lean": "f73e20996562b73d3efce305264f74f090776c2fce6d658e65fd5979a0aece22",
+    "JTAether.lean": "3dcf6ded7f50349cabfcce3e867189d515b5b20ca949be8d1af2989686a6073c",
+    "SingleLightConeV41Cert.lean": "aca1d0a536c0c30e1a5240056b91df74f4711a69d2cfe279e01929a693595690",
+    "Trilemma.lean": "6ae41f15205d4516762b8a21279c6e6e909c1617cfb9a2834158943c93b839d4",
+    "FiniteRecord.lean": "41664a1c29f523a6637383b89b8c6c5129cbc59b45d08cdeec128d85797ed6c7",
+    "TT15.lean": "8e8512ca190c8726b811e70a4a962a145c02e75904584ffe23501ed672e892cc"
+  },
+  "runner_sha256": "c3225b52a663493acb3f8e1f857fef71110ccf95bb5049fb8ed794fcfe365b4e",
+  "audit": {
+    "direct_declarations": 56,
+    "counts": {
+      "theorem": 54,
+      "definition": 2
+    },
+    "#print_axioms_queries": 56,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "disallowed_axiom_dependencies": {},
+    "declarations": {
+      "FiniteRecord.full_moment_record_injective": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "FiniteRecord.moment": {
+        "kind": "definition",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "FiniteRecord.response_gap_le_twice_uniform_error": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "FiniteRecord.three_node_separation": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "GoldstoneMatching.cartesian_zero_momentum_cancellation": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "GoldstoneMatching.curvature_flip_threshold": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "GoldstoneMatching.parameter_null_projection": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "GoldstoneMatching.quartic_projection_field_redefinition": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "GoldstoneMatching.radial_resolvent_split": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "GoldstoneMatching.resummation_ratio_bounds": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "GoldstoneMatching.resummed_factor_pos": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "JTAether.disformal_ef_determinant": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "JTAether.future_aether_unit_norm": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "JTAether.split_positive_roots_same_surface_gravity": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.B_cross": {
+        "kind": "definition",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.B_cross_bounds": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.B_cross_sq": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.ads2_isothermal_split_horizons": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.alternating_boost_elliptic_interval": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.cherenkov_phase_space_integral_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.dewitt_rank_drop_mechanism": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.disformal_rest_energy_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.donald_mixture_relative_entropy_bound": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.dual_speed_rotation_combination": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.einstein_aether_healthy_open_ball": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.gny_fixed_point_slope_N4": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.gny_global_velocity_beta_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.graviton_decay_phase_space_integral_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.logistic_exposure_differential_identity": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.lyapunov_network_four_thirds_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.lyapunov_tanh_edge_lower_bound": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.one_loop_tt_uv_plateau_integral": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.qca_cone_ordering_and_tolman_benchmark": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.qfi_trace_mode_bound": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.record_quotient_factorization_necessity": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.replica_branch_point_vanishing": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.rg_counterexample_exact_exposure": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.rg_generalized_marginal_exposure_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.single_record_matter_obstruction": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.sl2_basis_det_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.slice_entanglement_modular_ratio": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.static_fold_n_ge_4_positive": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.static_fold_thresholds_exact": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "SingleLightConeV41Cert.tolman_oneway_and_twoway_inversion": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "TT15.edge_shell_product_tends_zero": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "TT15.edge_subtracted_value_log_ratio": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "TT15.threshold_angular_integral": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "TT15.threshold_rational_reduction": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "TT15.tt_plateau_moment": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "TT15.tt_plateau_normalization": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Trilemma.ball_weight_radial_integral": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Trilemma.bianchi_divergence_obstruction": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Trilemma.conformal_dilaton_trace_sign_conflict": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Trilemma.constrained_aether_lapse_identity": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Trilemma.equilibrium_forces_inverse_speed_coupling_and_eotvos": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Trilemma.uv_symplectic_product_speed_invariant": {
+        "kind": "theorem",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "sorry_occurrences": 0,
+    "custom_axiom_declarations": 0
+  },
+  "scope": "Fresh pinned Lean kernel build and complete direct-declaration/#print axioms audit. Retains the 29 v4.1 theorem statements and adds finite-record results, specific Cartesian Goldstone algebra, static JT/æther ansatz identities, the exact fixed-beta TT angular integral, and scalar edge identities and limit. Not a proof of full continuum, microscopic QFT, moving-domain asymptotics, all-cut or interacting-pole claims.",
+  "original_report_sha256": "00a63a48c558109fe0518828a9f09a7201fa7460883efdce668103e631113b7f",
+  "note": "Selected fields from the successful build report; raw command records and timing omitted. The original report is not distributed."
+}

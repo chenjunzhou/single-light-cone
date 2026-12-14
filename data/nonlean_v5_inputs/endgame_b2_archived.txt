@@ -1,0 +1,13 @@
+B2 reduced verification: PASS
+Matter variation: rho=Fdot^2/(2q)+|grad F|^2/2; j_i=Fdot*d_iF/q
+Matched mixtures: q=(1,4,9); P=(5/8,0,3/8); Q=(0,1,0)
+sum(P q)=sum(Q q)=4; sum(P q^2)=31; sum(Q q^2)=16
+Local canonical rho histories: P-Q coefficient at t^2 = 0; at t^4 = 15*D4(x)
+D4=(Delta f)(Delta^2 f)/6 + grad(f).grad(Delta^2 f)/24 + |grad(Delta f)|^2/8
+Matched branch: K_ij=a_i=twist=0 => nabla_a u_b=0; Foster aether K^a_m and its tangent variation vanish on branch
+Cut: R=2 L; source support R_s=L; xi=partial_t fixed; sphere orientation outward; xi normalization 1
+Linear constraint: R^(1)=-4 Delta psi=16 pi G_ae p rho; exterior psi=G_ae p M_f/r
+Finite cut one-form: alpha_R=delta H_R=delta(p M_f); H_R[P]=H_R[Q]=p M_f
+For L=1, unit-amplitude smooth bump: M_f=0.591115053090494800333164
+Flux/integrability: alpha_R exact on the specified zero-momentum matched branch; unrestricted phase space requires integral_S xi.omega=0 (or boundary completion); no conservation through later radiative flux
+Scope: reduced surface-form check only; not a full Einstein-aether evolution, quantum-state phase space, or entropy derivation

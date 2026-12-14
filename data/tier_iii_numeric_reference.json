@@ -1,0 +1,1099 @@
+{
+  "schema": "p008-v5/tier-iii/1",
+  "all_passed": true,
+  "runtime": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "retained_v41_numerical": {
+    "schema": "v41-verification-certificate/2",
+    "tier": "III_scoped_encoded_numerical_checks_v4.1",
+    "runtime": {
+      "python": "3.14.5",
+      "implementation": "CPython",
+      "system": "Darwin",
+      "machine": "arm64",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0"
+    },
+    "generator_sha256": "ab034c0ba740719e052f9c612816a251d32d414b251d1fee655cf4df348f2ce9",
+    "symbolic_verifier_sha256": "2ce237eee5da4622da65478ca3a2682f937c1ec14bf4412e6e52bb651ad898fc",
+    "reproducibility": {
+      "default_output": "data/verification_certificate_v41.json (relative to bundle root)",
+      "numerical_replay": "python -I -B code/verify_paper_claims_v41.py --output PATH",
+      "symbolic_replay": "python -I -B certificates/sympy/verify_symbolic_v41.py",
+      "network_seed": 42,
+      "network_sampling_scope": "100 fixed-seed random connected weighted graphs; diagnostic ensemble, not universal proof.",
+      "comparison": {
+        "exact": "check inventory, labels, grid and bootstrap decimal strings",
+        "ODE_endpoints_and_event_times": {
+          "rtol": 1e-06,
+          "atol": 1e-08
+        },
+        "symmetric_finite_outcome_bracket_rho": {
+          "rtol": 0,
+          "atol": 1e-05
+        },
+        "other_computed_values": {
+          "rtol": 1e-07,
+          "atol": 1e-08
+        },
+        "residuals": "Check against each source-code acceptance threshold, not recorded roundoff. Ignore runtime and generator metadata when comparing numerical results."
+      }
+    },
+    "scope": {
+      "all_passed_means": "all enumerated encoded checks and residuals passed; this is not a proof of the manuscript's general claims",
+      "gny_probe_scope": "24 finite-time probes on one grid; neither endpoint proximity nor an observed event certifies asymptotic behavior",
+      "gny_linearization_scope": "linearized equation only; no uniform nonlinear bound or trapping radius tested",
+      "donald_scope": "finite-dimensional sanity test only; not a Type-III AQFT proof"
+    },
+    "pillar1_kinematics_qca": {
+      "elliptic_trace_r2_eta1": 1.309451077229,
+      "M4_t0_r2_eta1": -0.572270253021,
+      "qca_A_to_A_dx7_dt4_g020": 0.034485,
+      "qca_A_to_A_dx9_outside_B_cone": 0.0,
+      "tolman_oneway_threshold": 0.571429,
+      "tolman_twoway_threshold": 0.861538,
+      "tolman_t_return_over_L_v090": -0.216263
+    },
+    "pillar2_rg_exposure_and_crossover": {
+      "counterexample_I_eff": 0.0495,
+      "counterexample_rho_inf": 1.470913,
+      "counterexample_ode_endpoint_rho": 1.4709129093924487,
+      "counterexample_ode_rho_residual": 1.4876988529977098e-14,
+      "counterexample_ode_g_endpoint_residual": 6.938893903907228e-17,
+      "generalized_marginal_exposure": {
+        "m=2,p=2": {
+          "I_num": 0.099999,
+          "finite_limit": true
+        },
+        "m=3,p=2": {
+          "I_num": 4.951769,
+          "finite_limit": false
+        },
+        "m=4,p=2": {
+          "I_num": 134.24098,
+          "finite_limit": false
+        },
+        "m=3,p=4": {
+          "I_num": 0.005,
+          "finite_limit": true
+        }
+      },
+      "crossover_limit_target": 0.76337949,
+      "crossover_a_1e-4_error": 0.00010848,
+      "benchmark_rho_inf_delta0": 1.9724938023297955,
+      "benchmark_endpoint_residual": 5.551115123125783e-16
+    },
+    "pillar3_network_gny_and_bootstrap": {
+      "network_100_graphs_min_ratio": 1.0,
+      "weak_bridge_lambda2_g01": 1.499962e-08,
+      "gny_linearization": {
+        "fixed_point_residual_inf": 2.220446049250313e-16,
+        "jacobian_eigenvalues": [
+          -3.1622776601683786,
+          -2.846049894151541,
+          -1.8973665961010275,
+          -1.5000000000000016,
+          -1.000000000000001,
+          -0.6666666666666667,
+          -0.5
+        ],
+        "lyapunov_P_min_eig": 0.12085812089538428,
+        "lyapunov_residual_inf": 1.7198048540834066e-14
+      },
+      "gny_probe_protocol": {
+        "horizon": 100.0,
+        "method": "Radau",
+        "rtol": 1e-09,
+        "atol": 1e-11,
+        "bare_quartics_in_vF_cubed": [
+          0.3,
+          0.3,
+          2.5
+        ],
+        "state_order": [
+          "y1",
+          "y2",
+          "u1",
+          "u2",
+          "w",
+          "L1",
+          "L2"
+        ],
+        "terminal_event": "downward crossing of min(u1,u2) = -5",
+        "near_fp_inf_norm_cutoff": 1e-06,
+        "cutoff_scope": "Endpoint comparator only, not a trapping radius."
+      },
+      "gny_symmetric_finite_outcome_brackets": {
+        "frozen": {
+          "rho_low_no_event": 2.582440334647392,
+          "rho_high_event": 2.5824403394575617
+        },
+        "dynamical": {
+          "rho_low_no_event": 3.248496913817292,
+          "rho_high_event": 3.2484969198680886
+        }
+      },
+      "gny_24_asymmetric_probes": [
+        {
+          "rho_geom": 2.45,
+          "split": 0.0,
+          "dynamic": false,
+          "label": "FINITE_ENDPOINT_NO_EVENT_OBSERVED",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.0841439619947123,
+            0.0841439619947123,
+            1.4395813140691145,
+            1.4395813140691145,
+            1.4395813140691145,
+            -0.8960880245566357,
+            -0.8960880245566357
+          ],
+          "distance_to_fp_inf": 0.8960880245566357
+        },
+        {
+          "rho_geom": 2.45,
+          "split": 0.0,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.25000000000000056,
+            0.25000000000000056,
+            0.9486832980505141,
+            0.9486832980505141,
+            0.9486832980505171,
+            5.639677620712594e-16,
+            5.639677620608994e-16
+          ],
+          "distance_to_fp_inf": 3.3306690738754696e-15
+        },
+        {
+          "rho_geom": 2.45,
+          "split": 0.025,
+          "dynamic": false,
+          "label": "FINITE_ENDPOINT_NO_EVENT_OBSERVED",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.08654899936486658,
+            0.08180363191045303,
+            1.42309052282447,
+            1.4560128118796267,
+            1.43966410035129,
+            -0.8710880245566357,
+            -0.9210880245566357
+          ],
+          "distance_to_fp_inf": 0.9210880245566357
+        },
+        {
+          "rho_geom": 2.45,
+          "split": 0.025,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.24999999999999997,
+            0.2500000000000002,
+            0.9486832980505134,
+            0.9486832980505142,
+            0.9486832980505147,
+            6.887992796331227e-16,
+            2.951323287268792e-16
+          ],
+          "distance_to_fp_inf": 8.881784197001252e-16
+        },
+        {
+          "rho_geom": 2.45,
+          "split": 0.075,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.3446955779292058,
+          "endpoint": [
+            0.16763698656466702,
+            0.15001021614280516,
+            -5.000000000000002,
+            1.2554325088083416,
+            6.203766956827608,
+            -0.8210880245566358,
+            -0.9710880245566357
+          ],
+          "distance_to_fp_inf": 5.948683298050516
+        },
+        {
+          "rho_geom": 2.45,
+          "split": 0.075,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.2500000000000001,
+            0.25,
+            0.948683298050514,
+            0.9486832980505137,
+            0.9486832980505143,
+            4.034757111345626e-17,
+            -1.2906508270969268e-16
+          ],
+          "distance_to_fp_inf": 5.551115123125783e-16
+        },
+        {
+          "rho_geom": 2.8,
+          "split": 0.0,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.24950995585102986,
+          "endpoint": [
+            0.16015638849613967,
+            0.16015638849613967,
+            -5.000000000000011,
+            -5.000000000000011,
+            9.747696116388747,
+            -1.0296194171811581,
+            -1.0296194171811581
+          ],
+          "distance_to_fp_inf": 8.799012818338234
+        },
+        {
+          "rho_geom": 2.8,
+          "split": 0.0,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.24999999999999994,
+            0.24999999999999994,
+            0.9486832980505148,
+            0.9486832980505148,
+            0.9486832980505167,
+            -2.151128323075029e-16,
+            -2.1511283219847965e-16
+          ],
+          "distance_to_fp_inf": 2.886579864025407e-15
+        },
+        {
+          "rho_geom": 2.8,
+          "split": 0.025,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.18289144594820253,
+          "endpoint": [
+            0.17797456717994406,
+            0.17299160232141558,
+            -5.0,
+            -1.9083776597152033,
+            10.358575830225044,
+            -1.0046194171811582,
+            -1.054619417181158
+          ],
+          "distance_to_fp_inf": 9.409892532174531
+        },
+        {
+          "rho_geom": 2.8,
+          "split": 0.025,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.24999999999999992,
+            0.2500000000000002,
+            0.9486832980505134,
+            0.948683298050514,
+            0.948683298050515,
+            1.372702695638461e-15,
+            9.931638379834505e-16
+          ],
+          "distance_to_fp_inf": 1.372702695638461e-15
+        },
+        {
+          "rho_geom": 2.8,
+          "split": 0.075,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.11395436118767328,
+          "endpoint": [
+            0.20236771894502298,
+            0.19004283413071446,
+            -5.0,
+            -0.09898619981517999,
+            12.68532175620992,
+            -0.9546194171811582,
+            -1.104619417181158
+          ],
+          "distance_to_fp_inf": 11.736638458159407
+        },
+        {
+          "rho_geom": 2.8,
+          "split": 0.075,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.25000000000000017,
+            0.24999999999999992,
+            0.9486832980505143,
+            0.9486832980505138,
+            0.948683298050515,
+            -9.196669499073037e-16,
+            -1.4649777930423703e-16
+          ],
+          "distance_to_fp_inf": 1.2212453270876722e-15
+        },
+        {
+          "rho_geom": 3.1,
+          "split": 0.0,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.09888033512621104,
+          "endpoint": [
+            0.19430598392862086,
+            0.19430598392862086,
+            -5.0,
+            -5.0,
+            16.104740515139476,
+            -1.1314021114911006,
+            -1.1314021114911006
+          ],
+          "distance_to_fp_inf": 15.156057217088962
+        },
+        {
+          "rho_geom": 3.1,
+          "split": 0.0,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.24999999999999994,
+            0.24999999999999994,
+            0.9486832980505135,
+            0.9486832980505135,
+            0.9486832980505131,
+            4.2096163100960183e-16,
+            4.209616309784322e-16
+          ],
+          "distance_to_fp_inf": 6.661338147750939e-16
+        },
+        {
+          "rho_geom": 3.1,
+          "split": 0.025,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.07714659144863864,
+          "endpoint": [
+            0.2056317260546915,
+            0.2021645302137518,
+            -4.999999999999999,
+            -2.900167819463436,
+            17.951466701250673,
+            -1.1064021114911007,
+            -1.1564021114911005
+          ],
+          "distance_to_fp_inf": 17.00278340320016
+        },
+        {
+          "rho_geom": 3.1,
+          "split": 0.025,
+          "dynamic": true,
+          "label": "FINITE_ENDPOINT_NEAR_FIXED_POINT",
+          "endpoint_time": 100.0,
+          "endpoint": [
+            0.24999999999999997,
+            0.2499999999999999,
+            0.9486832980505131,
+            0.9486832980505135,
+            0.9486832980505132,
+            6.205552075351973e-16,
+            1.1225926563099713e-16
+          ],
+          "distance_to_fp_inf": 6.661338147750939e-16
+        },
+        {
+          "rho_geom": 3.1,
+          "split": 0.075,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.05207969616471814,
+          "endpoint": [
+            0.2204954282283396,
+            0.21239083116869592,
+            -5.0,
+            -0.3805261347024306,
+            21.970065731604162,
+            -1.0564021114911006,
+            -1.2064021114911005
+          ],
+          "distance_to_fp_inf": 21.021382433553647
+        },
+        {
+          "rho_geom": 3.1,
+          "split": 0.075,
+          "dynamic": true,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.17945701506312817,
+          "endpoint": [
+            0.23761435354455512,
+            0.22264309961083104,
+            -5.0,
+            0.24925350290245427,
+            7.487692315404453,
+            -0.7466362976021728,
+            -0.8387441856224042
+          ],
+          "distance_to_fp_inf": 6.539009017353939
+        },
+        {
+          "rho_geom": 3.35,
+          "split": 0.0,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.0527201456636455,
+          "endpoint": [
+            0.21215459785497615,
+            0.21215459785497615,
+            -5.0,
+            -5.0,
+            24.398233442453364,
+            -1.208960345836975,
+            -1.208960345836975
+          ],
+          "distance_to_fp_inf": 23.44955014440285
+        },
+        {
+          "rho_geom": 3.35,
+          "split": 0.0,
+          "dynamic": true,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.3656515614138368,
+          "endpoint": [
+            0.21830999585136152,
+            0.21830999585136152,
+            -5.0000000000000036,
+            -5.0000000000000036,
+            6.296175431791984,
+            -0.6379805322127416,
+            -0.6379805322127416
+          ],
+          "distance_to_fp_inf": 5.9486832980505175
+        },
+        {
+          "rho_geom": 3.35,
+          "split": 0.025,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.04273243077841931,
+          "endpoint": [
+            0.21950710456341946,
+            0.21703460136788627,
+            -5.000000000000001,
+            -3.025325832333348,
+            27.194676974967255,
+            -1.1839603458369752,
+            -1.233960345836975
+          ],
+          "distance_to_fp_inf": 26.24599367691674
+        },
+        {
+          "rho_geom": 3.35,
+          "split": 0.025,
+          "dynamic": true,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.17170288128475272,
+          "endpoint": [
+            0.23208894518753553,
+            0.22714560054888722,
+            -5.0,
+            -1.859732322663254,
+            8.496867976044001,
+            -0.8243695544326988,
+            -0.8540556186089118
+          ],
+          "distance_to_fp_inf": 7.548184677993487
+        },
+        {
+          "rho_geom": 3.35,
+          "split": 0.075,
+          "dynamic": false,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.030483132000121465,
+          "endpoint": [
+            0.22918417473025093,
+            0.22342223586536586,
+            -5.0,
+            0.01747828640446882,
+            32.59020159329669,
+            -1.1339603458369751,
+            -1.283960345836975
+          ],
+          "distance_to_fp_inf": 31.641518295246176
+        },
+        {
+          "rho_geom": 3.35,
+          "split": 0.075,
+          "dynamic": true,
+          "label": "NEGATIVE_QUARTIC_EVENT_OBSERVED",
+          "endpoint_time": 0.05636026349801949,
+          "endpoint": [
+            0.24603234196794005,
+            0.2371782315839322,
+            -5.0,
+            -0.6555914535074526,
+            18.2682114138861,
+            -0.9878311868219162,
+            -1.1051994397257277
+          ],
+          "distance_to_fp_inf": 17.319528115835585
+        }
+      ],
+      "table2_bootstrap": {
+        "sources": {
+          "Ising": {
+            "pdf": "https://arxiv.org/pdf/1603.04436v1",
+            "sha256": "00e2e239559a9a357aa98efb5d47f0605badaf36fce893779504bd2f5678b562",
+            "location": "Kos et al., sec. 3, eqs. (3.2) and (3.5)",
+            "dimension": "1.412625",
+            "dimension_half_width": "0.000010",
+            "ope": "1.532435",
+            "ope_quoted_uncertainty": "0.000019",
+            "ope_sampled": false
+          },
+          "O2": {
+            "pdf": "https://arxiv.org/pdf/1912.03324v2",
+            "sha256": "95208a81928d35d2aa1f9c86adba28dc58520599c2342ae54a5b450352a8d060",
+            "location": "Chester et al., Table 1 and eq. (41) (dimension); Table 1 (OPE)",
+            "dimension": "1.51136",
+            "dimension_half_width": "0.00022",
+            "ope": "0.830914",
+            "ope_quoted_uncertainty": "0.000032",
+            "ope_sampled": true
+          },
+          "O3": {
+            "pdf": "https://arxiv.org/pdf/2011.14647v2",
+            "sha256": "478d701d2e993adee8003761218052180e0fac2b19ed12d4aee133512e0d9880",
+            "location": "Chester et al., Table 1 and eq. (22) (dimension, not sampled eq. (20)); Table 1 (OPE)",
+            "dimension": "1.59488",
+            "dimension_half_width": "0.00081",
+            "ope": "0.5055",
+            "ope_quoted_uncertainty": "0.0011",
+            "ope_sampled": true
+          }
+        },
+        "dimension_uncertainty_rule": "For this arithmetic audit, add the source-reported parenthetical uncertainty magnitudes (not independent Gaussian errors). The resulting bands are bookkeeping bands, not newly constructed confidence intervals. For O(2) x O(2), the two layers use the identical estimate (correlation +1), so the width is twice the single O(2) quoted uncertainty: 0.00044, not 0.00031. If denoted sigma, the propagated width is 2*sigma_O2, not a new confidence level.",
+        "ope_scope": "Products of quoted central values only, not OPE interval estimates or predictions of coupled fixed points. Starred source uncertainties are sampling-based; extra product digits are arithmetic, not physical precision.",
+        "rows": {
+          "Ising x O(2)": {
+            "dimension_sum": "2.923985",
+            "delta": "-0.076015",
+            "summed_source_quoted_uncertainty": "0.000230",
+            "quoted_error_band": [
+              "-0.076245",
+              "-0.075785"
+            ],
+            "linearized_sign_from_quoted_band": "RELEVANT",
+            "ope_product": "1.273321695590"
+          },
+          "Ising x O(3)": {
+            "dimension_sum": "3.007505",
+            "delta": "0.007505",
+            "summed_source_quoted_uncertainty": "0.000820",
+            "quoted_error_band": [
+              "0.006685",
+              "0.008325"
+            ],
+            "linearized_sign_from_quoted_band": "IRRELEVANT",
+            "ope_product": "0.7746458925"
+          },
+          "O(2) x O(2)": {
+            "dimension_sum": "3.02272",
+            "delta": "0.02272",
+            "summed_source_quoted_uncertainty": "0.00044",
+            "quoted_error_band": [
+              "0.02228",
+              "0.02316"
+            ],
+            "linearized_sign_from_quoted_band": "IRRELEVANT",
+            "ope_product": "0.690418075396"
+          }
+        }
+      }
+    },
+    "pillar4_donald_mixture_sanity": {
+      "modular_energy_E": 0.62638148,
+      "convergence": [
+        {
+          "p": 0.1,
+          "dS_over_p": 0.55022442,
+          "E": 0.62638148,
+          "S_rel_over_p": 0.07615706
+        },
+        {
+          "p": 0.01,
+          "dS_over_p": 0.61839294,
+          "E": 0.62638148,
+          "S_rel_over_p": 0.00798854
+        },
+        {
+          "p": 0.001,
+          "dS_over_p": 0.62557839,
+          "E": 0.62638148,
+          "S_rel_over_p": 0.00080309
+        },
+        {
+          "p": 0.0001,
+          "dS_over_p": 0.62630113,
+          "E": 0.62638148,
+          "S_rel_over_p": 8.035e-05
+        }
+      ]
+    },
+    "checks_executed": {
+      "pillar1_kinematics_qca": 10,
+      "pillar2_rg_exposure_and_crossover": 10,
+      "pillar3_network_gny_and_bootstrap": 320,
+      "pillar4_donald_mixture_sanity": 5
+    },
+    "all_passed": true
+  },
+  "binder_point_tolerance": {
+    "rows": 26,
+    "outside": 13,
+    "examples": [
+      {
+        "row": 4,
+        "group": "J4_0.00_decoupled",
+        "L": "24",
+        "residual": "0.006316"
+      },
+      {
+        "row": 6,
+        "group": "J4_0.00_decoupled",
+        "L": "48",
+        "residual": "0.006574"
+      },
+      {
+        "row": 7,
+        "group": "J4_-0.04_repulsive",
+        "L": "8",
+        "residual": "0.007049"
+      },
+      {
+        "row": 8,
+        "group": "J4_-0.04_repulsive",
+        "L": "12",
+        "residual": "0.006499"
+      },
+      {
+        "row": 10,
+        "group": "J4_-0.04_repulsive",
+        "L": "24",
+        "residual": "0.017127"
+      },
+      {
+        "row": 13,
+        "group": "J4_+0.04_attractive",
+        "L": "8",
+        "residual": "0.007353"
+      },
+      {
+        "row": 18,
+        "group": "J4_+0.04_attractive",
+        "L": "48",
+        "residual": "0.023565"
+      },
+      {
+        "row": 19,
+        "group": "J4_-0.04_repulsive",
+        "L": "16",
+        "residual": "0.010573"
+      },
+      {
+        "row": 20,
+        "group": "J4_-0.04_repulsive",
+        "L": "32",
+        "residual": "0.008171"
+      },
+      {
+        "row": 22,
+        "group": "J4_+0.04_attractive",
+        "L": "32",
+        "residual": "0.014371"
+      },
+      {
+        "row": 23,
+        "group": "J4_-0.04_repulsive",
+        "L": "16",
+        "residual": "0.006037"
+      },
+      {
+        "row": 24,
+        "group": "J4_-0.04_repulsive",
+        "L": "32",
+        "residual": "0.044892"
+      },
+      {
+        "row": 26,
+        "group": "J4_+0.04_attractive",
+        "L": "32",
+        "residual": "0.006116"
+      }
+    ]
+  },
+  "A1_direct_MC_seeded": [
+    {
+      "r": 1.25,
+      "gamma_mc_direct": 8.729149827638152e-09,
+      "mc_se": 1.0520950185151229e-10,
+      "gamma_analytic": 8.63671628551984e-09,
+      "rel_diff": 0.010702394181140886,
+      "z_score": 0.8785664839357246,
+      "acceptance_frac": 0.2384875
+    },
+    {
+      "r": 1.5,
+      "gamma_mc_direct": 3.6649523997942133e-07,
+      "mc_se": 2.895965714887063e-09,
+      "gamma_analytic": 3.628101287283442e-07,
+      "rel_diff": 0.01015713443280516,
+      "z_score": 1.27249823163768,
+      "acceptance_frac": 0.35206
+    },
+    {
+      "r": 2.0,
+      "gamma_mc_direct": 1.7091083980139875e-05,
+      "mc_se": 9.312093776992917e-08,
+      "gamma_analytic": 1.6918271028882357e-05,
+      "rel_diff": 0.010214575175116702,
+      "z_score": 1.8557904956292548,
+      "acceptance_frac": 0.489995
+    },
+    {
+      "r": 3.0,
+      "gamma_mc_direct": 0.0008382871277756981,
+      "mc_se": 3.308417773841785e-06,
+      "gamma_analytic": 0.0008373749656509486,
+      "rel_diff": 0.0010893114341439043,
+      "z_score": 0.2757094741666259,
+      "acceptance_frac": 0.6351575
+    }
+  ],
+  "A2_independent_bubble_replay": {
+    "cases": 6,
+    "benchmark": {
+      "kappa": 0.03,
+      "speeds": [
+        2.0,
+        1.0
+      ],
+      "analytic_null": null,
+      "sectors": [
+        {
+          "sector": 1,
+          "delta_Zt": 8.081223350543493e-05,
+          "delta_Zx": 0.00031442195383582755,
+          "A_tt": -0.000132172286441171,
+          "A_tx": -0.0010534797010193294,
+          "A_xx": -0.0021116377106507045,
+          "delta_c2": -8.826980185912172e-06,
+          "B_from_offshell_coefficients": -1.2475489632123114e-05,
+          "B_sign_definite_integral": -1.247548963212193e-05,
+          "gamma_p3": -3.1188724080304824e-06,
+          "grid_and_series_differences": [
+            3.903127820947816e-18,
+            5.421010862427522e-20
+          ],
+          "A2_minus_A1": {
+            "delta_Zt": 2.981555974335137e-19,
+            "delta_Zx": 9.75781955236954e-19,
+            "A_tt": 1.3552527156068805e-19,
+            "A_tx": 6.505213034913027e-19,
+            "A_xx": 2.6020852139652106e-18,
+            "delta_c2": -2.168404344971009e-19,
+            "B": 3.3525564052325207e-18,
+            "gamma_p3": 8.381391013081302e-19
+          }
+        },
+        {
+          "sector": 2,
+          "delta_Zt": 0.0012626289732845164,
+          "delta_Zx": 0.0012678100696107912,
+          "A_tt": -0.0010575700393953222,
+          "A_tx": -0.002106575906306757,
+          "A_xx": -0.0010558572048985492,
+          "delta_c2": 5.1810963262748e-06,
+          "B_from_offshell_coefficients": -6.851337987114417e-06,
+          "B_sign_definite_integral": -6.851337987112323e-06,
+          "gamma_p3": -3.4256689935561616e-06,
+          "grid_and_series_differences": [
+            1.5178830414797062e-18,
+            2.541098841762901e-21
+          ],
+          "A2_minus_A1": {
+            "delta_Zt": 3.469446951953614e-18,
+            "delta_Zx": 4.119968255444917e-18,
+            "A_tt": -8.673617379884035e-19,
+            "A_tx": -5.204170427930421e-18,
+            "A_xx": -6.7220534694101275e-18,
+            "delta_c2": 6.505213034913027e-19,
+            "B": -2.913793338554793e-19,
+            "gamma_p3": -1.4568966692773966e-19
+          }
+        }
+      ]
+    },
+    "thresholds": [
+      {
+        "sector": 1,
+        "branch": "fast",
+        "d_xx_star_strict_1loop": 1.247548963212193e-05,
+        "gamma_addition_star_strict_1loop": 3.1188724080304824e-06,
+        "d_xx_star_using_resummed_1loop_polynomial_not_higher_order_prediction": 1.2475455232419542e-05,
+        "unit_d_xx": "mass^-2",
+        "samples": [
+          {
+            "d_over_threshold": 0.0,
+            "d": 0.0,
+            "gamma_p3": -3.1188724080304824e-06,
+            "sign": "NEGATIVE"
+          },
+          {
+            "d_over_threshold": 0.99,
+            "d": 1.235073473580071e-05,
+            "gamma_p3": -3.1188724080305057e-08,
+            "sign": "NEGATIVE"
+          },
+          {
+            "d_over_threshold": 1.0,
+            "d": 1.247548963212193e-05,
+            "gamma_p3": 0.0,
+            "sign": "ZERO_AT_ORDER"
+          },
+          {
+            "d_over_threshold": 1.01,
+            "d": 1.260024452844315e-05,
+            "gamma_p3": 3.1188724080305057e-08,
+            "sign": "POSITIVE"
+          }
+        ]
+      },
+      {
+        "sector": 2,
+        "branch": "slow",
+        "d_xx_star_strict_1loop": 6.851337987112323e-06,
+        "gamma_addition_star_strict_1loop": 3.4256689935561616e-06,
+        "d_xx_star_using_resummed_1loop_polynomial_not_higher_order_prediction": 6.851382331280126e-06,
+        "unit_d_xx": "mass^-2",
+        "samples": [
+          {
+            "d_over_threshold": 0.0,
+            "d": 0.0,
+            "gamma_p3": -3.4256689935561616e-06,
+            "sign": "NEGATIVE"
+          },
+          {
+            "d_over_threshold": 0.99,
+            "d": 6.7828246072412e-06,
+            "gamma_p3": -3.42566899355616e-08,
+            "sign": "NEGATIVE"
+          },
+          {
+            "d_over_threshold": 1.0,
+            "d": 6.851337987112323e-06,
+            "gamma_p3": 0.0,
+            "sign": "ZERO_AT_ORDER"
+          },
+          {
+            "d_over_threshold": 1.01,
+            "d": 6.919851366983446e-06,
+            "gamma_p3": 3.42566899355616e-08,
+            "sign": "POSITIVE"
+          }
+        ]
+      }
+    ],
+    "scope": "finite quadrature/resolvent convergence and comparison with corrected A2 archive; not a theorem about interacting IR poles"
+  },
+  "TT15_actual_cut_quadrature": [
+    {
+      "delta": 0.01,
+      "I_over_delta": 0.9766189757166588,
+      "archive": 0.9766189757166588,
+      "abs_err": 3.622774323073116e-14
+    },
+    {
+      "delta": 0.0001,
+      "I_over_delta": 0.986868806588509,
+      "archive": 0.9868688065885086,
+      "abs_err": 3.55751510689958e-14
+    },
+    {
+      "delta": 1e-06,
+      "I_over_delta": 0.9869715055256897,
+      "archive": 0.9869715055256894,
+      "abs_err": 3.556964376003443e-14
+    },
+    {
+      "delta": 0.01,
+      "I_over_delta": 0.5925415497227284,
+      "archive": 0.5925415497227285,
+      "abs_err": 5.101608182018985e-14
+    },
+    {
+      "delta": 0.0001,
+      "I_over_delta": 0.5958489388371724,
+      "archive": 0.5958489388371724,
+      "abs_err": 4.977165471673071e-14
+    },
+    {
+      "delta": 1e-06,
+      "I_over_delta": 0.595881989567558,
+      "archive": 0.5958819895675577,
+      "abs_err": 4.9760228869275156e-14
+    },
+    {
+      "delta": 0.01,
+      "I_over_delta": 0.2991906745567075,
+      "archive": 0.2991906745567075,
+      "abs_err": 1.1845658778108463e-13
+    },
+    {
+      "delta": 0.0001,
+      "I_over_delta": 0.2999639446703249,
+      "archive": 0.29996394467032483,
+      "abs_err": 1.1548827098465463e-13
+    },
+    {
+      "delta": 1e-06,
+      "I_over_delta": 0.29997166069409176,
+      "archive": 0.29997166069409165,
+      "abs_err": 1.154584750886488e-13
+    },
+    {
+      "delta": 0.01,
+      "I_over_delta": 0.12440850652574093,
+      "archive": 0.124408506525741,
+      "abs_err": 3.676311716433844e-13
+    },
+    {
+      "delta": 0.0001,
+      "I_over_delta": 0.12453604830801614,
+      "archive": 0.12453604830801612,
+      "abs_err": 3.587414315329746e-13
+    },
+    {
+      "delta": 1e-06,
+      "I_over_delta": 0.12453732006624445,
+      "archive": 0.12453732006624438,
+      "abs_err": 3.586525882403672e-13
+    }
+  ],
+  "TT15_PV": [
+    {
+      "epsilon": 0.0125,
+      "pv": 1.054618096150035,
+      "analytic": 1.0546180981558377,
+      "log_derivative_factor": 3.35678962461892
+    },
+    {
+      "epsilon": 0.000125,
+      "pv": 1.0011233819766063,
+      "analytic": 1.001123383976606,
+      "log_derivative_factor": 7.986946797221869
+    },
+    {
+      "epsilon": 1.25e-06,
+      "pv": 1.0000169884448253,
+      "analytic": 1.0000169904571958,
+      "log_derivative_factor": 12.592364506647721
+    }
+  ],
+  "B_gravity_restrictions": {
+    "B1_archive_examples": 7,
+    "B2_archive_scope": "fixed initial branch/reduced cut; integrability restricted; flux/conservation open",
+    "fresh_bump_M_f": "0.5911150530904948003331640431133395289274",
+    "B3": {
+      "chain": {
+        "energies": [
+          "-g*(4*g*k**2 - g - 10*k**2 + 2)/(4*(5*k**2 - 1))",
+          "g*(g + 10*k**2 - 2)/(4*(5*k**2 - 1))",
+          "-g*(g*k**2 - g - 10*k**2 + 2)/(4*(5*k**2 - 1))"
+        ],
+        "gap": "-23*g**2*k**2/(32*(5*k**2 - 1))",
+        "k2_coefficient": "23*g**2/32",
+        "radial_det": "-8*(5*k**2 - 1)"
+      },
+      "symmetric": {
+        "energies": [
+          "g*(g*k + g + 4*k**2 - 2*k - 2)/(4*(k - 1)*(2*k + 1))",
+          "g*(g*k + g + 4*k**2 - 2*k - 2)/(4*(k - 1)*(2*k + 1))",
+          "g*(g*k + g + 4*k**2 - 2*k - 2)/(4*(k - 1)*(2*k + 1))"
+        ],
+        "gap": "0",
+        "k2_coefficient": "0",
+        "radial_det": "8*(k - 1)**2*(2*k + 1)"
+      }
+    }
+  },
+  "record_minimax": {
+    "archive_status": "PASS_SCOPED_INTERNAL",
+    "fresh": [
+      {
+        "n": 3,
+        "degree": 1,
+        "raw_primal_gap": 0.2500000000000001,
+        "raw_dual_bound": 0.24999999999999992,
+        "gap": 0.2500000000000001
+      },
+      {
+        "n": 4,
+        "degree": 2,
+        "raw_primal_gap": 0.15625,
+        "raw_dual_bound": 0.15624999999999997,
+        "gap": 0.15625
+      },
+      {
+        "n": 5,
+        "degree": 1,
+        "raw_primal_gap": 0.4000000000000001,
+        "raw_dual_bound": 0.4000000000000001,
+        "gap": 0.4000000000000001
+      },
+      {
+        "n": 6,
+        "degree": 3,
+        "raw_primal_gap": 0.16571428571428556,
+        "raw_dual_bound": 0.16571428571428598,
+        "gap": 0.16571428571428556
+      },
+      {
+        "n": 6,
+        "degree": 5,
+        "raw_primal_gap": -1.6653345369377348e-16,
+        "raw_dual_bound": 0.0,
+        "gap": 0.0
+      }
+    ],
+    "scope": "these five finite LP instances only"
+  },
+  "archived_input_sha256": {
+    "endgame_a1_A2_corrected_archived.json": "6f6ac59e4233f5869767e0d4a9046e2fb8f28e9de90a20f9d10c6c34d20dbac8",
+    "endgame_a1_archived.json": "37f7f443e5f02d99013c48406115eeb1be36d7253f316cee3064c91c23e9e3a0",
+    "endgame_a2_archived.json": "f4fc1f0dd30d98bf735ecbcb376335a13f0c7434e2e431aaedcc68f663580398",
+    "endgame_b1_archived.json": "6f8ac50866613d37c75176ab57828b8cd92cb997a904ac808c6079624217109c",
+    "endgame_b2_archived.txt": "428d06ed47819d8497ed57aded1829473cdac82007aa1686c6133e83feafb5ae",
+    "endgame_b3_archived.json": "09348df901cefc724c1932f0746534b3a959bca8a421ee6a75bdc81b5c73a7b8",
+    "endgame_minimax_archived.json": "8dd2f9642742407ada972069387a423b835db1dc5c3e7d2d6d66a9d223e8ca61",
+    "endgame_tt15_archived.json": "c7853e3005b33345c23cef7d16e153e878e90ca67861479715326ace52001cd7"
+  },
+  "limitations": [
+    "No raw Monte Carlo chains; Binder is point-estimate diagnostic only.",
+    "A1 Monte Carlo and A2 quadrature are finite numerical checks, not proofs.",
+    "TT15 is fixed beta>1 and displayed one-loop TT cut only.",
+    "B2 is a reduced finite initial-cut branch, not full Einstein-aether covariant phase space/Hamiltonian/entropy.",
+    "No microscopic derivation, nonlinear trapping theorem, all-orders pole, second-sheet pole, or interacting multi-speed IR fixed point is certified."
+  ]
+}

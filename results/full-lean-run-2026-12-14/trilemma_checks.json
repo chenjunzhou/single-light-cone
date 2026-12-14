@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "scope": "Conditional small-ball response and auxiliary algebra. Legacy ratios are arithmetic only.",
+  "checks": {
+    "constrained_lapse_identity": {
+      "status": "PASS",
+      "lambda_bg": "-Y*dt_phi**2/2",
+      "rho_act_minus_H": "0",
+      "spatial_aether_source_Jx": "-Y*dt_phi*dx_phi",
+      "Jx_vanishes_on_static_and_homogeneous": true,
+      "general_lapse_identity_holds": true
+    },
+    "weak_field_response": {
+      "status": "PASS",
+      "first_order_shift": "(Phi*(c_a**2*k**2 + mu_a**2) + Psi*c_a**2*k**2)/sqrt(c_a**2*k**2 + mu_a**2)",
+      "nr_limit": "Phi*mu_a",
+      "ur_limit": "c_a*k_pos*(Phi + Psi)",
+      "release_acceleration": "-c_a**2*grad_Phi",
+      "acceleration_ratio_2_to_1": "4",
+      "equal_speed_ratio": "1"
+    },
+    "uv_symplectic_invariance": {
+      "status": "PASS",
+      "symplectic_spectrum_c_a_independent": true
+    },
+    "ball_equilibrium_wep_and_bianchi": {
+      "status": "PASS",
+      "ball_integral": "4*pi*R**4/15",
+      "delta_K_a": "8*pi**2*H_a*R**4/(15*c_a)",
+      "G00_equilibrium": "8*pi*G_eff*H_a/(c_a*c_star**3)",
+      "G1_over_G2": "c2/c1",
+      "eta_active_12": "2*(-c1 + c2)/(c1 + c2)",
+      "bianchi_residual": "8*pi*F*G_eff*(-c1 + c2)/(c1*c2*c_star**3)"
+    },
+    "conformal_dilaton_obstruction": {
+      "status": "PASS",
+      "trace_over_H_pure_kinetic": 2,
+      "trace_over_H_pure_gradient": -2,
+      "trace_over_H_pure_rest_mass": -4,
+      "trace_ratio_checks_passed": true
+    },
+    "legacy_arithmetic_only": {
+      "status": "PASS",
+      "delta_Qe_Fe_Al": "8.5000e-04",
+      "llr_2023_active_passive_input": "3.9e-14",
+      "llr_2023_illustrative_ratio": "4.59e-11",
+      "delta_Qe_PtRh_TiAlV": "1.9400e-03",
+      "microscope_2022_quadrature_input": "2.7e-15",
+      "microscope_2022_illustrative_ratio": "1.39e-12"
+    }
+  }
+}

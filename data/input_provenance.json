@@ -1,0 +1,42 @@
+{
+  "endgame_a1_A2_corrected_archived.json": {
+    "original_sha256": "6f6ac59e4233f5869767e0d4a9046e2fb8f28e9de90a20f9d10c6c34d20dbac8",
+    "distributed_sha256": "1857810e20ad60a011123a3d8265881c5a2c7d233a0769001c004211ff19c736",
+    "redacted_path_values": 1
+  },
+  "endgame_a1_archived.json": {
+    "original_sha256": "37f7f443e5f02d99013c48406115eeb1be36d7253f316cee3064c91c23e9e3a0",
+    "distributed_sha256": "37f7f443e5f02d99013c48406115eeb1be36d7253f316cee3064c91c23e9e3a0",
+    "redacted_path_values": 0
+  },
+  "endgame_a2_archived.json": {
+    "original_sha256": "f4fc1f0dd30d98bf735ecbcb376335a13f0c7434e2e431aaedcc68f663580398",
+    "distributed_sha256": "a68c7bc6362afc6f82bc5483eec762c1fdc1572c1f8720bf2e634024caddb780",
+    "redacted_path_values": 6
+  },
+  "endgame_b1_archived.json": {
+    "original_sha256": "6f8ac50866613d37c75176ab57828b8cd92cb997a904ac808c6079624217109c",
+    "distributed_sha256": "6f8ac50866613d37c75176ab57828b8cd92cb997a904ac808c6079624217109c",
+    "redacted_path_values": 0
+  },
+  "endgame_b2_archived.txt": {
+    "original_sha256": "428d06ed47819d8497ed57aded1829473cdac82007aa1686c6133e83feafb5ae",
+    "distributed_sha256": "428d06ed47819d8497ed57aded1829473cdac82007aa1686c6133e83feafb5ae",
+    "redacted_path_values": 0
+  },
+  "endgame_b3_archived.json": {
+    "original_sha256": "09348df901cefc724c1932f0746534b3a959bca8a421ee6a75bdc81b5c73a7b8",
+    "distributed_sha256": "09348df901cefc724c1932f0746534b3a959bca8a421ee6a75bdc81b5c73a7b8",
+    "redacted_path_values": 0
+  },
+  "endgame_minimax_archived.json": {
+    "original_sha256": "8dd2f9642742407ada972069387a423b835db1dc5c3e7d2d6d66a9d223e8ca61",
+    "distributed_sha256": "8dd2f9642742407ada972069387a423b835db1dc5c3e7d2d6d66a9d223e8ca61",
+    "redacted_path_values": 0
+  },
+  "endgame_tt15_archived.json": {
+    "original_sha256": "c7853e3005b33345c23cef7d16e153e878e90ca67861479715326ace52001cd7",
+    "distributed_sha256": "1ac57c6212ed8dd7416b507057699394334229a1f955d813a51e7599d27e9c32",
+    "redacted_path_values": 1
+  }
+}
