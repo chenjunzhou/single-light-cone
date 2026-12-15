@@ -1,12 +1,12 @@
 # Does Low-Energy Physics Force a Single Light Cone? — companion research archive
 
-**Foundations of Spacetime** · `single-light-cone` · 1.0.0 RC4 · manuscript based on v5.9
+**Foundations of Spacetime** · `single-light-cone` · 1.0.0 · manuscript based on v5.9
 
-> **[Download RC4](https://github.com/chenjunzhou/single-light-cone/releases/tag/v1.0.0-rc4).** The 37-page manuscript clarifies the one-loop matching assumptions, distinguishes the decay channels and specifies when local measurements recover the mixture weights.
+> [Download Single-Light-Cone v1.0.0](https://github.com/chenjunzhou/single-light-cone/releases/tag/v1.0.0)
 
 Junzhou Chen, Sun Yat-sen University · [Contact](mailto:chenjunzhou@mail.sysu.edu.cn)
 
-The public companion repository is [chenjunzhou/single-light-cone](https://github.com/chenjunzhou/single-light-cone). RC4 is a GitHub prerelease. No permanent Zenodo DOI has been issued. The separate TeX submission package contains only the files needed to build the paper.
+The public companion repository is [chenjunzhou/single-light-cone](https://github.com/chenjunzhou/single-light-cone). The separate TeX submission package contains only the files needed to build the paper.
 
 ## Start here
 
@@ -43,11 +43,13 @@ The verification workflow must be run from a fresh extraction. A full local Lean
 
 ## Historical v51 labels
 
-The `v51` in `CLAIMS_V51.md`, `data/v51_source/`, `certificates/v51/` and a few TeX labels is an inherited calculation label, not the version of this archive (1.0.0 RC4; manuscript v5.9). Those files are kept byte-for-byte so the verification trail remains intact. Run the current v5.1 check from the archive root with `python3 -I -B certificates/v51/verify_v51.py`. `data/v51_source/verify.py` is an earlier copy kept for provenance, not the main verification entry point; `data/v51_source/SHA256SUMS.txt` pertains only to that frozen subdirectory.
+The `v51` in `CLAIMS_V51.md`, `data/v51_source/`, `certificates/v51/` and a few TeX labels is an inherited calculation label, not the version of this archive (1.0.0; manuscript v5.9). Those files are kept byte-for-byte so the verification trail remains intact. Run the current v5.1 check from the archive root with `python3 -I -B certificates/v51/verify_v51.py`. `data/v51_source/verify.py` is an earlier copy kept for provenance, not the main verification entry point; `data/v51_source/SHA256SUMS.txt` pertains only to that frozen subdirectory.
 
 ## Citation and license
 
-Suggested citation: Chen, Junzhou, “Does Low-Energy Physics Force a Single Light Cone?”, companion research archive, 1.0.0 RC4 (2026). A permanent DOI and formal citation metadata are not yet assigned. The [MIT License](LICENSE-CODE.md) applies only to the project-authored code files enumerated in that file. The manuscript, figures, prose, data and other non-code research materials are not MIT-licensed; see [RIGHTS.md](RIGHTS.md). Third-party material remains subject to its original rights and terms. The code license is not a journal or arXiv license selection.
+Suggested citation: Chen, Junzhou, “Does Low-Energy Physics Force a Single Light Cone?”, companion research archive, 1.0.0 (2026). Zenodo has reserved DOI `10.5281/zenodo.25219075` for this version. It will resolve once the record is published. Until then, use the GitHub release above.
+
+The [MIT License](LICENSE-CODE.md) applies only to the project-authored code files enumerated in that file. The manuscript, figures, prose, data and other non-code research materials are not MIT-licensed; see [RIGHTS.md](RIGHTS.md). Third-party material remains subject to its original rights and terms. The code license is not a journal or arXiv license selection.
 
 ## Integrity is not validation
 

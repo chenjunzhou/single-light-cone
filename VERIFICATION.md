@@ -4,7 +4,7 @@ This guide starts from a fresh extraction. Do not run commands that write into t
 
 ## Inspect the recorded checks
 
-Read the [claim index](CLAIM_EVIDENCE_MAP.md) and the [report guide](results/full-lean-run-2026-12-14/README.md). The recorded scientific checks use the same inputs as RC2. The [PDF replay report](results/rc4-build.json) covers the RC4 manuscript.
+Read the [claim index](CLAIM_EVIDENCE_MAP.md) and the [report guide](results/full-lean-run-2026-12-14/README.md). The recorded scientific checks use the same scientific inputs as this release. The [PDF replay report](results/v1.0.0-build.json) covers the v1.0.0 manuscript.
 
 ## What a PASS means
 
@@ -65,7 +65,7 @@ The overall verifier returned `PASS_SCOPED_V53`: Tier I `PASS_SCOPED_TIER_I_KERN
 
 Portable results are in `results/full-lean-run-2026-12-14/`. Raw `lean_v5_audit.json` and `tier_i.log` were omitted because they contain local absolute paths. The included Tier III report flags 13 of 26 Binder point-estimate rows outside the point-estimate tolerance; these are diagnostics, not failures under the verifier policy. No raw Monte Carlo chains are included.
 
-The following Linux replay refers to the preceding Figure 5 preview, not to this RC4 candidate. The current revision was checked by rebuilding the PDF, comparing all pages, and verifying the file inventory and submission sources.
+The following Linux replay documents an earlier Figure 5 preview. Its PDF hash identifies that build.
 
 A clean Linux arm64 container replay of the previous preview (the paper PDF inside has SHA-256 `77f7a2706042f2c127a0e38636febe289c6edfb6588353ce0b86be32f5f771e6`) returned `PASS_SCOPED_V53`: all 110 payload files passed inventory; Tier I covered 54 theorems and 2 definitions with zero `sorry` and zero custom axioms; Tier II exact, Tier III numerical, v5.1 and conditional-response checks passed. Environment: Python 3.14.5, NumPy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, mpmath 1.3.0; Lean 4.36.0-rc2 (commit `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`); Lake 5.0.0. Nine pinned dependencies were fetched over the network; the verifier used the matching Mathlib cache. The run was a local Docker `linux/arm64` container, not a GitHub Actions workflow. The Binder diagnostic reports 13 of 26 point-estimate rows outside the point-estimate tolerance; these are not failures under the declared verifier policy.
 
