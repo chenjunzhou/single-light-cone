@@ -4,4 +4,4 @@
 
 Both copies are kept for reproducibility. Do not edit `arxiv-source/` independently: `../code/check_navigation.py` asserts that every file beneath it equals the corresponding file in `manuscript/`. The archive as a whole remains the master copy.
 
-This source set corresponds to RC3. Inclusion here does not imply submission to arXiv.
+This source set corresponds to RC4. Inclusion here does not imply submission to arXiv.

@@ -34,7 +34,7 @@ With signature $(-,+,+,+)$, metric variation at flat $g_{\mu\nu}$ adds
  \Delta T_{\mu\nu}=\sum_a\xi_a(\eta_{\mu\nu}\Box-\partial_\mu\partial_\nu)F_a^2 .
  \label{eq:v51-improved-stress}
 \end{equation}
-The independent aether source is unchanged. For time-symmetric compact data $F_a=f$, $\dot F_a=0$, with $f$ supported strictly inside the cut, the sector ADM density and the added spatial stress are
+The independent \ae{}ther source is unchanged. For time-symmetric compact data $F_a=f$, $\dot F_a=0$, with $f$ supported strictly inside the cut, the sector ADM density and the added spatial stress are
 \begin{align}
  \rho_a&=\frac12|\nabla f|^2-\xi_a\Delta(f^2),\label{eq:v51-improved-density}\\
  \Delta T_{ij,a}&=\xi_a\left[\delta_{ij}\bigl(\Delta f^2-2q_a f\Delta f\bigr)-\partial_i\partial_j f^2\right].
@@ -57,25 +57,25 @@ with $C(f)$ in Eq.~\eqref{eq:record-modular-kernels}, and the three curvature co
    \rho_{\rm imp}=\frac{\dot F^2}{2c^2}+\frac{|\nabla F|^2}{2}-\frac16\Delta(F^2).
    \label{eq:v51-ball-improved}
   \end{equation}
-  \item \textbf{Uniform conformal coupling at unequal speeds}: Setting $\xi_a=1/6$ for all sectors, every source time jet through order $m$ is a polynomial in $q_a$ of degree at most
+  \item \textbf{Uniform conformal coupling at unequal speeds}: With $\xi_a=1/6$ for all sectors, every source time jet through order $m$ is a polynomial in $q_a$ of degree at most
   \begin{equation}
    K_m=\left\lfloor\frac{m}{2}\right\rfloor+1 .
    \label{eq:v51-Km}
   \end{equation}
-  Hence for any fixed $m$ and $N\ge K_m+2$ distinct positive nodes $q_a$, the barycentric probability mixtures
+  For fixed $m$ and $N\ge K_m+2$ distinct positive nodes $q_a$, let $w_a^\pm=\max(\pm w_a,0)$ and define
   \begin{equation}
-   \omega_a=\frac{1}{\prod_{b\ne a}(q_a-q_b)},\qquad
-   W_+=\sum_a\omega_a^+=\sum_a\omega_a^-,\qquad
-   P_a=\frac{\omega_a^+}{W_+},\quad Q_a=\frac{\omega_a^-}{W_+},
+   w_a=\frac{1}{\prod_{b\ne a}(q_a-q_b)},\qquad
+   W_+=\sum_a w_a^+=\sum_a w_a^->0,\qquad
+   P_a=\frac{w_a^+}{W_+},\quad Q_a=\frac{w_a^-}{W_+}.
    \label{eq:v51-barycentric-mixtures}
   \end{equation}
-  match all source jets through order $m$ while separating the modular response:
+  The mixtures $P$ and $Q$ match all source jets through order $m$ but differ in their modular response:
   \begin{equation}
    \frac{\mathcal E_P-\mathcal E_Q}{C(f)}
-   =\frac{1}{W_+}\sum_a\omega_a q_a^{-1/2}\ne0 .
+   =\frac{1}{W_+}\sum_a w_a q_a^{-1/2}\ne0 .
    \label{eq:v51-b1-response-gap}
   \end{equation}
-  \item \textbf{Speed-adapted coupling}: Setting $\xi_a=1/(6c_a)$, equality of the instantaneous improved density~\eqref{eq:v51-improved-density} whenever $\Delta(f^2)\ne 0$ directly enforces the inverse-speed modular moment identity
+  \item \textbf{Speed-adapted coupling}: With $\xi_a=1/(6c_a)$, equality of the instantaneous improved density~\eqref{eq:v51-improved-density} whenever $\Delta(f^2)\ne 0$ directly enforces the inverse-speed modular moment identity
   \begin{equation}
    \sum_a(P_a-Q_a)\xi_a=\frac16\sum_a\frac{P_a-Q_a}{c_a}=0.
    \label{eq:v51-adapted-record}
@@ -84,10 +84,10 @@ with $C(f)$ in Eq.~\eqref{eq:record-modular-kernels}, and the three curvature co
 \end{proposition}
 
 \begin{proof}
-For (a), to see that minimal sources miss the contact term even at a single speed $c$, pick $f_1,f_2\in C_c^\infty(B_R)$ with $f_1\equiv 1$ on a neighbourhood of $\operatorname{supp}f_2$, $f_2\ge 0$, and $f_2\not\equiv 0$; then $\nabla f_1$ and $\nabla f_2$ have disjoint supports, so the time-symmetric preparations $f_\pm=f_1\pm f_2$ share identical minimal stress tensors at $t=0$ ($|\nabla f_+|^2=|\nabla f_-|^2$), yet $\mathcal E_B[f_+]-\mathcal E_B[f_-]=\frac{4\pi}{Rc}\int_{B_R} f_1 f_2\,\dd^3x>0$. With $\xi=1/6$, $\Delta w_R=-3/R$ and compact support strictly inside $B_R$ allow integration by parts on $-\frac16\Delta(F^2)$, reproducing the contact term $+\pi(Rc)^{-1}\int F^2$ in Eq.~\eqref{eq:record-modular-kernels} (whereas the wedge weight $x^1$ is harmonic and adds no contact term; cf.\ Ref.~\cite{HerzogNishioka2016}). For (b), the free wave equation yields $\partial_t^{2j}F_a(0)=q_a^j\Delta^j f$ and vanishing odd field jets, so quadratic products with at most $m$ time derivatives have $q_a$-degree at most $\lfloor m/2\rfloor+1$ (the $+1$ coming from terms such as $\partial_t^2(F_a^2)$ in the improved spatial stress, while $1/q_a$ factors in the \ae{}ther source always multiply time derivatives and spatial derivatives leave $q_a$-degree unchanged). Lagrange interpolation gives $\sum_a\omega_a q_a^j=0$ for $0\le j\le K_m$, matching every jet through order $m$, whereas the sum in Eq.~\eqref{eq:v51-b1-response-gap} is a divided difference of $q^{-1/2}$, whose $(N-1)$st derivative has fixed nonzero sign on $q>0$. Part (c) follows immediately from the $\xi_a\Delta(f^2)$ term of Eq.~\eqref{eq:v51-improved-density}.
+For (a), to see that minimal sources miss the contact term even at a single speed $c$, pick $f_1,f_2\in C_c^\infty(B_R)$ with $f_1\equiv 1$ on a neighborhood of $\operatorname{supp}f_2$, $f_2\ge 0$, and $f_2\not\equiv 0$; then $\nabla f_1$ and $\nabla f_2$ have disjoint supports, so the time-symmetric preparations $f_\pm=f_1\pm f_2$ share identical minimal stress tensors at $t=0$ ($|\nabla f_+|^2=|\nabla f_-|^2$), yet $\mathcal E_B[f_+]-\mathcal E_B[f_-]=\frac{4\pi}{Rc}\int_{B_R} f_1 f_2\,\dd^3x>0$. With $\xi=1/6$, $\Delta w_R=-3/R$ and compact support strictly inside $B_R$ allow integration by parts on $-\frac16\Delta(F^2)$, reproducing the contact term $+\pi(Rc)^{-1}\int F^2$ in Eq.~\eqref{eq:record-modular-kernels} (whereas the wedge weight $x^1$ is harmonic and adds no contact term; cf.\ Ref.~\cite{HerzogNishioka2016}). For (b), the free wave equation yields $\partial_t^{2j}F_a(0)=q_a^j\Delta^j f$ and vanishing odd field jets, so quadratic products with at most $m$ time derivatives have $q_a$-degree at most $\lfloor m/2\rfloor+1$ (the $+1$ coming from terms such as $\partial_t^2(F_a^2)$ in the improved spatial stress, while $1/q_a$ factors in the \ae{}ther source always multiply time derivatives and spatial derivatives leave $q_a$-degree unchanged). Lagrange interpolation gives $\sum_a w_a q_a^j=0$ for $0\le j\le K_m$, matching every jet through order $m$, whereas the sum in Eq.~\eqref{eq:v51-b1-response-gap} is a divided difference of $q^{-1/2}$, whose $(N-1)$st derivative has fixed nonzero sign on $q>0$. Part (c) follows immediately from the $\xi_a\Delta(f^2)$ term of Eq.~\eqref{eq:v51-improved-density}.
 \end{proof}
 
-A concrete three-sector witness makes the blindness sharp. Take squared speeds $q=(1,4,9)$ with mixtures $P=(5/8,0,3/8)$ and $Q=(0,1,0)$. Both have mean squared speed $\langle q\rangle=4$, so at uniform $\xi=1/6$ their initial sources agree point by point; yet their inverse-speed moments $\langle c^{-1}\rangle$ are $3/4$ and $1/2$, differing by $1/4$. Under the speed-adapted prescription $\xi_a=1/(6c_a)$, the mean curvature coupling itself shifts by $1/24$ and exposes the difference. Because both prescriptions coincide at $c_a=1$, no measurement of flat-space propagation alone can distinguish them.
+A concrete three-sector witness makes the blindness sharp. Take squared speeds $q=(1,4,9)$ with mixtures $P=(5/8,0,3/8)$ and $Q=(0,1,0)$. Both have mean squared speed $\langle q\rangle=4$, so at uniform $\xi=1/6$ their initial sources agree point by point; yet their inverse-speed moments $\langle c^{-1}\rangle$ are $3/4$ and $1/2$, differing by $1/4$. Under the speed-adapted prescription $\xi_a=1/(6c_a)$, the mean curvature coupling itself shifts by $1/24$ and exposes the difference. The prescriptions coincide at $c_a=1$. At any speed, propagation on a fixed flat background cannot distinguish them because the curvature term vanishes there.
 
 The order of the quantifiers matters here. For any prescribed finite jet order $m$ one can choose enough species to conceal a difference. With a fixed list of distinct speeds, sufficiently many independent moments determine the weights.
 
@@ -102,7 +102,7 @@ and $S=\operatorname{diag}(q_1,\ldots,q_N)$. An external source holds $F_i=Af$ f
 Put $g=|\nabla f|^2$. At $A=0$ the radial Hessian $H-S\Delta$ is strictly positive and invertible from $H^2(\mathbb R^3)^N$ to $L^2(\mathbb R^3)^N$. The implicit-function theorem gives the nearby radial minimum for small $A$:
 \begin{equation}
  (H-S\Delta)h=-A^2g\,e_i+O(A^4),\qquad
- h=-A^2(H-S\Delta)^{-1}(g e_i)+O(A^4),
+ h=-A^2(H-S\Delta)^{-1}(g e_i)+O(A^4).
  \label{eq:v51-radial-IFT}
 \end{equation}
 The constrained energy retains the full spatial-gradient resolvent:

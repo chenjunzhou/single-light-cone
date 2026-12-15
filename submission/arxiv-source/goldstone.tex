@@ -1,7 +1,7 @@
 \subsection{Energy Transfer in a Two-Speed Goldstone Model}
 \label{sec:goldstone}
 
-Lower the momentum of a fast excitation until it can no longer produce even the lightest radial quantum. Even below that threshold, the heavy radial fields mediate a local derivative interaction between the two Goldstone modes. Eliminating them yields the leading cross-sector portal; computing the one-loop bending of the two dispersion curves then reveals a counterintuitive self-protection mechanism that closes same-branch decay while sharply choking cross-sector radiation.
+Lower the momentum of a fast excitation until it can no longer produce even the lightest radial quantum. Even below that threshold, the heavy radial fields mediate a local derivative interaction between the two Goldstone modes. The one-loop curvature closes same-branch decay at low momentum. The cross-sector channel remains open, but its rate falls rapidly even for linear dispersions.
 
 \subsubsection{Stable Parent and Tree Matching}
 
@@ -11,7 +11,7 @@ Let $X_a=|\Phi_a|^2-v_a^2$ for real two-component fields $\Phi_a$. In a common t
  V&=\tfrac14\lambda_1X_1^2+\tfrac14\lambda_2X_2^2+\tfrac12\kappa X_1X_2 .
  \label{eq:gold-parent}
 \end{align}
-Choose $v_a,c_a,\lambda_a>0$, $c_1\ne c_2$, and $0<|\kappa|<\sqrt{\lambda_1\lambda_2}$. These inequalities make $V\ge0$ and the classical Hamiltonian bounded below. Both principal wave operators are hyperbolic with respect to the same time coordinate. A common rescaling of time leaves $c_1/c_2$ unchanged. The preferred-frame Hamiltonian is positive, without implying the stronger all-frame spectral condition~\cite{BrosEpstein2002}. We treat this parent as a finite-cutoff EFT and extract its finite one-loop derivative matching coefficients from continuum loop integrals.
+Choose $v_a,c_a,\lambda_a>0$, $c_1\ne c_2$, and $0<|\kappa|<\sqrt{\lambda_1\lambda_2}$. These inequalities make $V\ge0$ and the classical Hamiltonian bounded below. Both principal wave operators are hyperbolic with respect to the same time coordinate. A common rescaling of time leaves $c_1/c_2$ unchanged. The preferred-frame Hamiltonian is positive, without implying the stronger all-frame spectral condition~\cite{BrosEpstein2002}. We treat this parent as a finite-cutoff EFT and extract its finite one-loop derivative matching coefficients from continuum loop integrals. We first set independent four-derivative matching terms to zero; Eq.~\eqref{eq:gold-threshold} shows how such terms can reverse the sign.
 
 In the vacuum selected by $\Phi_a=(v_a,0)$, write $\Phi_a=(v_a+h_a)(\cos(\pi_a/v_a),\sin(\pi_a/v_a))$ for tree matching. The radial mass-squared matrix and the leading radial source are
 \begin{equation}
@@ -36,13 +36,13 @@ For the loop calculation use instead the Cartesian transverse component, also de
  D_a(k)=k_0^2+S_a|\mathbf k|^2,\qquad
  G(k)=[k_0^2 I+|\mathbf k|^2S+H]^{-1} .
 \end{equation}
-In this basis the cubic potential is $h^{\mathsf T}g_a\pi_a^2$ with $g_a=He_a/(2v_a)$ and $e_a$ the $a$th coordinate vector. The radial--Goldstone mixed block in the quadratic fluctuation determinant gives the momentum-dependent bubble $-4\int_k g_a^{\mathsf T}G(k+P)g_a/D_a(k)$, with $\int_k=\int d^4k/(2\pi)^4$. The factor $4$ includes the two orders of the mixed block in $\tfrac12\operatorname{Tr}\log$ and the convention $\tfrac12\pi\Gamma_E^{(2)}\pi$ for the quadratic action. At the shifted vacuum the tadpoles and vacuum displacement cancel the value at $P=0$. In fact $4g_a^{\mathsf T}Gg_a/D_a=[H_{aa}(D_a^{-1}-G_{aa})-H_{ab}G_{ba}]/v_a^2$, with $b\ne a$, which is the integrand of the two cancelling local contributions in a common symmetry-preserving prescription. Thus the momentum-dependent correction is
+In this basis the cubic potential is $h^{\mathsf T}g_a\pi_a^2$ with $g_a=He_a/(2v_a)$ and $e_a$ the $a$th coordinate vector. The radial--Goldstone mixed block in the quadratic fluctuation determinant gives the momentum-dependent bubble $-4\int_k g_a^{\mathsf T}G(k+P)g_a/D_a(k)$, with $\int_k=\int d^4k/(2\pi)^4$. The factor $4$ includes the two orders of the mixed block in $\tfrac12\operatorname{Tr}\log$ and the convention $\tfrac12\pi\Gamma_E^{(2)}\pi$ for the quadratic action. At the shifted vacuum the tadpoles and vacuum displacement cancel the value at $P=0$. In fact $4g_a^{\mathsf T}Gg_a/D_a=[H_{aa}(D_a^{-1}-G_{aa})-H_{ab}G_{ba}]/v_a^2$, with $b\ne a$, which is the integrand of the two canceling local contributions in a common symmetry-preserving prescription. Thus the momentum-dependent correction is
 \begin{equation}
  \Delta\Gamma_{E,a}^{(2)}(P)=-4\int_k
  \frac{g_a^{\mathsf T}[G(k+P)-G(k)]g_a}{D_a(k)} .
  \label{eq:gold-bubble}
 \end{equation}
-The subtraction permits this routing for the continuum derivative coefficients. At fixed positive speeds, the second- and fourth-order radial UV integrals decay as $\int^\infty dr\,r^{-3}$ and $\int^\infty dr\,r^{-5}$, respectively, while in the IR the radial gap bounds $G$ and the single massless denominator gives at most $\int_0 dr\,r$. Because the radial resolvent remains invertible in a small complex neighbourhood of $P=0$ and the subtracted UV integrand is integrably dominated there, Taylor expansion under the continuum integral is justified (with finite-cutoff counterterms entering local matching as usual).
+The subtraction permits this routing for the continuum derivative coefficients. At a finite cutoff, matching also leaves regulator-dependent and ultraviolet-completion-dependent local Wilson coefficients; the strict sign theorem below concerns the specified continuum bubble contribution, not those additional terms. At fixed positive speeds, the second- and fourth-order radial UV integrals decay as $\int^\infty dr\,r^{-3}$ and $\int^\infty dr\,r^{-5}$, respectively, while in the IR the radial gap bounds $G$ and the single massless denominator gives at most $\int_0 dr\,r$. Because the radial resolvent remains invertible in a small complex neighborhood of $P=0$ and the subtracted UV integrand is integrably dominated there, Taylor expansion under the continuum integral is justified (with finite-cutoff counterterms entering local matching as usual).
 
 At one loop, write the local inverse propagator as
 \begin{equation}
@@ -61,8 +61,8 @@ Replacing $c_a$ by $u_a$ in the quartic projection changes only higher-loop term
 
 The sign of $\gamma_a$ depends on a cancellation among three coefficients. It becomes transparent if we perform the on-shell projection before the final integrations. The squared difference $(S_b-S_a)^2$ then multiplies an integral of fixed sign.
 
-\begin{theorem}[Strict one-loop negative dispersion curvature]\label{thm:goldstone-curvature}
-For the two-speed $O(2)\times O(2)$ parent~\eqref{eq:gold-parent} with $0<|\kappa|<\sqrt{\lambda_1\lambda_2}$, let $\eta=H_{ab}$ ($b\ne a$), $h_i=H_{ii}$, $\mu=(1-u)h_a+uh_b$, $q=4\eta^2(1-u)u/\mu^2$, and $W=S_a+tu(S_b-S_a)$ for $0\le t,u\le 1$ (with integration variable $u$ unrelated to $u_a$). The continuum one-loop on-shell quartic projection~\eqref{eq:gold-project} satisfies the exact integral representation
+\begin{theorem}[Strictly negative continuum one-loop bubble contribution]\label{thm:goldstone-curvature}
+Consider the two-speed $O(2)\times O(2)$ parent~\eqref{eq:gold-parent} with $0<|\kappa|<\sqrt{\lambda_1\lambda_2}$. Use continuum matching with no independent four-derivative quadratic terms. Let $\eta=H_{ab}$ ($b\ne a$), $h_i=H_{ii}$, $\mu=(1-u)h_a+uh_b$, $q=4\eta^2(1-u)u/\mu^2$, and $W=S_a+tu(S_b-S_a)$ for $0\le t,u\le 1$ (with integration variable $u$ unrelated to $u_a$). The continuum one-loop on-shell quartic projection~\eqref{eq:gold-project} satisfies the exact integral representation
 \begin{equation}
  \mathcal B_a=-\frac{3S_a^2(S_b-S_a)^2}{16\pi^2v_a^2}
  \int_0^1\!dt\int_0^1\!du\,
@@ -70,11 +70,11 @@ For the two-speed $O(2)\times O(2)$ parent~\eqref{eq:gold-parent} with $0<|\kapp
  \left[\frac{1}{\sqrt{1-q}}-1\right].
  \label{eq:gold-negative}
 \end{equation}
-Whenever $c_1\ne c_2$ and $\kappa\ne 0$, one has $0\le q\le\eta^2/(h_a h_b)<1$, so $\mathcal B_a<0$ and $\gamma_a=\mathcal B_a/(2c_a)<0$ strictly in both sectors for either sign of the portal coupling. Conversely, $\mathcal B_a=0$ identically in both the decoupled ($\kappa=0$) and equal-speed ($c_1=c_2$) limits.
+Whenever $c_1\ne c_2$ and $\kappa\ne 0$, one has $0\le q\le\eta^2/(h_a h_b)<1$, so $\mathcal B_a<0$ and $\gamma_a=\mathcal B_a/(2c_a)<0$ in both sectors for either sign of the portal coupling. With independent local terms the net curvature instead obeys Eq.~\eqref{eq:gold-threshold}. The bubble gives $\mathcal B_a=0$ in both the decoupled ($\kappa=0$) and equal-speed ($c_1=c_2$) limits.
 \end{theorem}
 
 \begin{proof}
-Set $A=D_a(k+P)+h_a$ and $B=D_b(k+P)+h_b$, and expand $(He_a)^{\mathsf T}G(k+P)(He_a)$ as $h_a^2/A+\sum_{n\ge1}\eta^{2n}(A-h_a)^2/(A^{n+1}B^n)$. Since $H$ is positive definite, $|\eta^2/(AB)|$ is bounded strictly below unity on real Euclidean momenta and remains so in a small complex neighbourhood of $P=0$. Assign Feynman parameters $x,y,d=1-x-y$ to $A,B,D_a(k)$. The shifted denominator has constant term $M=xh_a+yh_b$, and on the tree shell its $p^2$ coefficient is $d^2 S_a y(S_b-S_a)/[S_a+y(S_b-S_a)]$; the leading term $h_a^2/A$ therefore contributes zero on shell. In the $n$th term the three weights from $(A-h_a)^2$ combine to $\tfrac12\partial_x^2 F_n$, where
+Set $A=D_a(k+P)+h_a$ and $B=D_b(k+P)+h_b$, and expand $(He_a)^{\mathsf T}G(k+P)(He_a)$ as $h_a^2/A+\sum_{n\ge1}\eta^{2n}(A-h_a)^2/(A^{n+1}B^n)$. Since $H$ is positive definite, $|\eta^2/(AB)|$ is bounded strictly below unity on real Euclidean momenta and remains so in a small complex neighborhood of $P=0$. Assign Feynman parameters $x,y,d=1-x-y$ to $A,B,D_a(k)$. The shifted denominator has constant term $M=xh_a+yh_b$, and on the tree shell its $p^2$ coefficient is $d^2 S_a y(S_b-S_a)/[S_a+y(S_b-S_a)]$; the leading term $h_a^2/A$ therefore contributes zero on shell. In the $n$th term the three weights from $(A-h_a)^2$ combine to $\tfrac12\partial_x^2 F_n$, where
 \begin{equation}
  F_n=\frac{\Gamma(2n)}{\Gamma(n+1)\Gamma(n)}\,
        \frac{x^n y^{n-1}}{M^{2n}} .
@@ -150,12 +150,16 @@ Retain the tree-matched vertex $C Q_s Q_f$ in Eq.~\eqref{eq:gold-match} and work
 \end{proposition}
 
 \begin{proof}
-For (a), set $\mathbf P=\mathbf p-\mathbf k$ and $\Omega=c_f(p-k)$ with $k=|\mathbf k|$. The two derivative bilinears in Eq.~\eqref{eq:gold-match} yield the canonically normalized amplitude (up to overall sign)
+For (a), let $P,K$ be the incoming and outgoing fast four-momenta and $q_1,q_2$ the outgoing slow four-momenta. Set $L=P-K=q_1+q_2=(\Omega,\mathbf P)$, where $\mathbf P=\mathbf p-\mathbf k$ and $\Omega=c_f(p-k)$. With $U\cdot_a V=U_0V_0-c_a^2\mathbf U\cdot\mathbf V$ and $L_a^2=L\cdot_a L$, the on-shell identities are
+\[
+  2P\cdot_f K=-L_f^2,\qquad 2q_1\cdot_s q_2=L_s^2.
+\]
+The two contractions of each bilinear in Eq.~\eqref{eq:gold-match} thus give $4C(P\cdot_f K)(q_1\cdot_s q_2)=-C L_f^2 L_s^2$. Up to an overall sign, the amplitude is
 \begin{equation}
  \mathcal M=C(c_f^2|\mathbf P|^2-\Omega^2)(\Omega^2-c_s^2|\mathbf P|^2),
  \label{eq:gold-amplitude}
 \end{equation}
-which is nonzero throughout the interior $c_s|\mathbf P|<\Omega<c_f|\mathbf P|$. Rescaling each slow momentum by $c_s$ gives the massless two-body phase space $1/(8\pi c_s^3)$ before the identical-particle factor $1/2!$. In variables $x=k/p$, $z=\widehat{\mathbf p}\cdot\widehat{\mathbf k}$, and $\Delta=2x(1-z)$, the angular constraint becomes $0<\Delta<\min(4x,A)$ for $0<x<1$; dividing by $2c_f p$ and splitting the $x$ integral at $(r-1)/(r+1)$ yields Eq.~\eqref{eq:gold-rate}. For (b), write $\mathbf k/p=\widehat{\mathbf p}-\sigma\mathbf Q$ for the outgoing slow momentum just above $\sigma=0$. At fixed $r>1$ the limiting kinematic domain is the compact region $1+Q_z\ge r|\mathbf Q|$. The external slow bilinear scales as $p^2[\sigma+O(\sigma^2)]$, the fast-pair invariant as $p^2\sigma^2[(1+Q_z)^2-r^2|\mathbf Q|^2+O(\sigma)]$, and the remaining slow-momentum measure contributes $\sigma^3$, producing Eq.~\eqref{eq:gold-slow-cut} in spherical coordinates $q=|\mathbf Q|$, $z=Q_z/q$ under the on-shell convention $-\operatorname{Im}\Sigma_R=E\Gamma$.
+which is nonzero throughout the interior $c_s|\mathbf P|<\Omega<c_f|\mathbf P|$. The final-state symmetry factor is separate from the vertex contractions. Rescaling each slow momentum by $c_s$ gives the massless two-body phase space $1/(8\pi c_s^3)$ before the identical-particle factor $1/2!$. In variables $x=k/p$, $z=\widehat{\mathbf p}\cdot\widehat{\mathbf k}$, and $\Delta=2x(1-z)$, the angular constraint becomes $0<\Delta<\min(4x,A)$ for $0<x<1$; dividing by $2c_f p$ and splitting the $x$ integral at $(r-1)/(r+1)$ yields Eq.~\eqref{eq:gold-rate}. For (b), write $\mathbf k/p=\widehat{\mathbf p}-\sigma\mathbf Q$ for the outgoing slow momentum just above $\sigma=0$. At fixed $r>1$ the limiting kinematic domain is the compact region $1+Q_z\ge r|\mathbf Q|$. The external slow bilinear scales as $p^2[\sigma+O(\sigma^2)]$, the fast-pair invariant as $p^2\sigma^2[(1+Q_z)^2-r^2|\mathbf Q|^2+O(\sigma)]$, and the remaining slow-momentum measure contributes $\sigma^3$, producing Eq.~\eqref{eq:gold-slow-cut} in spherical coordinates $q=|\mathbf Q|$, $z=Q_z/q$ under the on-shell convention $-\operatorname{Im}\Sigma_R=E\Gamma$.
 \end{proof}
 
 Direct three-body Monte Carlo integration agrees with Eq.~\eqref{eq:gold-rate} within sampling error. At $c_f=2$, $c_s=1$, the coefficient $\Gamma_{f\to fss}^{\rm lead}/(C^2p^9)$ is $1.6918271\times10^{-5}$. Figure~\ref{fig:goldstone-matching} shows the open channel.

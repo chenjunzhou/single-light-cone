@@ -14,18 +14,18 @@ Read the recorded [Lean audit](results/full-lean-run-2026-12-14/tier_i_portable.
 | [Remark 2.1, p. 5](manuscript/main.pdf#page=5) `rem:modular-companion` | Modular locality | Discussion in the [text](manuscript/main.tex). |
 | [Proposition 2.2, p. 6](manuscript/main.pdf#page=6) `prop:background-free` | Reciprocal boosts | [SingleLightConeV41Cert](certificates/lean/SingleLightConeV41Cert.lean) and [exact checks](certificates/sympy/nonlean_v5_exact_baseline.py) for the boost algebra. |
 | [Remark 2.3, p. 7](manuscript/main.pdf#page=7) `rem:qca-signal` | Open-chain signal | [Finite examples](code/nonlean_v5_numerical_baseline.py). |
-| [Theorem 3.1, p. 9](manuscript/main.pdf#page=9) `thm:goldstone-curvature` | Strict negative curvature | [GoldstoneMatching](certificates/lean/GoldstoneMatching.lean) for projection identities, [exact checks](certificates/sympy/nonlean_v5_goldstone_exact.py) and [bubble quadrature](code/nonlean_v5_goldstone_numeric.py). |
+| [Theorem 3.1, p. 9](manuscript/main.pdf#page=9) `thm:goldstone-curvature` | Negative one-loop curvature under continuum matching | [GoldstoneMatching](certificates/lean/GoldstoneMatching.lean) for projection identities, [exact checks](certificates/sympy/nonlean_v5_goldstone_exact.py) and [bubble quadrature](code/nonlean_v5_goldstone_numeric.py). |
 | [Proposition 3.2, p. 11](manuscript/main.pdf#page=11) `prop:goldstone-exchange` | Energy transfer | [exact checks](certificates/sympy/nonlean_v5_goldstone_exact.py), [sampled rates](code/nonlean_v5_goldstone_numeric.py) and [figure checks](code/replay_goldstone.py). The off-shell field comparison is analytic. |
 | [Theorem 3.3, p. 13](manuscript/main.pdf#page=13) `thm:rg-normal` | RG exposure | [SingleLightConeV41Cert](certificates/lean/SingleLightConeV41Cert.lean) for selected identities and [exact checks](certificates/sympy/nonlean_v5_exact_baseline.py). |
 | [Remark 3.4, p. 14](manuscript/main.pdf#page=14) `rem:B-zero` | Marginal crossover | [ODE argument](manuscript/main.tex) for the locking time. |
-| [Remark 3.5, p. 14](manuscript/main.pdf#page=14) `thm:dichotomy` | Loop order and locking | [Benchmark calculations](code/nonlean_v5_numerical_baseline.py). |
+| [Remark 3.5, p. 15](manuscript/main.pdf#page=15) `thm:dichotomy` | Loop order and locking | [Benchmark calculations](code/nonlean_v5_numerical_baseline.py). |
 | [Lemma 4.1, p. 16](manuscript/main.pdf#page=16) `lem:single-record` | Single-record factorization | [SingleLightConeV41Cert](certificates/lean/SingleLightConeV41Cert.lean) for the quotient calculation. |
 | [Theorem 4.2, p. 16](manuscript/main.pdf#page=16) `thm:rank-drop` | Principal symbol | [SingleLightConeV41Cert](certificates/lean/SingleLightConeV41Cert.lean) and [exact checks](certificates/sympy/nonlean_v5_exact_baseline.py). |
 | [Proposition 4.3, p. 18](manuscript/main.pdf#page=18) `prop:radiation` | Tensor channels | [TT15](certificates/lean/TT15.lean) for selected integrals, [SingleLightConeV41Cert](certificates/lean/SingleLightConeV41Cert.lean) and [exact checks](certificates/sympy/nonlean_v5_exact_endgame.py). |
 | [Theorem 4.4, p. 21](manuscript/main.pdf#page=21) `thm:finite-record` | Finite source matching | [FiniteRecord](certificates/lean/FiniteRecord.lean) for selected bounds, [exact checks](certificates/sympy/nonlean_v5_exact_endgame.py) and [finite cases](certificates/v51/verify_v51.py). |
 | [Proposition 4.5, p. 25](manuscript/main.pdf#page=25) `prop:curvature-completions` | Curvature completions | [finite cases](certificates/v51/verify_v51.py) and [scope](CLAIMS_V51.md). |
 | [Theorem 4.6, p. 27](manuscript/main.pdf#page=27) `thm:static-radial` | Radial response | [finite cases](certificates/v51/verify_v51.py) and [quadrature results](results/full-lean-run-2026-12-14/v51_checks.json). |
-| [Proposition 4.7, p. 28](manuscript/main.pdf#page=28) `thm:trilemma` | Small-ball response | [Trilemma](certificates/lean/Trilemma.lean) and [conditional identities](certificates/sympy/verify_trilemma.py). |
+| [Proposition 4.7, p. 29](manuscript/main.pdf#page=29) `thm:trilemma` | Small-ball response | [Trilemma](certificates/lean/Trilemma.lean) and [conditional identities](certificates/sympy/verify_trilemma.py). |
 
 ## Scope of each claim
 
